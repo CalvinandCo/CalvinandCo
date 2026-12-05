@@ -721,6 +721,96 @@ nav.main-tabs #tabAccount{display:inline-flex!important;visibility:visible!impor
 }
 
 </style>
+<style>
+
+/* CALVIN & CO. WEATHER INTELLIGENCE — unified premium dark interface */
+#weatherTab .weather-shell,#weatherTab .weather-results,.weather-shell{
+ --wx-bg:#071722;--wx-panel:#0c2230;--wx-panel2:#102b3a;--wx-border:rgba(123,190,202,.22);
+ --wx-text:#eaf5f6;--wx-muted:#9ab1ba;--wx-cyan:#75d7d5;--wx-gold:#d8b879;
+ background:radial-gradient(ellipse at 12% 0%,rgba(35,126,143,.16),transparent 34%),linear-gradient(145deg,#06131d,#0a1e2a 55%,#071722)!important;
+ color:var(--wx-text)!important;border-color:var(--wx-border)!important;box-shadow:0 22px 70px rgba(0,0,0,.24)!important
+}
+.weather-shell{max-width:1440px!important;border-radius:18px!important;padding:clamp(14px,2.4vw,34px)!important}
+.weather-shell *{scrollbar-color:#426b76 transparent}
+.weather-shell .weather-hero{background:radial-gradient(ellipse at 88% 25%,rgba(57,167,177,.2),transparent 34%),linear-gradient(115deg,#061722,#103444 58%,#0a202d)!important;border:1px solid var(--wx-border)!important;border-radius:15px!important}
+.weather-shell .weather-hero h2,.weather-shell .weather-section-head h3,.weather-shell .weather-place,.weather-shell .weather-temp,
+.weather-shell .weather-panel-head h4,.weather-shell .weather-subhead h4,.weather-shell .weather-hour-temp,
+.weather-shell .weather-day-temps,.weather-shell .weather-day-name{color:#edf7f7!important}
+.weather-shell .weather-hero p,.weather-shell .weather-kicker,.weather-shell .weather-section-head,.weather-shell .weather-timezone,
+.weather-shell .weather-condition,.weather-shell .weather-current-details,.weather-shell .weather-day-desc,
+.weather-shell .weather-hour-meta,.weather-shell .weather-hour-time,.weather-shell .weather-panel-head span,
+.weather-shell .weather-map-note,.weather-shell .weather-attribution,.weather-shell .weather-footer{color:#9db4bd!important}
+.weather-shell .weather-controls .weather-or{color:#9db4bd!important}
+.weather-shell .weather-search input{background:#0c2532!important;color:#edf7f7!important;border:1px solid var(--wx-border)!important}
+.weather-shell .weather-search input::placeholder{color:#829da8!important}
+.weather-shell .weather-search button,.weather-shell .weather-location-btn{background:linear-gradient(135deg,#176477,#1b8790)!important;color:#f5ffff!important;border:1px solid rgba(117,215,213,.35)!important}
+.weather-shell .weather-status{background:#102d3b!important;color:#c9e4e6!important;border:1px solid var(--wx-border)!important}
+.weather-shell .weather-current{background:radial-gradient(ellipse at 12% 20%,rgba(43,140,151,.2),transparent 38%),linear-gradient(115deg,#0d2937,#102f3c)!important;border:1px solid var(--wx-border)!important}
+.weather-shell .weather-forecast-grid{gap:10px!important}
+.weather-shell .weather-day,.weather-shell .weather-hour{background:linear-gradient(155deg,#102b39,#0b202d)!important;border:1px solid rgba(126,190,201,.24)!important;color:#eaf5f6!important;border-radius:13px!important;box-shadow:inset 0 1px rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.14)!important}
+.weather-shell .weather-day{min-height:210px}
+.weather-shell .weather-day-temps span:last-child{color:#9db4bd!important}
+.weather-shell .weather-rain{color:#79cbd3!important}
+.weather-shell .weather-ops{background:radial-gradient(ellipse at 90% 0%,rgba(31,119,137,.17),transparent 38%),linear-gradient(145deg,#071923,#0d2936 60%,#081a25)!important;border:1px solid var(--wx-border)!important;color:#eaf5f6!important;box-shadow:0 20px 55px rgba(0,0,0,.22)!important}
+.weather-shell .weather-ops-head{border-color:var(--wx-border)!important}
+.weather-shell .weather-ops-kicker,.weather-shell .weather-ops-foot strong{color:#79d5d0!important}
+.weather-shell .weather-ops-head h3,.weather-shell .weather-metric-value{color:#f0f7f7!important}
+.weather-shell .weather-ops-head p,.weather-shell .weather-metric-sub,.weather-shell .weather-ops-foot{color:#9db4bd!important}
+.weather-shell .weather-live-tag{background:rgba(42,132,117,.16)!important;color:#8be0c2!important;border-color:rgba(117,215,180,.28)!important}
+.weather-shell .weather-metric{background:linear-gradient(145deg,#102b39,#0b202c)!important;border:1px solid var(--wx-border)!important}
+.weather-shell .weather-metric-label{color:#9bb8c0!important}
+.weather-shell .weather-hourly-wrap{margin-top:24px;padding:20px;border:1px solid var(--wx-border);border-radius:15px;background:linear-gradient(145deg,#0b202d,#0e2a38)!important}
+.weather-shell .weather-subhead{margin-bottom:14px}
+.weather-shell .weather-subhead h4{color:#eff8f8!important;font:clamp(1.2rem,2vw,1.55rem) Georgia,serif!important}
+.weather-shell .weather-subhead span{color:#9bb5bf!important}
+.weather-shell .weather-hourly{grid-auto-columns:minmax(112px,1fr)!important;gap:10px!important;padding:4px 2px 14px!important;scrollbar-color:#477984 transparent!important}
+.weather-shell .weather-hour{min-height:196px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:center!important;padding:13px 9px!important;background:linear-gradient(160deg,#122f3d,#0b202c)!important;border:1px solid rgba(125,190,202,.25)!important;border-radius:13px!important;color:#edf7f7!important;box-shadow:inset 0 1px rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.16)!important}
+.weather-shell .weather-hour-time{color:#a8c0c7!important;font-weight:800!important;letter-spacing:.06em}
+.weather-shell .weather-hour-temp{font:1.65rem Georgia,serif!important;color:#f2f8f7!important;margin-top:3px}
+.weather-shell .weather-hour-meta{font-size:.73rem!important;color:#a9c0c7!important;line-height:1.45!important}
+.weather-shell .weather-hour-icon{height:70px!important;width:100%!important;margin:7px 0 5px!important}
+.weather-shell .weather-hour-icon .weather-real-icon{width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important}
+.weather-shell .weather-real-icon{background:transparent!important;mix-blend-mode:screen!important}
+.weather-shell .weather-real-icon img{mix-blend-mode:screen!important;filter:brightness(1.12) contrast(1.06) drop-shadow(0 5px 12px rgba(0,0,0,.35))!important;object-fit:contain!important}
+.weather-shell .weather-intel{color:#eaf5f6!important}
+.weather-shell .weather-intel-head h3{color:#eff8f8!important}
+.weather-shell .weather-intel-head p,.weather-shell .weather-updated{color:#9db5bd!important}
+.weather-shell .weather-panel{background:linear-gradient(155deg,#102b39,#0a1e2b)!important;border:1px solid var(--wx-border)!important;border-radius:15px!important;box-shadow:0 12px 32px rgba(0,0,0,.2)!important;color:#eaf5f6!important}
+.weather-shell .weather-panel-head h4{color:#edf7f7!important}
+.weather-shell .weather-panel-head span{color:#9bb5bf!important}
+.weather-shell .weather-chart-legend{color:#a8c0c7!important}
+.weather-shell .weather-chart{filter:drop-shadow(0 3px 8px rgba(0,0,0,.16))}
+.weather-shell .weather-radar-map{border:1px solid var(--wx-border)!important;background:#081b27!important}
+.weather-shell .weather-alert{background:#102b39!important;border:1px solid var(--wx-border)!important}
+.weather-shell .weather-alert strong{color:#edf7f7!important}
+.weather-shell .weather-alert small,.weather-shell .weather-alert-empty{color:#a8c0c7!important}
+.weather-shell .weather-alert-empty{background:#102b39!important}
+.weather-shell .weather-detail-table th,.weather-shell .weather-detail-table td{border-color:rgba(130,185,195,.16)!important;color:#d8e8e9!important}
+.weather-shell .weather-detail-table th{color:#8fb1ba!important}
+.weather-shell .weather-disclaimer{color:#91aab4!important}
+.weather-shell .weather-attribution a{color:#80d8d5!important}
+.weather-shell .weather-ops-foot{border-color:var(--wx-border)!important}
+.weather-shell .weather-hourly::-webkit-scrollbar{height:8px}
+.weather-shell .weather-hourly::-webkit-scrollbar-thumb{background:#477984;border-radius:10px}
+.weather-shell .weather-intel-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.weather-shell .weather-panel .weather-chart{min-height:220px}
+@media(max-width:760px){
+ .weather-shell{padding:12px!important}
+ .weather-shell .weather-intel-grid{grid-template-columns:1fr!important}
+ .weather-shell .weather-hourly-wrap{padding:13px!important}
+ .weather-shell .weather-hourly{grid-auto-columns:minmax(106px,38vw)!important}
+ .weather-shell .weather-hour{min-height:188px!important}
+ .weather-shell .weather-hour-icon .weather-real-icon{width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important}
+ .weather-shell .weather-panel{padding:14px!important}
+ .weather-shell .weather-ops{padding:14px!important}
+ .weather-shell .weather-day{min-height:190px}
+}
+@media(min-width:761px){
+ .weather-shell .weather-intel-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .weather-shell .weather-hourly{grid-auto-columns:minmax(112px,1fr)!important}
+}
+
+</style>
 </head><body>
 <header>
 <div class="masthead">
@@ -1483,14 +1573,26 @@ renderBadges();
  const fmtHour=(s)=>new Intl.DateTimeFormat('en-US',{hour:'numeric',timeZone:'UTC'}).format(new Date(s));
  function lineChart(values,color,suffix,maxOverride){
   if(!values?.length)return '<p class="weather-map-note">Chart data unavailable.</p>';
-  const w=640,h=205,L=42,R=14,T=14,B=30,plotW=w-L-R,plotH=h-T-B;
-  const max=maxOverride??Math.max(1,...values.map(v=>Number(v)||0))*1.15,min=Math.min(0,...values.map(v=>Number(v)||0));
-  const x=i=>L+(values.length===1?plotW/2:i*plotW/(values.length-1));
-  const y=v=>T+plotH-(Number(v)-min)/(max-min||1)*plotH;
-  const pts=values.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
-  const area=`${L},${T+plotH} ${pts} ${L+plotW},${T+plotH}`;
-  const labels=[0,Math.floor((values.length-1)/2),values.length-1].filter((v,i,a)=>a.indexOf(v)===i);
-  return `<svg class="weather-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Forecast trend chart"><defs><linearGradient id="fill${color.replace('#','')}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>${[0,.5,1].map(t=>`<line x1="${L}" y1="${T+plotH*t}" x2="${L+plotW}" y2="${T+plotH*t}" stroke="#e8eeea" stroke-width="1"/>`).join('')}<polygon points="${area}" fill="url(#fill${color.replace('#','')})"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${values.map((v,i)=>i%3===0?`<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="${color}"/>`:'' ).join('')}${labels.map(i=>`<text x="${x(i)}" y="${h-8}" text-anchor="middle" fill="#849188" font-size="12">${i===0?'Now':`+${i}h`}</text>`).join('')}</svg>`;
+  const nums=values.map(v=>Number(v)||0),w=760,h=270,L=62,R=22,T=22,B=42,plotW=w-L-R,plotH=h-T-B;
+  const rawMax=maxOverride??Math.max(1,...nums)*1.12,rawMin=Math.min(0,...nums);
+  const span=Math.max(1,rawMax-rawMin),pad=span*.08,min=rawMin-pad,max=rawMax+pad;
+  const x=i=>L+(nums.length===1?plotW/2:i*plotW/(nums.length-1));
+  const y=v=>T+plotH-(v-min)/(max-min)*plotH;
+  const pts=nums.map((v,i)=>[x(i),y(v)]);
+  const path=pts.map((p,i)=>i===0?`M ${p[0]} ${p[1]}`:`L ${p[0]} ${p[1]}`).join(' ');
+  const smooth=pts.length>2?pts.reduce((acc,p,i)=>{if(i===0)return `M ${p[0]} ${p[1]}`;const prev=pts[i-1],cx=(prev[0]+p[0])/2;return acc+` C ${cx} ${prev[1]}, ${cx} ${p[1]}, ${p[0]} ${p[1]}`},''):path;
+  const area=`${smooth} L ${pts[pts.length-1][0]} ${T+plotH} L ${L} ${T+plotH} Z`;
+  const ticks=4,grid=Array.from({length:ticks+1},(_,i)=>{const v=min+(max-min)*i/ticks;return {v,yy:y(v)}}),labels=[0,Math.floor((nums.length-1)/2),nums.length-1].filter((v,i,a)=>a.indexOf(v)===i);
+  const id='wxg'+String(color).replace(/[^a-z0-9]/gi,'');
+  return `<svg class="weather-chart wx-pro-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Forecast trend chart" preserveAspectRatio="xMidYMid meet">
+  <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".28"/><stop offset="72%" stop-color="${color}" stop-opacity=".07"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient><filter id="${id}shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  ${grid.map(g=>`<line x1="${L}" y1="${g.yy}" x2="${L+plotW}" y2="${g.yy}" stroke="rgba(158,190,198,.17)" stroke-dasharray="3 6"/><text x="${L-12}" y="${g.yy+4}" text-anchor="end" fill="#8eabb5" font-size="12">${Math.round(g.v)}${suffix||''}</text>`).join('')}
+  <path d="${area}" fill="url(#${id})"/>
+  <path d="${smooth}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#${id}shadow)"/>
+  ${pts.map((p,i)=>i%Math.max(1,Math.floor(nums.length/8))===0||i===nums.length-1?`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#071722" stroke="${color}" stroke-width="2.5"><title>${nums[i]}${suffix||''}</title></circle>`:'').join('')}
+  ${labels.map(i=>`<text x="${x(i)}" y="${h-12}" text-anchor="${i===0?'start':i===nums.length-1?'end':'middle'}" fill="#9ab4bd" font-size="12">${i===0?'NOW':`+${i}H`}</text>`).join('')}
+  <line x1="${L}" y1="${T+plotH}" x2="${L+plotW}" y2="${T+plotH}" stroke="rgba(158,190,198,.25)"/>
+  </svg>`;
  }
  function makeDiscussion(c,d){
   const code=c.weather_code??0,wind=Math.round(c.wind_speed_10m||0),gust=Math.round(c.wind_gusts_10m||0),temp=Math.round(c.temperature_2m||0),dew=Math.round(c.dew_point_2m||0),pop=Math.max(...(d.hourly?.precipitation_probability||[]).slice(0,24),0),hi=Math.max(...(d.daily?.temperature_2m_max||[temp])),lo=Math.min(...(d.daily?.temperature_2m_min||[temp]));
