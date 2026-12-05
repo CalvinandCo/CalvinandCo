@@ -413,6 +413,22 @@ button:hover{filter:brightness(.96);transform:translateY(-1px)}
 .wx-integrity-item strong{display:block;color:#e9f5f4;font-size:.76rem;margin-top:7px;overflow-wrap:anywhere}
 .wx-command-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid rgba(161,211,213,.16);font:600 .57rem Arial;letter-spacing:.1em;color:#82a5a9}
 .wx-placeholder{grid-column:1/-1;padding:14px;color:#9bb8bb;font-size:.75rem}
+
+.wx-module-note{color:#9bb8bb;font-size:.72rem;line-height:1.55;margin:-5px 0 12px}
+.wx-model-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.wx-model-card{padding:13px;border:1px solid rgba(151,207,210,.14);border-radius:11px;background:rgba(3,17,25,.42);min-width:0}
+.wx-model-card span{display:block;color:#83b5b8;font:700 .57rem Arial;letter-spacing:.1em}
+.wx-model-card strong{display:block;color:#f5fbfa;font:500 1.2rem Georgia,serif;margin:8px 0 4px}
+.wx-model-card small{display:block;color:#94afb2;font-size:.64rem;line-height:1.45}
+.wx-model-spread{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px;padding:10px 12px;border-radius:9px;background:rgba(74,148,145,.12);color:#b8d7d5;font-size:.7rem}
+.wx-pro-brief{padding:16px;border:1px solid rgba(151,207,210,.14);border-radius:11px;background:rgba(3,17,25,.42);color:#d8e9e8;font-size:.82rem;line-height:1.7}
+.wx-pro-brief h5{font:500 1.05rem Georgia,serif;color:#fff;margin:0 0 8px}
+.wx-pro-brief p{margin:8px 0}
+.wx-pro-brief .wx-brief-meta{font-size:.64rem;color:#8eafb2;letter-spacing:.08em;text-transform:uppercase}
+.wx-command a{color:#9edbd5;text-decoration:underline}
+@media(max-width:900px){.wx-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wx-model-grid{grid-template-columns:1fr 1fr}}
+
 @media(max-width:900px){.wx-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wx-atmos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-integrity{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.wx-command-top{display:block}.wx-status-stack{text-align:left;justify-items:start;margin-top:14px}.wx-command-grid{grid-template-columns:1fr}.wx-module.wx-wide{grid-column:auto}.wx-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-atmos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-integrity{grid-template-columns:1fr 1fr}.wx-module-head{display:block}.wx-module-unit{display:block;margin-top:7px}}
 
@@ -980,7 +996,38 @@ This branded arcade, its original game interface, compilation, and presentation 
     <div id="wxIntegrity" class="wx-integrity"><div class="wx-placeholder">Source, timestamp and forecast metadata will appear here.</div></div>
    </article>
   </div>
-  <div class="wx-command-foot"><span>DECISION SUPPORT · NOT AN OFFICIAL WARNING SERVICE</span><span>Always follow official NWS alerts and local emergency instructions.</span></div>
+
+   <article class="wx-module wx-wide">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">05 / GLOBAL MODEL CONSENSUS</span><h4>Numerical Model Comparison</h4></div><span class="wx-module-unit">DETERMINISTIC GUIDANCE</span></div>
+    <p class="wx-module-note">Independent global model guidance for the selected location. Differences show forecast spread, not a calibrated probability of an outcome.</p>
+    <div id="wxModelComparison" class="wx-model-grid"><div class="wx-placeholder">Global model guidance will load after the location forecast.</div></div>
+   </article>
+   <article class="wx-module">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">06 / CONVECTIVE ENVIRONMENT</span><h4>Atmospheric Instability</h4></div><span class="wx-module-unit">MODEL DIAGNOSTICS</span></div>
+    <div id="wxStability" class="wx-stat-list"><div class="wx-placeholder">Instability diagnostics awaiting model data.</div></div>
+   </article>
+   <article class="wx-module">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">07 / TROPOSPHERIC STRUCTURE</span><h4>Upper-Air Diagnostics</h4></div><span class="wx-module-unit">PRESSURE LEVELS</span></div>
+    <div id="wxUpperAir" class="wx-stat-list"><div class="wx-placeholder">Upper-air fields awaiting model data.</div></div>
+   </article>
+   <article class="wx-module">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">08 / ENERGY &amp; MOISTURE</span><h4>Radiation &amp; Moisture Budget</h4></div><span class="wx-module-unit">SURFACE / COLUMN</span></div>
+    <div id="wxEnergy" class="wx-stat-list"><div class="wx-placeholder">Radiation and column moisture awaiting model data.</div></div>
+   </article>
+   <article class="wx-module">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">09 / GLOBAL HAZARD NETWORK</span><h4>Official Alert Coverage</h4></div><span class="wx-module-unit">REGIONAL PROVIDERS</span></div>
+    <div id="wxGlobalAlerts" class="wx-stat-list">
+      <div class="wx-stat-row"><span>United States</span><strong>NWS alerts integrated where supported</strong></div>
+      <div class="wx-stat-row"><span>Other countries</span><strong>National warning feeds vary by jurisdiction</strong></div>
+      <div class="wx-stat-row"><span>Global hazard context</span><strong><a href="https://www.gdacs.org/" target="_blank" rel="noopener">Open GDACS global alerts ↗</a></strong></div>
+    </div>
+   </article>
+   <article class="wx-module wx-wide">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">10 / FORECAST DESK</span><h4>Operational Forecast Briefing</h4></div><span class="wx-module-unit">AUTOMATED DRAFT · HUMAN REVIEW</span></div>
+    <div id="wxProBrief" class="wx-pro-brief"><div class="wx-placeholder">A location-specific briefing will be assembled from the forecast data.</div></div>
+   </article>
+
+  <div class="wx-command-foot"><span>GLOBAL MODEL-BASED DECISION SUPPORT · NOT AN OFFICIAL WARNING SERVICE</span><span>Always follow official NWS alerts and local emergency instructions.</span></div>
  </section>
 
  <div class="weather-intel-grid">
@@ -1505,15 +1552,89 @@ renderBadges();
   $id('wxIntegrity').innerHTML=integrity.map(x=>`<div class="wx-integrity-item"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
  }
 
+
+ function renderWxAdvanced(d,name){
+  const h=d.hourly||{},idx=Math.max(0,(h.time||[]).findIndex(x=>new Date(x)>=new Date()));
+  const at=key=>h[key]?.[idx]??null, fmt=(v,u='',digits=0)=>v==null||!Number.isFinite(Number(v))?'Unavailable':`${Number(v).toFixed(digits)}${u}`;
+  const rows=(items)=>items.map(([a,b])=>`<div class="wx-stat-row"><span>${a}</span><strong>${b}</strong></div>`).join('');
+  const stability=[
+   ['CAPE',fmt(at('cape'),' J/kg'),'Atmospheric buoyant energy'],
+   ['Lifted index',fmt(at('lifted_index'),' K',1),'Negative values can indicate instability'],
+   ['Convective inhibition',fmt(at('convective_inhibition'),' J/kg'),'Energy barrier to convection'],
+   ['Freezing level',at('freezing_level_height')==null?'Unavailable':fmt(at('freezing_level_height')/1000,' km',2),'Modelled height above sea level'],
+   ['Boundary-layer height',fmt(at('boundary_layer_height'),' m'),'Modelled planetary boundary layer']
+  ];
+  document.getElementById('wxStability').innerHTML=rows(stability);
+  const upper=[
+   ['850 hPa temperature',fmt(at('temperature_850hPa'),' °F',1),'Lower-tropospheric thermal field'],
+   ['850 hPa wind',fmt(at('wind_speed_850hPa'),' mph',1),'Wind speed at pressure level'],
+   ['850 hPa wind direction',at('wind_direction_850hPa')==null?'Unavailable':`${Math.round(at('wind_direction_850hPa'))}°`,'Meteorological direction'],
+   ['700 hPa relative humidity',fmt(at('relative_humidity_700hPa'),'%',0),'Mid-level moisture'],
+   ['500 hPa temperature',fmt(at('temperature_500hPa'),' °F',1),'Middle-tropospheric thermal field'],
+   ['500 hPa geopotential height',fmt(at('geopotential_height_500hPa'),' m',0),'Synoptic-scale height field'],
+   ['700 hPa cloud cover',fmt(at('cloud_cover_700hPa'),'%',0),'Mid-level cloud fraction']
+  ];
+  document.getElementById('wxUpperAir').innerHTML=rows(upper);
+  const energy=[
+   ['Shortwave solar radiation',fmt(at('shortwave_radiation'),' W/m²',0),'Hourly mean at surface'],
+   ['Total-column water vapour',fmt(at('total_column_integrated_water_vapour'),' kg/m²',1),'Integrated atmospheric moisture'],
+   ['Wet-bulb temperature',fmt(at('wet_bulb_temperature_2m'),' °F',1),'Evaporative cooling / precipitation phase context']
+  ];
+  document.getElementById('wxEnergy').innerHTML=rows(energy);
+  const c=d.current||{},day=d.daily||{};
+  const maxT=day.temperature_2m_max?.[0],minT=day.temperature_2m_min?.[0],pop=day.precipitation_probability_max?.[0],gust=day.wind_gusts_10m_max?.[0];
+  const weatherText=(code)=>{if(code==null)return 'conditions are not available';return codeInfo(code,true)[1].toLowerCase();};
+  const paragraphs=[
+   `For ${name}, the current model guidance indicates ${weatherText(c.weather_code)}, with an air temperature of ${fmt(c.temperature_2m,'°F',0)} and a feels-like temperature of ${fmt(c.apparent_temperature,'°F',0)}.`,
+   `The first forecast day currently carries a high near ${fmt(maxT,'°F',0)} and a low near ${fmt(minT,'°F',0)}. The maximum precipitation probability is ${fmt(pop,'%',0)}, with a forecast peak gust near ${fmt(gust,' mph',0)}.`,
+   `Atmospheric diagnostics show CAPE of ${fmt(at('cape'),' J/kg',0)}, a lifted index of ${fmt(at('lifted_index'),' K',1)}, and a modelled freezing level of ${at('freezing_level_height')==null?'unavailable':fmt(at('freezing_level_height')/1000,' km',1)}. These fields should be interpreted alongside radar, satellite imagery, observations and local warnings.`
+  ];
+  document.getElementById('wxProBrief').innerHTML=`<div class="wx-brief-meta">Automated forecast draft · ${safe(d.timezone||'local time')} · Review before broadcast</div><h5>Forecast desk briefing — ${safe(name)}</h5>${paragraphs.map(p=>`<p>${safe(p)}</p>`).join('')}<p><strong>Operational note:</strong> This is a machine-assembled summary of forecast-model output, not an independently authored meteorologist discussion or an official warning.</p>`;
+ }
+ async function loadWxModelComparison(lat,lon){
+  const host=document.getElementById('wxModelComparison');
+  const models=[
+   {id:'ecmwf_ifs025',label:'ECMWF IFS',source:'European Centre for Medium-Range Weather Forecasts'},
+   {id:'ncep_gfs_global',label:'NOAA GFS',source:'U.S. National Centers for Environmental Prediction'},
+   {id:'icon_global',label:'DWD ICON',source:'German Weather Service'},
+   {id:'cma_grapes_global',label:'CMA GRAPES',source:'China Meteorological Administration'}
+  ];
+  host.innerHTML=models.map(m=>`<div class="wx-model-card"><span>${m.label}</span><strong>Loading…</strong><small>${m.source}</small></div>`).join('');
+  const results=await Promise.allSettled(models.map(async m=>{
+   const u=new URL('https://api.open-meteo.com/v1/forecast');
+   u.search=new URLSearchParams({latitude:lat,longitude:lon,models:m.id,current:'temperature_2m,precipitation,wind_speed_10m',hourly:'temperature_2m,precipitation,wind_speed_10m',forecast_days:'2',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:'auto'}).toString();
+   const r=await fetch(u);if(!r.ok)throw new Error('Model unavailable ('+r.status+')');
+   const d=await r.json();if(!d.current)throw new Error('No current model output');
+   return {model:m,data:d};
+  }));
+  const good=results.filter(x=>x.status==='fulfilled').map(x=>x.value);
+  host.innerHTML=results.map((r,i)=>{
+   const m=models[i];
+   if(r.status!=='fulfilled')return `<div class="wx-model-card"><span>${m.label}</span><strong>Unavailable</strong><small>${m.source}<br>${safe(r.reason?.message||'No data returned')}</small></div>`;
+   const c=r.value.data.current;
+   return `<div class="wx-model-card"><span>${m.label}</span><strong>${Number(c.temperature_2m).toFixed(1)}°F</strong><small>${m.source}<br>Wind ${Number(c.wind_speed_10m).toFixed(1)} mph · Precip ${c.precipitation==null?'—':Number(c.precipitation).toFixed(2)+' in'}<br>Valid ${safe(c.time||'time not supplied')}</small></div>`;
+  }).join('');
+  if(good.length){
+   const temps=good.map(x=>Number(x.data.current.temperature_2m)).filter(Number.isFinite);
+   const spread=temps.length>1?Math.max(...temps)-Math.min(...temps):null;
+   const note=spread==null?'Only one model returned usable data.':`Current temperature spread across ${temps.length} available models: ${spread.toFixed(1)}°F.`;
+   host.insertAdjacentHTML('beforeend',`<div class="wx-model-spread" style="grid-column:1/-1"><strong>MODEL SPREAD</strong><span>${note}</span><span>Model disagreement is not a calibrated confidence interval.</span></div>`);
+  }else{
+   host.insertAdjacentHTML('beforeend','<div class="wx-placeholder" style="grid-column:1/-1">No comparison models returned data. The primary forecast remains available above.</div>');
+  }
+ }
+
  async function forecast(lat,lon,name){
   status('Loading forecast models, hourly outlook and local alerts…');
   $('weatherResults').classList.add('hidden');
   const u=new URL('https://api.open-meteo.com/v1/forecast');
-  u.search=new URLSearchParams({latitude:lat,longitude:lon,current:'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day,dew_point_2m,pressure_msl,surface_pressure,cloud_cover,visibility,uv_index',hourly:'temperature_2m,precipitation_probability,precipitation,rain,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,relative_humidity_2m,dew_point_2m,cloud_cover,visibility,uv_index',daily:'weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,rain_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset,uv_index_max',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:'auto',forecast_days:'7'}).toString();
+  u.search=new URLSearchParams({latitude:lat,longitude:lon,current:'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day,dew_point_2m,pressure_msl,surface_pressure,cloud_cover,visibility,uv_index',hourly:'temperature_2m,precipitation_probability,precipitation,rain,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,relative_humidity_2m,dew_point_2m,cloud_cover,visibility,uv_index,cape,lifted_index,convective_inhibition,freezing_level_height,boundary_layer_height,shortwave_radiation,total_column_integrated_water_vapour,wet_bulb_temperature_2m,temperature_850hPa,temperature_500hPa,geopotential_height_500hPa,wind_speed_850hPa,wind_direction_850hPa,relative_humidity_700hPa,cloud_cover_700hPa',daily:'weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,rain_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset,uv_index_max',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:'auto',forecast_days:'7'}).toString();
   const r=await fetch(u);if(!r.ok)throw new Error('Weather service returned '+r.status);
   const d=await r.json();if(!d.daily?.time?.length)throw new Error('No forecast data was returned for this location.');
   const c=d.current||{},ci=codeInfo(c.weather_code,!!c.is_day);
   renderWxCommand(c,d);
+  renderWxAdvanced(d,name);
+  loadWxModelComparison(lat,lon).catch(err=>{const el=document.getElementById('wxModelComparison');if(el)el.innerHTML='<div class="wx-placeholder">Model comparison temporarily unavailable. Primary forecast data is unaffected.</div>';});
   $('weatherCurrent').innerHTML=`<div><div class="weather-place">${safe(name)}</div><div class="weather-condition">${ci[0]} ${ci[1]}</div><div class="weather-current-details"><span>Feels like ${Math.round(c.apparent_temperature)}°F</span><span>Humidity ${c.relative_humidity_2m}%</span><span>Wind ${Math.round(c.wind_speed_10m)} mph</span></div></div><div class="weather-temp">${Math.round(c.temperature_2m)}°</div>`;
   $('weatherTimezone').textContent=(d.timezone||'Local time').replaceAll('_',' ');
   $('weatherForecast').innerHTML=d.daily.time.map((day,i)=>{const info=codeInfo(d.daily.weather_code[i],true),rain=d.daily.precipitation_probability_max?.[i];return `<article class="weather-day"><div class="weather-day-name">${safe(dateLabel(day))}</div><div class="weather-day-icon" aria-hidden="true">${info[0]}</div><div class="weather-day-desc">${safe(info[1])}</div><div class="weather-day-temps"><span>${Math.round(d.daily.temperature_2m_max[i])}°</span><span>${Math.round(d.daily.temperature_2m_min[i])}°</span></div><div class="weather-rain">${rain==null?'':`Precipitation ${rain}%`}</div></article>`}).join('');
