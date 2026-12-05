@@ -928,7 +928,8 @@ nav.main-tabs #tabAccount{display:inline-flex!important;visibility:visible!impor
 @media(max-width:600px){#calvinMaps .calvin-maps-head{min-height:0;padding:18px 0}#calvinMaps .calvin-maps-head h3{font-size:clamp(2.1rem,11vw,3.6rem)}#calvinMaps .cc-route-inputs{grid-template-columns:1fr 36px 1fr}#calvinMaps #ccRouteMode{grid-column:1/2}#calvinMaps #ccRouteForm button[type=submit],#calvinMaps #ccRefreshRoute{grid-column:2/4}}
 </style>
 
-</head><body>
+<style id="executive-precise-timestamps">#executiveTab .eb-published-time{display:block;line-height:1.55;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#executiveTab .eb-time-utc{color:#86cbd5;font-size:.92em}#executiveTab .eb-time-age{color:#d7b77b;font-size:.92em}#executiveTab .eb-time-unverified{color:#f0bd82;font-size:.9em}#executiveTab time{cursor:help}
+</style></head><body>
 <header>
 <div class="masthead">
   <button id="memberLiveBadge" class="member-live-badge hidden" type="button" aria-label="Exclusive member access — Calvin and Company" title="Exclusive member access — view account and sign out" onclick="switchMainTab('account')"><span class="live-dot"></span><span class="member-live-copy"><span class="member-live-title">EXCLUSIVE MEMBER ACCESS</span><span class="member-live-subtitle">CALVIN &amp; CO.</span></span></button>
@@ -2343,6 +2344,29 @@ renderBadges();
  const $=id=>document.getElementById(id);
  const clean=s=>{const d=document.createElement('div');d.innerHTML=s||'';return(d.textContent||'').replace(/\s+/g,' ').trim()};
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ // Only call a timestamp exact when the publisher supplied an explicit timezone.
+ // Prefer ISO-8601 where available; never silently interpret a timezone-less date as local time.
+ function publicationInstant(item){
+  const raw=String(item.isoDate||item.pubDate||item.published||item.date||'').trim();
+  if(!raw)return null;
+  const hasZone=/(?:Z|[+-]\d{2}:?\d{2}|\b(?:UTC|GMT|EST|EDT|CST|CDT|MST|MDT|PST|PDT)\b)$/i.test(raw);
+  if(!hasZone)return null;
+  const ms=Date.parse(raw);
+  return Number.isFinite(ms)?{ms,raw}:null;
+ }
+ function relativeAge(ms){
+  const delta=Math.max(0,Date.now()-ms),mins=Math.floor(delta/60000);
+  if(mins<1)return 'just now';if(mins<60)return mins+' min ago';
+  const hours=Math.floor(mins/60);if(hours<24)return hours+' hr '+(mins%60)+' min ago';
+  const days=Math.floor(hours/24);return days+' day'+(days===1?'':'s')+' '+(hours%24)+' hr ago';
+ }
+ function exactTimestamp(item){
+  const stamp=publicationInstant(item);if(!stamp)return '<span class="eb-time-unverified">Publisher timestamp unavailable or timezone unspecified</span>';
+  const d=new Date(stamp.ms);
+  const local=new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,timeZoneName:'short'}).format(d);
+  const utc=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'UTC',timeZoneName:'short'}).format(d);
+  return '<time datetime="'+d.toISOString()+'" title="Publisher value: '+esc(stamp.raw)+' | UTC: '+esc(d.toISOString())+'">Published '+esc(local)+' <span class="eb-time-utc">· '+esc(utc)+'</span> <span class="eb-time-age">· '+esc(relativeAge(stamp.ms))+'</span></time>';
+ }
  async function fetchFeed(f){
   const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.url),{cache:'no-store'});
   if(!r.ok)throw Error(f.name+' HTTP '+r.status);
@@ -2353,8 +2377,7 @@ renderBadges();
   const el=$(id);if(!items.length){el.innerHTML='<div class="eb-placeholder">No live headlines returned for this topic. Try refreshing.</div>';return;}
   el.innerHTML=items.slice(0,4).map(x=>{
    const title=clean(x.title),desc=clean(x.description||x.contentSnippet||'').slice(0,240),url=x.link||'';
-   const d=x.pubDate?new Date(x.pubDate):null,when=d&&!isNaN(d)?d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Latest';
-   return '<article class="eb-story"><h4>'+esc(title)+'</h4><p>'+esc(desc||'Open the original report for full context.')+'</p><div class="eb-story-meta"><span>'+esc(x._source)+' · '+esc(when)+'</span>'+(url&&/^https?:\/\//i.test(url)?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Read source ↗</a>':'')+'</div></article>';
+   return '<article class="eb-story"><h4>'+esc(title)+'</h4><p>'+esc(desc||'Open the original report for full context.')+'</p><div class="eb-story-meta"><span>'+esc(x._source)+'</span><span class="eb-published-time">'+exactTimestamp(x)+'</span>'+(url&&/^https?:\/\//i.test(url)?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Read source ↗</a>':'')+'</div></article>';
   }).join('');
  }
  async function load(){
@@ -2365,14 +2388,13 @@ renderBadges();
   const all=await Promise.all(keys.map(async([k,id])=>{
    const res=await Promise.allSettled(groups[k].map(fetchFeed));
    const items=res.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
-   const seen=new Set();const uniq=items.filter(x=>{const key=clean(x.title).toLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>new Date(b.pubDate||0)-new Date(a.pubDate||0));
+   const seen=new Set();const uniq=items.filter(x=>{const key=clean(x.title).toLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>(publicationInstant(b)?.ms||0)-(publicationInstant(a)?.ms||0));
    renderGroup(id,uniq);return {k,items:uniq,ok:res.filter(x=>x.status==='fulfilled').length,failed:res.filter(x=>x.status==='rejected').length};
   }));
-  const failed=all.reduce((n,x)=>n+x.failed,0);const merged=all.flatMap(x=>x.items).sort((a,b)=>new Date(b.pubDate||0)-new Date(a.pubDate||0));
+  const failed=all.reduce((n,x)=>n+x.failed,0);const merged=all.flatMap(x=>x.items).sort((a,b)=>(publicationInstant(b)?.ms||0)-(publicationInstant(a)?.ms||0));
   const lead=merged[0];
   if(lead){
-   const d=lead.pubDate?new Date(lead.pubDate):null,when=d&&!isNaN(d)?d.toLocaleString(undefined,{month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'Latest publisher update';
-   $('ebLead').innerHTML='<span class="eb-label">THE LEAD STORY · '+esc(lead._source)+'</span><h3>'+esc(clean(lead.title))+'</h3><p>'+esc(clean(lead.description||lead.contentSnippet||'Open the original report for the full story.').slice(0,420))+'</p><div class="eb-lead-meta"><span>'+esc(when)+'</span>'+(lead.link&&/^https?:\/\//i.test(lead.link)?'<a href="'+esc(lead.link)+'" target="_blank" rel="noopener noreferrer">Read original report ↗</a>':'')+'</div>';
+   $('ebLead').innerHTML='<span class="eb-label">THE LEAD STORY · '+esc(lead._source)+'</span><h3>'+esc(clean(lead.title))+'</h3><p>'+esc(clean(lead.description||lead.contentSnippet||'Open the original report for the full story.').slice(0,420))+'</p><div class="eb-lead-meta"><span class="eb-published-time">'+exactTimestamp(lead)+'</span>'+(lead.link&&/^https?:\/\//i.test(lead.link)?'<a href="'+esc(lead.link)+'" target="_blank" rel="noopener noreferrer">Read original report ↗</a>':'')+'</div>';
    $('ebStatus').textContent='Retrieved '+all.reduce((n,x)=>n+x.items.length,0)+' current headlines. '+all.reduce((n,x)=>n+x.ok,0)+' source feeds responded; '+failed+' did not respond this refresh.';
    $('ebUpdated').textContent='Retrieved '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · Publisher RSS · select discovery feeds';
   }else{
