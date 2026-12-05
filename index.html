@@ -928,8 +928,85 @@ nav.main-tabs #tabAccount{display:inline-flex!important;visibility:visible!impor
 @media(max-width:600px){#calvinMaps .calvin-maps-head{min-height:0;padding:18px 0}#calvinMaps .calvin-maps-head h3{font-size:clamp(2.1rem,11vw,3.6rem)}#calvinMaps .cc-route-inputs{grid-template-columns:1fr 36px 1fr}#calvinMaps #ccRouteMode{grid-column:1/2}#calvinMaps #ccRouteForm button[type=submit],#calvinMaps #ccRefreshRoute{grid-column:2/4}}
 </style>
 
-<style id="executive-precise-timestamps">#executiveTab .eb-published-time{display:block;line-height:1.55;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#executiveTab .eb-time-utc{color:#86cbd5;font-size:.92em}#executiveTab .eb-time-age{color:#d7b77b;font-size:.92em}#executiveTab .eb-time-unverified{color:#f0bd82;font-size:.9em}#executiveTab time{cursor:help}
-</style></head><body>
+
+<style id="calvin-maps-mobile-address-and-gps-fix">
+/* Mobile directions: make both addresses full-width, readable bars. */
+@media (max-width:700px){
+  #calvinMaps .cc-route-form{width:100%;min-width:0}
+  #calvinMaps .cc-route-inputs{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto auto auto auto !important;
+    gap:10px !important;
+    width:100% !important;
+  }
+  #calvinMaps .cc-route-inputs .cc-address-field,
+  #calvinMaps .cc-route-inputs .cc-address-field[for="ccRouteTo"]{
+    grid-column:1 !important;
+    grid-row:auto !important;
+    display:flex !important;
+    flex-direction:column !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:86px !important;
+    box-sizing:border-box !important;
+    padding:12px 14px !important;
+    border:1px solid rgba(92,205,232,.38) !important;
+    border-radius:12px !important;
+    background:rgba(4,20,33,.9) !important;
+  }
+  #calvinMaps .cc-route-inputs .cc-address-field>span{
+    display:block !important;
+    margin:0 0 7px !important;
+    font-size:.68rem !important;
+    letter-spacing:.12em !important;
+    font-weight:800 !important;
+  }
+  #calvinMaps .cc-route-inputs .cc-address-field input{
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    height:42px !important;
+    padding:4px 0 !important;
+    box-sizing:border-box !important;
+    font-size:16px !important;
+    line-height:1.35 !important;
+    color:#f1fbff !important;
+    white-space:normal !important;
+  }
+  #calvinMaps .cc-route-inputs #ccSwapRoute{
+    grid-column:1 !important;
+    grid-row:auto !important;
+    justify-self:center !important;
+    align-self:center !important;
+    width:44px !important;
+    min-width:44px !important;
+    min-height:36px !important;
+    transform:rotate(90deg);
+  }
+  #calvinMaps .cc-route-inputs #ccRouteMode{
+    grid-column:1 !important;
+    grid-row:auto !important;
+    width:100% !important;
+    min-height:46px !important;
+    font-size:16px !important;
+  }
+  #calvinMaps .cc-route-actions{
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    width:100% !important;
+    gap:9px !important;
+  }
+  #calvinMaps .cc-route-actions button{
+    width:100% !important;
+    min-width:0 !important;
+    min-height:46px !important;
+    font-size:.82rem !important;
+  }
+  #calvinMaps #ccGpsPrivacy p{font-size:.82rem;line-height:1.55}
+}
+</style>
+</head><body>
 <header>
 <div class="masthead">
   <button id="memberLiveBadge" class="member-live-badge hidden" type="button" aria-label="Exclusive member access — Calvin and Company" title="Exclusive member access — view account and sign out" onclick="switchMainTab('account')"><span class="live-dot"></span><span class="member-live-copy"><span class="member-live-title">EXCLUSIVE MEMBER ACCESS</span><span class="member-live-subtitle">CALVIN &amp; CO.</span></span></button>
@@ -1235,14 +1312,14 @@ This branded arcade, its original game interface, compilation, and presentation 
    <form id="ccRouteForm" class="cc-map-form cc-route-form"><label>Live directions</label><div class="cc-route-inputs"><label class="cc-address-field" for="ccRouteFrom"><span>STARTING POINT</span><input id="ccRouteFrom" type="text" placeholder="Enter starting address" autocomplete="street-address" required></label><button type="button" id="ccSwapRoute" class="cc-swap" aria-label="Swap start and destination" title="Swap addresses">⇅</button><label class="cc-address-field" for="ccRouteTo"><span>DESTINATION</span><input id="ccRouteTo" type="text" placeholder="Enter destination address" autocomplete="street-address" required></label><select id="ccRouteMode" aria-label="Travel mode"><option value="driving">Drive</option><option value="walking">Walk</option><option value="cycling">Cycle</option><option value="transit">Bus / transit</option></select></div><div class="cc-map-actions cc-route-actions"><button type="submit">Get directions</button><button type="button" id="ccStartNavigation" disabled title="Calculate a route first, then start GPS-guided route following">▶ Start navigation</button><button type="button" id="ccRefreshRoute" title="Recalculate using the same start, destination and travel mode">↻ Refresh directions</button><span>Refresh keeps both addresses and your selected travel mode</span></div></form>
   </div>
   <div class="cc-map-filterbar"><span>MAP LAYERS</span><label><input type="checkbox" id="ccLayerRoadworks" checked> Road works</label><label><input type="checkbox" id="ccLayerHazards" checked> Mapped hazards</label><label><input type="checkbox" id="ccLayerTraffic"> Live traffic <em>provider connection required</em></label><button type="button" id="ccDeviceTrack">Start secure GPS navigation</button><button type="button" id="ccStopTrack" disabled>End location session</button><button type="button" id="ccRefreshMap">Refresh map data</button><button type="button" id="ccRecenterMap" title="Return to the map starting point">◎ Recenter</button><button type="button" id="ccStreetView" title="Open street-level imagery for the selected map point">▣ Real-world view</button></div>
-  <div id="ccGpsPrivacy" class="cc-gps-notice" role="status" aria-live="polite"><span class="cc-gps-shield">◈</span><div><strong>DEVICE LOCATION CONTROL</strong><p>GPS navigation is off. Your location is used only after you choose to start and grant your browser permission. You can end the location session at any time.</p></div><span id="ccGpsState" class="cc-gps-state">NOT ACTIVE</span></div>
+  <div id="ccGpsPrivacy" class="cc-gps-notice" role="status" aria-live="polite"><span class="cc-gps-shield">◈</span><div><strong>DEVICE LOCATION CONTROL</strong><p>On desktop or mobile, select <b>◎ My location</b> on the map to request this device’s location. Allow location access in your browser and, on desktop, enable Location Services in your operating system. Keep the page open while tracking. Select <b>■ Stop location</b> or <b>End location session</b> to turn tracking off.</p></div><span id="ccGpsState" class="cc-gps-state">NOT ACTIVE</span></div>
   <div id="ccStreetViewStatus" class="cc-map-source" role="status" aria-live="polite">REAL-WORLD VIEW · Select a point on the map to inspect available street-level imagery.</div>
   <div class="cc-map-layout"><div class="cc-map-stage">
    <div id="ccMainMap" role="application" aria-label="Interactive directions map with route guidance and GPS location"></div>
    <div class="cc-map-viewport-controls" aria-label="Map controls">
     <button type="button" id="ccDirectionsZoomIn" title="Zoom in" aria-label="Zoom in">＋</button>
     <button type="button" id="ccDirectionsZoomOut" title="Zoom out" aria-label="Zoom out">−</button>
-    <button type="button" id="ccDirectionsMyLocation" title="Center on current device location" aria-label="Center on current device location">◎ My location</button>
+    <button type="button" id="ccDirectionsMyLocation" title="Start device location tracking and center the map" aria-label="Start device location tracking">◎ My location</button>
    </div>
    <section id="ccStreetViewer" class="cc-street-viewer" aria-label="Street-level real-world view" aria-hidden="true">
     <div class="cc-street-viewer-head"><div><span>CALVIN &amp; CO. · SPATIAL INTELLIGENCE</span><strong>REAL-WORLD VIEW</strong><small id="ccStreetViewerLocation">Street-level imagery · availability varies by location</small></div><div class="cc-street-viewer-actions"><a id="ccStreetOpenExternal" href="#" target="_blank" rel="noopener noreferrer">Open externally ↗</a><button type="button" id="ccStreetClose">✕ Exit real-world view</button></div></div>
@@ -2344,29 +2421,6 @@ renderBadges();
  const $=id=>document.getElementById(id);
  const clean=s=>{const d=document.createElement('div');d.innerHTML=s||'';return(d.textContent||'').replace(/\s+/g,' ').trim()};
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- // Only call a timestamp exact when the publisher supplied an explicit timezone.
- // Prefer ISO-8601 where available; never silently interpret a timezone-less date as local time.
- function publicationInstant(item){
-  const raw=String(item.isoDate||item.pubDate||item.published||item.date||'').trim();
-  if(!raw)return null;
-  const hasZone=/(?:Z|[+-]\d{2}:?\d{2}|\b(?:UTC|GMT|EST|EDT|CST|CDT|MST|MDT|PST|PDT)\b)$/i.test(raw);
-  if(!hasZone)return null;
-  const ms=Date.parse(raw);
-  return Number.isFinite(ms)?{ms,raw}:null;
- }
- function relativeAge(ms){
-  const delta=Math.max(0,Date.now()-ms),mins=Math.floor(delta/60000);
-  if(mins<1)return 'just now';if(mins<60)return mins+' min ago';
-  const hours=Math.floor(mins/60);if(hours<24)return hours+' hr '+(mins%60)+' min ago';
-  const days=Math.floor(hours/24);return days+' day'+(days===1?'':'s')+' '+(hours%24)+' hr ago';
- }
- function exactTimestamp(item){
-  const stamp=publicationInstant(item);if(!stamp)return '<span class="eb-time-unverified">Publisher timestamp unavailable or timezone unspecified</span>';
-  const d=new Date(stamp.ms);
-  const local=new Intl.DateTimeFormat(undefined,{year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,timeZoneName:'short'}).format(d);
-  const utc=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'UTC',timeZoneName:'short'}).format(d);
-  return '<time datetime="'+d.toISOString()+'" title="Publisher value: '+esc(stamp.raw)+' | UTC: '+esc(d.toISOString())+'">Published '+esc(local)+' <span class="eb-time-utc">· '+esc(utc)+'</span> <span class="eb-time-age">· '+esc(relativeAge(stamp.ms))+'</span></time>';
- }
  async function fetchFeed(f){
   const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.url),{cache:'no-store'});
   if(!r.ok)throw Error(f.name+' HTTP '+r.status);
@@ -2377,7 +2431,8 @@ renderBadges();
   const el=$(id);if(!items.length){el.innerHTML='<div class="eb-placeholder">No live headlines returned for this topic. Try refreshing.</div>';return;}
   el.innerHTML=items.slice(0,4).map(x=>{
    const title=clean(x.title),desc=clean(x.description||x.contentSnippet||'').slice(0,240),url=x.link||'';
-   return '<article class="eb-story"><h4>'+esc(title)+'</h4><p>'+esc(desc||'Open the original report for full context.')+'</p><div class="eb-story-meta"><span>'+esc(x._source)+'</span><span class="eb-published-time">'+exactTimestamp(x)+'</span>'+(url&&/^https?:\/\//i.test(url)?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Read source ↗</a>':'')+'</div></article>';
+   const d=x.pubDate?new Date(x.pubDate):null,when=d&&!isNaN(d)?d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Latest';
+   return '<article class="eb-story"><h4>'+esc(title)+'</h4><p>'+esc(desc||'Open the original report for full context.')+'</p><div class="eb-story-meta"><span>'+esc(x._source)+' · '+esc(when)+'</span>'+(url&&/^https?:\/\//i.test(url)?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Read source ↗</a>':'')+'</div></article>';
   }).join('');
  }
  async function load(){
@@ -2388,13 +2443,14 @@ renderBadges();
   const all=await Promise.all(keys.map(async([k,id])=>{
    const res=await Promise.allSettled(groups[k].map(fetchFeed));
    const items=res.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
-   const seen=new Set();const uniq=items.filter(x=>{const key=clean(x.title).toLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>(publicationInstant(b)?.ms||0)-(publicationInstant(a)?.ms||0));
+   const seen=new Set();const uniq=items.filter(x=>{const key=clean(x.title).toLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>new Date(b.pubDate||0)-new Date(a.pubDate||0));
    renderGroup(id,uniq);return {k,items:uniq,ok:res.filter(x=>x.status==='fulfilled').length,failed:res.filter(x=>x.status==='rejected').length};
   }));
-  const failed=all.reduce((n,x)=>n+x.failed,0);const merged=all.flatMap(x=>x.items).sort((a,b)=>(publicationInstant(b)?.ms||0)-(publicationInstant(a)?.ms||0));
+  const failed=all.reduce((n,x)=>n+x.failed,0);const merged=all.flatMap(x=>x.items).sort((a,b)=>new Date(b.pubDate||0)-new Date(a.pubDate||0));
   const lead=merged[0];
   if(lead){
-   $('ebLead').innerHTML='<span class="eb-label">THE LEAD STORY · '+esc(lead._source)+'</span><h3>'+esc(clean(lead.title))+'</h3><p>'+esc(clean(lead.description||lead.contentSnippet||'Open the original report for the full story.').slice(0,420))+'</p><div class="eb-lead-meta"><span class="eb-published-time">'+exactTimestamp(lead)+'</span>'+(lead.link&&/^https?:\/\//i.test(lead.link)?'<a href="'+esc(lead.link)+'" target="_blank" rel="noopener noreferrer">Read original report ↗</a>':'')+'</div>';
+   const d=lead.pubDate?new Date(lead.pubDate):null,when=d&&!isNaN(d)?d.toLocaleString(undefined,{month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'Latest publisher update';
+   $('ebLead').innerHTML='<span class="eb-label">THE LEAD STORY · '+esc(lead._source)+'</span><h3>'+esc(clean(lead.title))+'</h3><p>'+esc(clean(lead.description||lead.contentSnippet||'Open the original report for the full story.').slice(0,420))+'</p><div class="eb-lead-meta"><span>'+esc(when)+'</span>'+(lead.link&&/^https?:\/\//i.test(lead.link)?'<a href="'+esc(lead.link)+'" target="_blank" rel="noopener noreferrer">Read original report ↗</a>':'')+'</div>';
    $('ebStatus').textContent='Retrieved '+all.reduce((n,x)=>n+x.items.length,0)+' current headlines. '+all.reduce((n,x)=>n+x.ok,0)+' source feeds responded; '+failed+' did not respond this refresh.';
    $('ebUpdated').textContent='Retrieved '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · Publisher RSS · select discovery feeds';
   }else{
@@ -2550,6 +2606,16 @@ renderBadges();
  #calvinMaps .cc-map-filterbar button{font-size:.65rem}
 }
 
+
+#calvinMaps #ccGpsPrivacy{line-height:1.5}
+#calvinMaps #ccGpsPrivacy p{line-height:1.55}
+#calvinMaps #ccDirectionsMyLocation{min-width:118px}
+@media(max-width:700px){
+ #calvinMaps #ccGpsPrivacy{display:flex;align-items:flex-start;gap:10px;padding:13px;margin:10px 0;border-radius:12px}
+ #calvinMaps #ccGpsPrivacy p{font-size:.82rem;line-height:1.55;margin:5px 0 0}
+ #calvinMaps #ccGpsPrivacy .cc-gps-state{white-space:nowrap;font-size:.62rem}
+ #calvinMaps .cc-map-viewport-controls #ccDirectionsMyLocation{min-width:124px;min-height:46px;font-size:.76rem}
+}
 </style>
 
 
@@ -2614,20 +2680,12 @@ renderBadges();
  $('ccDirectionsZoomOut').addEventListener('click',()=>{if(init())map.zoomOut();});
  $('ccDirectionsMyLocation').addEventListener('click',()=>{
   if(!init())return;
-  if(latestGpsPoint){map.setView(latestGpsPoint,Math.max(map.getZoom(),17),{animate:true});streetPoint=latestGpsPoint;return;}
-  if(!navigator.geolocation){$('ccStreetViewStatus').textContent='This browser does not support device location.';return;}
-  $('ccStreetViewStatus').textContent='Requesting your current device location. Approve the browser permission if prompted.';
-  navigator.geolocation.getCurrentPosition(pos=>{
-   const p=[pos.coords.latitude,pos.coords.longitude];latestGpsPoint=p;streetPoint=p;map.setView(p,17,{animate:true});
-   if(deviceMarker)deviceMarker.setLatLng(p);else deviceMarker=L.circleMarker(p,{radius:9,color:'#fff',weight:3,fillColor:'#09bdf3',fillOpacity:1}).addTo(map).bindPopup('YOUR DEVICE · CURRENT LOCATION');
-   const acc=Number.isFinite(pos.coords.accuracy)?pos.coords.accuracy:0;
-   if(deviceAccuracy)deviceAccuracy.setLatLng(p).setRadius(acc);else deviceAccuracy=L.circle(p,{radius:acc,color:'#26c7f4',weight:1,opacity:.65,fillColor:'#26c7f4',fillOpacity:.08}).addTo(map);
-   $('ccStreetViewStatus').textContent='Map centered on your latest device location. Reported GPS accuracy: '+Math.round(acc)+' m. This is a device estimate, not a guarantee.';
-  },err=>{$('ccStreetViewStatus').textContent=err.code===1?'Location permission was denied. Allow location access in your browser to center the map.':'Current location is unavailable. Check GPS reception and try again.';},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+  // The map's My Location control is the primary mobile entry point for device-location permission and continuous tracking.
+  if(deviceWatch!==null){stopBtn?.click();return;}
+  if(!navigator.geolocation){$('ccStreetViewStatus').textContent='This browser does not support device location. Try a supported mobile browser.';gpsNotice('UNAVAILABLE','This browser does not support device location.');return;}
+  $('ccStreetViewStatus').textContent='Requesting device location. Approve the browser permission prompt to activate live location tracking.';
+  if(trackBtn)trackBtn.click();
  });
- 
-function openStreetView(){if(!init())return;const c=streetPoint||latestGpsPoint||[map.getCenter().lat,map.getCenter().lng];const pano='https://www.google.com/maps?layer=c&cbll='+encodeURIComponent(c[0]+','+c[1])+'&cbp=11,0,0,0,0&output=svembed';const external='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+encodeURIComponent(c[0]+','+c[1]);$('ccStreetFrame').src=pano;$('ccStreetOpenExternal').href=external;$('ccStreetViewerLocation').textContent=(latestGpsPoint&&streetPoint===latestGpsPoint?'Current device location':'Selected/search location')+' · '+c[0].toFixed(5)+', '+c[1].toFixed(5)+' · Street View coverage varies';$('ccStreetViewer').classList.add('active');$('ccStreetViewer').setAttribute('aria-hidden','false');$('ccStreetViewStatus').textContent='Real-world view opened inside Calvin & Co. Spatial Intelligence. If embedded imagery is blocked for this location, use Open externally.';}
- function closeStreetView(){const panel=$('ccStreetViewer');panel.classList.remove('active');panel.setAttribute('aria-hidden','true');$('ccStreetFrame').src='about:blank';$('ccStreetViewStatus').textContent='Real-world view closed. Select another map point to inspect a different location.';}
  $('ccStreetView').addEventListener('click',openStreetView);$('ccStreetClose').addEventListener('click',closeStreetView);
  $('ccLayerRoadworks').addEventListener('change',loadRoadInfo);$('ccLayerHazards').addEventListener('change',loadRoadInfo);
  $('ccLayerTraffic').addEventListener('change',()=>{if($('ccLayerTraffic').checked){$('ccLayerTraffic').checked=false;setSummary('Live traffic is not activated yet. Connect a licensed traffic provider such as TomTom Traffic through a secure server-side API proxy before enabling real-time congestion speeds, verified accidents, closures and traffic incidents.');}});
@@ -2635,11 +2693,11 @@ function openStreetView(){if(!init())return;const c=streetPoint||latestGpsPoint|
  function gpsDistance(a,b){const R=6371000,rad=v=>v*Math.PI/180,dLat=rad(b[0]-a[0]),dLon=rad(b[1]-a[1]),x=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
  function gpsRouteMatch(point,coords){let best={index:0,distance:Infinity};for(let i=0;i<coords.length;i++){const d=gpsDistance(point,coords[i]);if(d<best.distance)best={index:i,distance:d};}return best;}
  function gpsNotice(state,message){$('ccGpsState').textContent=state;$('ccGpsPrivacy').classList.toggle('active',state==='ACTIVE');$('ccGpsPrivacy').classList.toggle('warning',state==='SIGNAL ISSUE');$('ccGpsPrivacy').querySelector('p').textContent=message;}
- if(trackBtn&&stopBtn){trackBtn.addEventListener('click',()=>{if(!navigator.geolocation){setSummary('This browser does not support device location.');gpsNotice('UNAVAILABLE','This browser does not support GPS location. Use a supported browser or device.');return;}if(deviceWatch!==null)return;trackBtn.disabled=true;setSummary('<strong>Secure location session requested</strong><p>Waiting for your browser to authorize precise device location. Your browser will ask for permission.</p>');gpsNotice('CONNECTING','Waiting for browser permission. Location tracking starts only after you approve the request.');deviceWatch=navigator.geolocation.watchPosition(pos=>{const lat=pos.coords.latitude,lon=pos.coords.longitude,point=[lat,lon];latestGpsPoint=point;streetPoint=point;const accuracy=Number.isFinite(pos.coords.accuracy)?pos.coords.accuracy:0;if(deviceMarker)deviceMarker.setLatLng(point);else deviceMarker=L.circleMarker(point,{radius:9,color:'#ffffff',weight:3,fillColor:'#09bdf3',fillOpacity:1}).addTo(map).bindPopup('YOUR DEVICE · GPS POSITION');if(deviceAccuracy)deviceAccuracy.setLatLng(point).setRadius(accuracy);else deviceAccuracy=L.circle(point,{radius:accuracy,color:'#26c7f4',weight:1,opacity:.65,fillColor:'#26c7f4',fillOpacity:.08}).addTo(map);map.setView(point,Math.max(map.getZoom(),16),{animate:true});
+ if(trackBtn&&stopBtn){trackBtn.addEventListener('click',()=>{if(!navigator.geolocation){setSummary('This browser does not support device location.');gpsNotice('UNAVAILABLE','This browser does not support GPS location. Use a supported browser or device.');return;}if(deviceWatch!==null)return;trackBtn.disabled=true;setSummary('<strong>Secure location session requested</strong><p>Waiting for your browser to authorize precise device location. Your browser will ask for permission.</p>');gpsNotice('CONNECTING','Waiting for browser permission. Location tracking starts only after you approve the request.');deviceWatch=navigator.geolocation.watchPosition(pos=>{const lat=pos.coords.latitude,lon=pos.coords.longitude,point=[lat,lon];latestGpsPoint=point;streetPoint=point;const accuracy=Number.isFinite(pos.coords.accuracy)?pos.coords.accuracy:0;if(deviceMarker)deviceMarker.setLatLng(point);else deviceMarker=L.circleMarker(point,{radius:9,color:'#ffffff',weight:3,fillColor:'#09bdf3',fillOpacity:1}).addTo(map).bindPopup('YOUR DEVICE · GPS POSITION');if(deviceAccuracy)deviceAccuracy.setLatLng(point).setRadius(accuracy);else deviceAccuracy=L.circle(point,{radius:accuracy,color:'#26c7f4',weight:1,opacity:.65,fillColor:'#26c7f4',fillOpacity:.08}).addTo(map);const gpsZoom=accuracy<=15?18:accuracy<=35?17:accuracy<=75?16:15;map.setView(point,Math.max(map.getZoom(),gpsZoom),{animate:true});
    let routeText='No active route is loaded. Calculate driving, walking or cycling directions to display route guidance.';
    if(activeRouteCoords&&activeRouteCoords.length){const match=gpsRouteMatch(point,activeRouteCoords),remaining=[point,...activeRouteCoords.slice(match.index)];if(routeProgressLine)routeProgressLine.setLatLngs(remaining);else routeProgressLine=L.polyline(remaining,{color:'#20e5ff',weight:5,opacity:.98,dashArray:'10 7'}).addTo(map);const tolerance=Math.max(70,accuracy*1.5);routeText=match.distance<=tolerance?'GPS position is tracking close to the planned route. The cyan guide line shows your position against the remaining route.':'Your GPS position appears away from the planned route by approximately '+Math.round(match.distance)+' m. Check the blue location dot and route before continuing.';}
-   stopBtn.disabled=false;trackBtn.disabled=false;if(startNavBtn&&activeRouteCoords){startNavBtn.disabled=false;startNavBtn.textContent='● Navigation active';}$('ccMapUpdated').textContent='GPS fix '+stamp();gpsNotice('ACTIVE','Location access is active on this device. Accuracy ±'+Math.round(accuracy)+' m. This page uses the position to move the map and show route guidance; it does not send your GPS coordinates to another user or to a Calvin & Co. account. You can end this session at any time.');setSummary('<strong>GPS NAVIGATION ACTIVE</strong><p style="margin:8px 0;color:#a9c4d1">Device position received · accuracy ±'+Math.round(accuracy)+' m.</p><p style="margin:8px 0;color:#a9c4d1">'+esc(routeText)+'</p><p style="margin:8px 0;color:#83dff5;font-size:.78rem">The map is following this device. Keep the browser open and location permission enabled.</p>');},err=>{trackBtn.disabled=false;if(deviceWatch!==null){navigator.geolocation.clearWatch(deviceWatch);deviceWatch=null;}stopBtn.disabled=true;const msg=err.code===1?'Location permission was denied. Enable location access in your browser settings to use GPS navigation.':err.code===2?'The device could not determine its position. Move to an area with better GPS reception.':'The GPS request timed out. Check device location settings and try again.';gpsNotice('SIGNAL ISSUE',msg);if(startNavBtn&&activeRouteCoords){startNavBtn.disabled=false;startNavBtn.textContent='▶ Retry navigation';}setSummary(esc(msg));},{enableHighAccuracy:true,maximumAge:1500,timeout:20000});stopBtn.disabled=false;}, {passive:true});
- stopBtn.addEventListener('click',()=>{if(deviceWatch!==null)navigator.geolocation.clearWatch(deviceWatch);deviceWatch=null;if(routeProgressLine){map.removeLayer(routeProgressLine);routeProgressLine=null;}if(deviceMarker){map.removeLayer(deviceMarker);deviceMarker=null;}if(deviceAccuracy){map.removeLayer(deviceAccuracy);deviceAccuracy=null;}stopBtn.disabled=true;trackBtn.disabled=false;if(startNavBtn&&activeRouteCoords){startNavBtn.disabled=false;startNavBtn.textContent='▶ Start navigation';}gpsNotice('NOT ACTIVE','GPS navigation has ended. This page is no longer watching device location. Start a new session whenever you need it.');setSummary('Location session ended. Device position tracking has stopped.');});}
+   stopBtn.disabled=false;trackBtn.disabled=false;const myLocBtn=$('ccDirectionsMyLocation');if(myLocBtn){myLocBtn.textContent='■ Stop location';myLocBtn.title='Stop device location tracking';myLocBtn.setAttribute('aria-label','Stop device location tracking');}if(startNavBtn&&activeRouteCoords){startNavBtn.disabled=false;startNavBtn.textContent='● Navigation active';}$('ccMapUpdated').textContent='GPS fix '+stamp();gpsNotice('ACTIVE','Location access is active on this device. Browser-reported accuracy: ±'+Math.round(accuracy)+' m. '+(accuracy>35?'This fix has a broad uncertainty area. Desktop browsers may estimate location from Wi-Fi or network data; enable precise Location Services and allow location access for this browser, or use the phone’s GPS for a more reliable fix. The marker remains at the device-reported coordinates and is not silently moved to a nearby house or road. ':'The device has reported a more precise location fix; actual accuracy can still vary. ')+'This page uses the position to move the map and show route guidance. You can end this session at any time.');setSummary('<strong>GPS NAVIGATION ACTIVE</strong><p style="margin:8px 0;color:#a9c4d1">Device position received · accuracy ±'+Math.round(accuracy)+' m.</p><p style="margin:8px 0;color:#a9c4d1">'+esc(routeText)+'</p><p style="margin:8px 0;color:#83dff5;font-size:.78rem">The map is following this device. Keep the browser open and location permission enabled.</p>');},err=>{trackBtn.disabled=false;if(deviceWatch!==null){navigator.geolocation.clearWatch(deviceWatch);deviceWatch=null;}stopBtn.disabled=true;const msg=err.code===1?'Location permission was denied. Enable location access in your browser settings to use GPS navigation.':err.code===2?'The device could not determine its position. Move to an area with better GPS reception.':'The GPS request timed out. Check device location settings and try again.';gpsNotice('SIGNAL ISSUE',msg);if(startNavBtn&&activeRouteCoords){startNavBtn.disabled=false;startNavBtn.textContent='▶ Retry navigation';}setSummary(esc(msg));},{enableHighAccuracy:true,maximumAge:0,timeout:30000});stopBtn.disabled=false;}, {passive:true});
+ stopBtn.addEventListener('click',()=>{if(deviceWatch!==null)navigator.geolocation.clearWatch(deviceWatch);deviceWatch=null;if(routeProgressLine){map.removeLayer(routeProgressLine);routeProgressLine=null;}if(deviceMarker){map.removeLayer(deviceMarker);deviceMarker=null;}if(deviceAccuracy){map.removeLayer(deviceAccuracy);deviceAccuracy=null;}stopBtn.disabled=true;trackBtn.disabled=false;const myLocBtn=$('ccDirectionsMyLocation');if(myLocBtn){myLocBtn.textContent='◎ My location';myLocBtn.title='Start device location tracking and center the map';myLocBtn.setAttribute('aria-label','Start device location tracking');}if(startNavBtn&&activeRouteCoords){startNavBtn.disabled=false;startNavBtn.textContent='▶ Start navigation';}gpsNotice('NOT ACTIVE','Location tracking is off. This page is no longer watching device location. Tap My location to turn it on again.');setSummary('Location session ended. Device position tracking has stopped.');});}
  if(init()){const phoenix=START_POINT;area(phoenix[0],phoenix[1],'Phoenix, Arizona',10);setSummary('Map ready. Search any global city or address, or enter a start and destination for route planning. The initial view is Phoenix; no precise device location is accessed automatically.');setTimeout(()=>{map.invalidateSize(true);window.CalvinMaps?.resize?.();},500);}
  window.CalvinMaps={focus(lat,lon,label){area(Number(lat),Number(lon),label||'Selected location',12);this.resize()},resize(){if(!map)return;requestAnimationFrame(()=>{map.invalidateSize({pan:false});setTimeout(()=>map.invalidateSize({pan:false}),180);});}};window.addEventListener('resize',()=>window.CalvinMaps.resize());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('mapsTab')&&!$('mapsTab').classList.contains('hidden'))window.CalvinMaps.resize();});
 })();
