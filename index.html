@@ -373,6 +373,49 @@ button:hover{filter:brightness(.96);transform:translateY(-1px)}
 #weatherIntel .weather-brief{display:block;visibility:visible}
 @media(max-width:760px){#weatherIntel .weather-intel-grid{grid-template-columns:1fr}}
 
+
+/* CALVIN & CO. WEATHER INTELLIGENCE — premium operations-console layer */
+.wx-command{margin:18px 0 20px;padding:clamp(16px,2.2vw,28px);border:1px solid rgba(120,190,197,.23);border-radius:20px;color:#e8f4f4;background:radial-gradient(ellipse at 82% 0%,rgba(27,115,129,.28),transparent 38%),linear-gradient(135deg,#071722 0%,#0b2431 48%,#102c36 100%);box-shadow:0 22px 60px rgba(5,22,31,.24),inset 0 1px 0 rgba(255,255,255,.07);position:relative;overflow:hidden}
+.wx-command:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(145,205,209,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(145,205,209,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,black,transparent 85%)}
+.wx-command>*{position:relative;z-index:1}
+.wx-command-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid rgba(161,211,213,.16)}
+.wx-eyebrow{font:700 .62rem/1.4 Arial,sans-serif;letter-spacing:.19em;color:#70c6c5;text-transform:uppercase}
+.wx-command-top h3{font:500 clamp(1.35rem,2.7vw,2.1rem)/1.15 Georgia,serif;letter-spacing:.01em;color:#f4fbfa;margin:8px 0}
+.wx-command-top p{margin:0;color:#a9c1c4;font-size:.82rem}
+.wx-status-stack{text-align:right;display:grid;gap:8px;justify-items:end}
+.wx-live-indicator{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(102,209,174,.35);border-radius:99px;color:#a8f1d6;font:700 .61rem Arial;letter-spacing:.12em;background:rgba(38,135,105,.12);white-space:nowrap}
+.wx-live-indicator i{width:7px;height:7px;border-radius:50%;background:#63e0b1;box-shadow:0 0 12px #63e0b1}
+.wx-status-stack small{font-size:.68rem;color:#8faeb2}
+.wx-kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:18px 0}
+.wx-kpi-grid article{padding:13px 12px;border:1px solid rgba(148,204,207,.16);border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));min-width:0}
+.wx-kpi-grid span{display:block;color:#85b9bc;font:700 .57rem Arial;letter-spacing:.15em}
+.wx-kpi-grid strong{display:block;color:#fff;font:500 clamp(1.15rem,2vw,1.65rem) Georgia,serif;margin:8px 0 5px;white-space:nowrap}
+.wx-kpi-grid small{color:#91aaad;font-size:.65rem}
+.wx-command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wx-module{min-width:0;padding:17px;border:1px solid rgba(153,205,208,.17);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));}
+.wx-module.wx-wide{grid-column:1/-1}
+.wx-module-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:15px}
+.wx-module-head h4{font:500 1.12rem Georgia,serif;color:#f2f8f7;margin:5px 0 0}
+.wx-module-unit{font:700 .55rem Arial;letter-spacing:.12em;color:#83aeb2;white-space:nowrap;padding-top:4px}
+.wx-atmos-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wx-atmos-cell{padding:12px;border-radius:10px;background:rgba(3,17,25,.42);border:1px solid rgba(151,207,210,.12)}
+.wx-atmos-cell span{display:block;color:#87aeb2;font:700 .56rem Arial;letter-spacing:.1em;text-transform:uppercase}
+.wx-atmos-cell strong{display:block;margin:7px 0 3px;color:#f4fbfa;font:500 1.1rem Georgia,serif}
+.wx-atmos-cell small{color:#8ea9ac;font-size:.62rem}
+.wx-stat-list{display:grid;gap:0}
+.wx-stat-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(156,203,207,.12);font-size:.76rem}
+.wx-stat-row:last-child{border-bottom:0}
+.wx-stat-row span{color:#9bb8bb}
+.wx-stat-row strong{color:#f3fbfa;text-align:right;font-weight:650}
+.wx-integrity{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.wx-integrity-item{padding:12px;border-radius:10px;background:rgba(3,17,25,.42);border:1px solid rgba(151,207,210,.12)}
+.wx-integrity-item span{display:block;color:#84aeb2;font:700 .55rem Arial;letter-spacing:.11em;text-transform:uppercase}
+.wx-integrity-item strong{display:block;color:#e9f5f4;font-size:.76rem;margin-top:7px;overflow-wrap:anywhere}
+.wx-command-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid rgba(161,211,213,.16);font:600 .57rem Arial;letter-spacing:.1em;color:#82a5a9}
+.wx-placeholder{grid-column:1/-1;padding:14px;color:#9bb8bb;font-size:.75rem}
+@media(max-width:900px){.wx-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wx-atmos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-integrity{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wx-command-top{display:block}.wx-status-stack{text-align:left;justify-items:start;margin-top:14px}.wx-command-grid{grid-template-columns:1fr}.wx-module.wx-wide{grid-column:auto}.wx-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-atmos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-integrity{grid-template-columns:1fr 1fr}.wx-module-head{display:block}.wx-module-unit{display:block;margin-top:7px}}
+
 </style><style>
 /* FINAL MEMBER UI OVERRIDES: persistent navigation + luxury live status */
 nav.main-tabs #tabAccount{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:1 1 150px!important;align-items:center!important;justify-content:center!important}
@@ -867,7 +910,7 @@ This branded arcade, its original game interface, compilation, and presentation 
 <div class="weather-ops" id="weatherOps" aria-live="polite">
  <div class="weather-ops-head">
   <div><div class="weather-ops-kicker">CALVIN &amp; CO. · METEOROLOGICAL OPERATIONS</div><h3>Professional Forecast Center</h3><p>Atmospheric conditions, short-range outlook and environmental indicators</p></div>
-  <div class="weather-live-tag"><span class="weather-live-dot"></span>LIVE FORECAST DATA</div>
+  <div class="weather-live-tag"><span class="weather-live-dot"></span>MODEL GUIDANCE UPDATED</div>
  </div>
  <div class="weather-ops-grid" id="weatherOpsMetrics">
   <div class="weather-metric"><div class="weather-metric-label">Atmospheric pressure</div><div class="weather-metric-value">—</div><div class="weather-metric-sub">Mean sea-level pressure</div></div>
@@ -883,6 +926,41 @@ This branded arcade, its original game interface, compilation, and presentation 
 <div class="weather-intel" id="weatherIntel">
  <div class="weather-intel-head"><div><div class="weather-ops-kicker">CALVIN &amp; CO. · BROADCAST DESK</div><h3>Weather Intelligence &amp; Broadcast Briefing</h3><p>A data-led local forecast briefing, designed for professional interpretation</p></div><span class="weather-updated" id="weatherUpdated">Waiting for location data</span></div>
  <section class="weather-brief" id="weatherBroadcast" aria-live="polite"><div class="weather-brief-top"><span class="weather-brief-tag">ON-AIR FORECAST BRIEFING</span><span>AWAITING LOCATION</span></div><h4>Enter a ZIP code to build the local forecast.</h4><p>The broadcast desk will assemble a plain-language outlook from the latest available forecast data, including timing, precipitation, wind and temperature trends.</p><div class="weather-brief-meta">Forecast guidance only · Review official alerts and local observations before broadcast.</div></section>
+ 
+ <section class="wx-command" aria-label="Weather intelligence command center">
+  <div class="wx-command-top">
+   <div><span class="wx-eyebrow">CALVIN &amp; CO. / ATMOSPHERIC INTELLIGENCE</span><h3>Weather Intelligence Command Center</h3><p>Live forecast guidance · atmospheric diagnostics · local hazard awareness</p></div>
+   <div class="wx-status-stack"><span class="wx-live-indicator"><i></i> DATA FEED ACTIVE</span><small id="wxDataTimestamp">Awaiting forecast feed</small></div>
+  </div>
+  <div class="wx-kpi-grid" id="wxKpiGrid">
+   <article><span>FEELS LIKE</span><strong>—</strong><small>Apparent temperature</small></article>
+   <article><span>PRESSURE</span><strong>—</strong><small>Mean sea-level pressure</small></article>
+   <article><span>DEW POINT</span><strong>—</strong><small>Near-surface moisture</small></article>
+   <article><span>WIND / GUST</span><strong>—</strong><small>10 m wind · peak gust</small></article>
+   <article><span>VISIBILITY</span><strong>—</strong><small>Horizontal visibility</small></article>
+   <article><span>UV INDEX</span><strong>—</strong><small>Current ultraviolet level</small></article>
+  </div>
+  <div class="wx-command-grid">
+   <article class="wx-module wx-wide">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">01 / ATMOSPHERIC PROFILE</span><h4>Atmospheric Conditions</h4></div><span class="wx-module-unit">CURRENT CONDITIONS</span></div>
+    <div id="wxAtmosphere" class="wx-atmos-grid"><div class="wx-placeholder">Atmospheric diagnostics will populate when a location is selected.</div></div>
+   </article>
+   <article class="wx-module">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">02 / HYDROLOGICAL OUTLOOK</span><h4>Precipitation Intelligence</h4></div><span class="wx-module-unit">NEXT 24 HOURS</span></div>
+    <div id="wxPrecip" class="wx-stat-list"><div class="wx-placeholder">Precipitation analysis awaiting data.</div></div>
+   </article>
+   <article class="wx-module">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">03 / WIND FIELD</span><h4>Wind &amp; Gust Analysis</h4></div><span class="wx-module-unit">10 METERS AGL</span></div>
+    <div id="wxWind" class="wx-stat-list"><div class="wx-placeholder">Wind diagnostics awaiting data.</div></div>
+   </article>
+   <article class="wx-module wx-wide">
+    <div class="wx-module-head"><div><span class="wx-eyebrow">04 / MODEL GUIDANCE</span><h4>Forecast Data Integrity</h4></div><span class="wx-module-unit">SOURCE TRANSPARENCY</span></div>
+    <div id="wxIntegrity" class="wx-integrity"><div class="wx-placeholder">Source, timestamp and forecast metadata will appear here.</div></div>
+   </article>
+  </div>
+  <div class="wx-command-foot"><span>DECISION SUPPORT · NOT AN OFFICIAL WARNING SERVICE</span><span>Always follow official NWS alerts and local emergency instructions.</span></div>
+ </section>
+
  <div class="weather-intel-grid">
   <section class="weather-panel"><div class="weather-panel-head"><h4>Temperature Trend</h4><span>Next 24 hours · °F</span></div><div id="weatherTempChart"></div><div class="weather-chart-legend"><span><i class="weather-legend-dot" style="background:#d79b3e"></i>Temperature</span></div></section>
   <section class="weather-panel"><div class="weather-panel-head"><h4>Precipitation Probability</h4><span>Next 24 hours · %</span></div><div id="weatherRainChart"></div><div class="weather-chart-legend"><span><i class="weather-legend-dot" style="background:#4f91a6"></i>Probability</span></div></section>
@@ -895,7 +973,7 @@ This branded arcade, its original game interface, compilation, and presentation 
  <p class="weather-disclaimer">Professional decision-support presentation, not an official forecast office product. Open-Meteo model output is not a substitute for radar interpretation, surface observations, forecast model comparison, National Weather Service warnings, or a meteorologist's independent judgment. Radar tiles are supplied by RainViewer where available; map background by OpenStreetMap.</p>
 </div>
 
- <div class="weather-ops-foot"><span><strong>DATA:</strong> Open-Meteo forecast model</span><span>Forecast values update when you refresh the location.</span><span>Conditions are model estimates, not official warnings.</span></div>
+ <div class="weather-ops-foot"><span><strong>DATA:</strong> Open-Meteo forecast model</span><span>Model guidance refreshes when you request a location. Values are forecast estimates, not guaranteed observations.</span><span>Conditions are model estimates, not official warnings.</span></div>
 </div>
 <p class="weather-attribution">Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Forecasts are estimates and may change.</p></div>
  <div class="weather-footer">CALVIN &amp; CO. · IMAGINE · DESIGN · INSPIRE</div>
@@ -1310,7 +1388,7 @@ renderBadges();
   const maxPop=Math.max(...(d.hourly?.precipitation_probability||[]).slice(0,24),0),temp=Math.round(c.temperature_2m),hi=Math.round(d.daily.temperature_2m_max[0]),lo=Math.round(d.daily.temperature_2m_min[0]),wind=Math.round(c.wind_speed_10m||0),gust=Math.round(c.wind_gusts_10m||0),cond=codeInfo(c.weather_code,!!c.is_day)[1];
   let headline=maxPop>=60?'Rain chances are elevated in the near-term forecast.':maxPop>=30?'Keep an eye on a few possible showers.':'A largely dry pattern is indicated in the next 24 hours.';
   let impact=maxPop>=60?'Plan for possible wet roads and changing outdoor conditions.':wind>=20?'Breezy conditions may affect high-profile vehicles and exposed outdoor areas.':'No significant precipitation signal is indicated by this model in the next 24 hours.';
-  return `<div class="weather-brief-top"><span class="weather-brief-tag">ON-AIR FORECAST BRIEFING</span><span>${safe(name.toUpperCase())} · MODEL-BASED</span></div><h4>${safe(cond)} across ${safe(name)}</h4><p>Good day. Across ${safe(name)}, current conditions are ${safe(cond.toLowerCase())} with temperatures near ${temp}°F. Today's forecast range is ${lo}° to ${hi}°F, with winds around ${wind} mph and gusts near ${gust} mph. ${headline} The highest modeled precipitation probability over the next 24 hours is ${maxPop}%.</p><p>${impact} Continue monitoring official National Weather Service statements for any watches, warnings or advisories.</p><div class="weather-brief-meta">Auto-assembled from forecast model fields · Not an AI meteorologist or official NWS forecast · Verify before broadcast</div>`;
+  return `<div class="weather-brief-top"><span class="weather-brief-tag">ON-AIR FORECAST BRIEFING</span><span>${safe(name.toUpperCase())} · WEATHER DESK BRIEFING</span></div><h4>${safe(cond)} across ${safe(name)}</h4><p>Good day. Across ${safe(name)}, current conditions are ${safe(cond.toLowerCase())} with temperatures near ${temp}°F. Today's forecast range is ${lo}° to ${hi}°F, with winds around ${wind} mph and gusts near ${gust} mph. ${headline} The highest modeled precipitation probability over the next 24 hours is ${maxPop}%.</p><p>${impact} Continue monitoring official National Weather Service statements for any watches, warnings or advisories.</p><div class="weather-brief-meta">Auto-assembled from forecast model fields · Not an AI meteorologist or official NWS forecast · Verify before broadcast</div>`;
  }
  function renderRadar(lat,lon){
   const el=document.getElementById('weatherRadar');if(!el)return;
@@ -1339,14 +1417,81 @@ renderBadges();
   document.getElementById('weatherDailyTable').innerHTML=`<table class="weather-detail-table"><thead><tr><th>Day</th><th>Condition</th><th>High / Low</th><th>Rain chance</th><th>Max wind</th><th>UV max</th></tr></thead><tbody>${d.daily.time.map((day,i)=>`<tr><td>${safe(dateLabel(day))}</td><td>${safe(codeInfo(d.daily.weather_code[i],true)[1])}</td><td>${Math.round(d.daily.temperature_2m_max[i])}° / ${Math.round(d.daily.temperature_2m_min[i])}°</td><td>${d.daily.precipitation_probability_max?.[i]??'—'}%</td><td>${Math.round(d.daily.wind_speed_10m_max?.[i]??0)} mph</td><td>${d.daily.uv_index_max?.[i]??'—'}</td></tr>`).join('')}</tbody></table>`;
  }
 
+
+ function renderWxCommand(c,d){
+  const $id=id=>document.getElementById(id);
+  const n=(v,digits=0)=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toFixed(digits);
+  const mph=v=>v==null?'—':`${n(v)} mph`;
+  const deg=v=>v==null?'—':`${n(v)}°`;
+  const direction=v=>{if(v==null)return '—';const dirs=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];return dirs[Math.round(Number(v)/22.5)%16]+' · '+n(v)+'°';};
+  const hourly=d.hourly||{},daily=d.daily||{},now=new Date();
+  const t=hourly.time||[],start=Math.max(0,t.findIndex(x=>new Date(x)>=now)),ix=Array.from({length:Math.min(24,t.length-start)},(_,i)=>start+i);
+  const sum=key=>ix.reduce((a,i)=>a+(Number(hourly[key]?.[i])||0),0);
+  const max=key=>ix.length?Math.max(...ix.map(i=>Number(hourly[key]?.[i])||0)):null;
+  const maxPop=max('precipitation_probability');
+  const totalPrecip=sum('precipitation');
+  const peakGust=max('wind_gusts_10m');
+  const kpis=[
+   ['FEELS LIKE',deg(c.apparent_temperature),'Apparent temperature'],
+   ['PRESSURE',c.pressure_msl==null?'—':`${n(c.pressure_msl)} hPa`,'Mean sea-level pressure'],
+   ['DEW POINT',deg(c.dew_point_2m),'Near-surface moisture'],
+   ['WIND / GUST',`${n(c.wind_speed_10m)} / ${n(c.wind_gusts_10m)} mph`,'Sustained / gust'],
+   ['VISIBILITY',c.visibility==null?'—':`${n(c.visibility/1609.344,1)} mi`,'Modelled visibility'],
+   ['UV INDEX',n(c.uv_index,1),'Current UV index']
+  ];
+  $id('wxKpiGrid').innerHTML=kpis.map(x=>`<article><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></article>`).join('');
+  const atmos=[
+   ['AIR TEMPERATURE',deg(c.temperature_2m),'2 m above ground'],
+   ['RELATIVE HUMIDITY',c.relative_humidity_2m==null?'—':`${n(c.relative_humidity_2m)}%`,'Near-surface'],
+   ['SURFACE PRESSURE',c.surface_pressure==null?'—':`${n(c.surface_pressure)} hPa`,'At model surface'],
+   ['CLOUD COVER',c.cloud_cover==null?'—':`${n(c.cloud_cover)}%`,'Total sky coverage'],
+   ['WIND DIRECTION',direction(c.wind_direction_10m),'10 m wind vector'],
+   ['SUNRISE',daily.sunrise?.[0]?new Date(daily.sunrise[0]).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'—','Local solar time'],
+   ['SUNSET',daily.sunset?.[0]?new Date(daily.sunset[0]).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'—','Local solar time'],
+   ['DAILY UV MAX',n(daily.uv_index_max?.[0],1),'Forecast maximum']
+  ];
+  $id('wxAtmosphere').innerHTML=atmos.map(x=>`<div class="wx-atmos-cell"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');
+  const precip=[
+   ['Peak hourly precipitation probability',maxPop==null?'—':`${n(maxPop)}%`],
+   ['Forecast precipitation · next 24h',`${n(totalPrecip,2)} in`],
+   ['Peak hourly precipitation rate',max('precipitation')==null?'—':`${n(max('precipitation'),2)} in/hr`],
+   ['Daily precipitation total',daily.precipitation_sum?.[0]==null?'—':`${n(daily.precipitation_sum[0],2)} in`],
+   ['Rain / snow totals',`${n(daily.rain_sum?.[0],2)} in rain · ${n(daily.snowfall_sum?.[0],1)} cm snow`]
+  ];
+  $id('wxPrecip').innerHTML=precip.map(x=>`<div class="wx-stat-row"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+  const wind=[
+   ['Sustained wind',mph(c.wind_speed_10m)],
+   ['Current peak gust',mph(c.wind_gusts_10m)],
+   ['Next 24h peak gust',mph(peakGust)],
+   ['Wind direction',direction(c.wind_direction_10m)],
+   ['Daily maximum wind',mph(daily.wind_speed_10m_max?.[0])],
+   ['Dominant daily direction',direction(daily.wind_direction_10m_dominant?.[0])]
+  ];
+  $id('wxWind').innerHTML=wind.map(x=>`<div class="wx-stat-row"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+  const stamp=c.time?new Date(c.time):new Date();
+  $id('wxDataTimestamp').textContent='Model timestamp · '+stamp.toLocaleString();
+  const integrity=[
+   ['FORECAST PROVIDER','Open-Meteo'],
+   ['DATA TYPE','Numerical weather model'],
+   ['MODEL UPDATE TIME',stamp.toLocaleString()],
+   ['TIME ZONE',d.timezone||'Provider local time'],
+   ['COORDINATES',`${Number(d.latitude).toFixed(3)}, ${Number(d.longitude).toFixed(3)}`],
+   ['ELEVATION',d.elevation==null?'Not supplied':`${n(d.elevation)} m`],
+   ['FORECAST HORIZON',`${daily.time?.length||0} days`],
+   ['UNITS','°F · mph · inches · hPa']
+  ];
+  $id('wxIntegrity').innerHTML=integrity.map(x=>`<div class="wx-integrity-item"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+ }
+
  async function forecast(lat,lon,name){
   status('Loading forecast models, hourly outlook and local alerts…');
   $('weatherResults').classList.add('hidden');
   const u=new URL('https://api.open-meteo.com/v1/forecast');
-  u.search=new URLSearchParams({latitude:lat,longitude:lon,current:'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day,dew_point_2m,pressure_msl,cloud_cover,visibility,uv_index',hourly:'temperature_2m,precipitation_probability,weather_code,wind_speed_10m,relative_humidity_2m',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset,uv_index_max',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:'auto',forecast_days:'7'}).toString();
+  u.search=new URLSearchParams({latitude:lat,longitude:lon,current:'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day,dew_point_2m,pressure_msl,surface_pressure,cloud_cover,visibility,uv_index',hourly:'temperature_2m,precipitation_probability,precipitation,rain,snowfall,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,relative_humidity_2m,dew_point_2m,cloud_cover,visibility,uv_index',daily:'weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,rain_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset,uv_index_max',temperature_unit:'fahrenheit',wind_speed_unit:'mph',precipitation_unit:'inch',timezone:'auto',forecast_days:'7'}).toString();
   const r=await fetch(u);if(!r.ok)throw new Error('Weather service returned '+r.status);
   const d=await r.json();if(!d.daily?.time?.length)throw new Error('No forecast data was returned for this location.');
   const c=d.current||{},ci=codeInfo(c.weather_code,!!c.is_day);
+  renderWxCommand(c,d);
   $('weatherCurrent').innerHTML=`<div><div class="weather-place">${safe(name)}</div><div class="weather-condition">${ci[0]} ${ci[1]}</div><div class="weather-current-details"><span>Feels like ${Math.round(c.apparent_temperature)}°F</span><span>Humidity ${c.relative_humidity_2m}%</span><span>Wind ${Math.round(c.wind_speed_10m)} mph</span></div></div><div class="weather-temp">${Math.round(c.temperature_2m)}°</div>`;
   $('weatherTimezone').textContent=(d.timezone||'Local time').replaceAll('_',' ');
   $('weatherForecast').innerHTML=d.daily.time.map((day,i)=>{const info=codeInfo(d.daily.weather_code[i],true),rain=d.daily.precipitation_probability_max?.[i];return `<article class="weather-day"><div class="weather-day-name">${safe(dateLabel(day))}</div><div class="weather-day-icon" aria-hidden="true">${info[0]}</div><div class="weather-day-desc">${safe(info[1])}</div><div class="weather-day-temps"><span>${Math.round(d.daily.temperature_2m_max[i])}°</span><span>${Math.round(d.daily.temperature_2m_min[i])}°</span></div><div class="weather-rain">${rain==null?'':`Precipitation ${rain}%`}</div></article>`}).join('');
@@ -1373,7 +1518,7 @@ renderBadges();
   status('Finding your location…');
   let p=null,displayName='';
   // US ZIP codes need postal geocoding; the city-name endpoint does not reliably resolve them.
-  if(/^\\d{5}(?:-\\d{4})?$/.test(q)){
+  if(/^\d{5}(?:-\d{4})?$/.test(q)){
    const zip=q.slice(0,5);
    const zr=await fetch('https://api.zippopotam.us/us/'+encodeURIComponent(zip));
    if(!zr.ok)throw new Error('That ZIP code could not be found. Check the five-digit ZIP and try again.');
