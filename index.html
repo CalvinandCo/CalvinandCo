@@ -811,6 +811,23 @@ nav.main-tabs #tabAccount{display:inline-flex!important;visibility:visible!impor
 }
 
 </style>
+
+<style id="calvin-elite-weather-analytics">
+/* Calvin & Co. atmospheric analytics — unified desktop/mobile */
+.wx-chart-shell{width:100%;min-width:0}
+.wx-chart-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 8px;color:#9dbbc3;font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.wx-live-chart{display:block;width:100%;height:auto;min-height:230px;overflow:visible}
+.wx-chart-point{transition:r .16s ease,stroke-width .16s ease}
+.wx-chart-point:hover{r:7;stroke-width:3.5}
+.wx-discussion-copy{color:#f1f7f8!important;font-size:clamp(.92rem,1.1vw,1.04rem);line-height:1.85;letter-spacing:.012em;font-weight:450}
+#weatherDiscussion{color:#f1f7f8!important}
+#weatherDiscussion p,#weatherDiscussion span{color:#f1f7f8!important}
+.weather-panel:has(.wx-chart-shell){background:linear-gradient(145deg,#0c2934 0%,#09212c 58%,#0b2631 100%)!important;border:1px solid rgba(135,190,197,.25)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 12px 34px rgba(0,0,0,.12)}
+.weather-panel:has(.wx-chart-shell) .weather-panel-head h4{color:#f2f7f7!important}
+.weather-panel:has(.wx-chart-shell) .weather-panel-head span{color:#a9c1c7!important}
+@media(max-width:700px){.wx-live-chart{min-height:190px}.wx-chart-meta{font-size:9px}.wx-discussion-copy{font-size:.92rem;line-height:1.75}}
+</style>
+
 </head><body>
 <header>
 <div class="masthead">
@@ -1170,7 +1187,7 @@ This branded arcade, its original game interface, compilation, and presentation 
   <section class="weather-panel"><div class="weather-panel-head"><h4>Wind Forecast</h4><span>Next 24 hours · mph</span></div><div id="weatherWindChart"></div><div class="weather-chart-legend"><span><i class="weather-legend-dot" style="background:#648d78"></i>Wind speed</span></div></section>
   <section class="weather-panel"><div class="weather-panel-head"><h4>Live Radar</h4><span>Radar imagery · when available</span></div><div id="weatherRadar" class="weather-radar-map"></div><div class="weather-map-note" id="weatherRadarNote">Radar tiles load after a location is selected. Radar availability depends on the public provider.</div></section>
   <section class="weather-panel"><div class="weather-panel-head"><h4>Active National Weather Service Alerts</h4><span>Official US alerts</span></div><div class="weather-alert-list" id="weatherAlerts"><div class="weather-alert-empty">Enter a US ZIP code to check active NWS alerts for the selected area.</div></div></section>
-  <section class="weather-panel"><div class="weather-panel-head"><h4>Forecast Discussion</h4><span>Operational summary</span></div><div id="weatherDiscussion" style="font-size:.82rem;line-height:1.65;color:#62746a">A location-specific discussion will appear after forecast data loads.</div></section>
+  <section class="weather-panel"><div class="weather-panel-head"><h4>Forecast Discussion</h4><span>Operational summary</span></div><div id="weatherDiscussion" class="wx-discussion-copy">A location-specific discussion will appear after forecast data loads.</div></section>
  </div>
  <div class="weather-panel" style="margin-top:14px"><div class="weather-panel-head"><h4>Daily Outlook &amp; Planning Table</h4><span>Seven-day forecast detail</span></div><div style="overflow-x:auto" id="weatherDailyTable"></div></div>
  <p class="weather-disclaimer">Professional decision-support presentation, not an official forecast office product. Open-Meteo forecast guidance is not a substitute for radar interpretation, surface observations, independent forecast comparison, National Weather Service warnings, or a meteorologist's independent judgment. Radar tiles are supplied by RainViewer where available; map background by OpenStreetMap.</p>
@@ -1571,28 +1588,41 @@ renderBadges();
 
  let radarMap=null,radarLayer=null,radarTimer=null;
  const fmtHour=(s)=>new Intl.DateTimeFormat('en-US',{hour:'numeric',timeZone:'UTC'}).format(new Date(s));
- function lineChart(values,color,suffix,maxOverride){
-  if(!values?.length)return '<p class="weather-map-note">Chart data unavailable.</p>';
-  const nums=values.map(v=>Number(v)||0),w=760,h=270,L=62,R=22,T=22,B=42,plotW=w-L-R,plotH=h-T-B;
-  const rawMax=maxOverride??Math.max(1,...nums)*1.12,rawMin=Math.min(0,...nums);
-  const span=Math.max(1,rawMax-rawMin),pad=span*.08,min=rawMin-pad,max=rawMax+pad;
+ function lineChart(values,color,suffix,maxOverride,timeLabels){
+  if(!Array.isArray(values)||!values.length)return '<p class="weather-map-note">Forecast chart data is temporarily unavailable.</p>';
+  const nums=values.map(v=>Number(v)).filter(v=>Number.isFinite(v));
+  if(!nums.length)return '<p class="weather-map-note">Forecast chart data is temporarily unavailable.</p>';
+  const w=900,h=310,L=76,R=28,T=28,B=58,plotW=w-L-R,plotH=h-T-B;
+  const zeroFloor=suffix==='%'||suffix===' mph';
+  let rawMin=zeroFloor?0:Math.min(...nums),rawMax=maxOverride??Math.max(...nums);
+  if(!Number.isFinite(rawMax)||rawMax<=rawMin)rawMax=rawMin+1;
+  const span=rawMax-rawMin,step=span/4;
+  const min=zeroFloor?0:rawMin-step*.18,max=rawMax+(zeroFloor?Math.max(step*.12,.5):step*.18);
   const x=i=>L+(nums.length===1?plotW/2:i*plotW/(nums.length-1));
   const y=v=>T+plotH-(v-min)/(max-min)*plotH;
   const pts=nums.map((v,i)=>[x(i),y(v)]);
-  const path=pts.map((p,i)=>i===0?`M ${p[0]} ${p[1]}`:`L ${p[0]} ${p[1]}`).join(' ');
-  const smooth=pts.length>2?pts.reduce((acc,p,i)=>{if(i===0)return `M ${p[0]} ${p[1]}`;const prev=pts[i-1],cx=(prev[0]+p[0])/2;return acc+` C ${cx} ${prev[1]}, ${cx} ${p[1]}, ${p[0]} ${p[1]}`},''):path;
+  const smooth=pts.length>2?pts.reduce((acc,p,i)=>{if(i===0)return `M ${p[0]} ${p[1]}`;const prev=pts[i-1],cx=(prev[0]+p[0])/2;return acc+` C ${cx} ${prev[1]}, ${cx} ${p[1]}, ${p[0]} ${p[1]}`},''):pts.map((p,i)=>(i?'L':'M')+` ${p[0]} ${p[1]}`).join(' ');
   const area=`${smooth} L ${pts[pts.length-1][0]} ${T+plotH} L ${L} ${T+plotH} Z`;
-  const ticks=4,grid=Array.from({length:ticks+1},(_,i)=>{const v=min+(max-min)*i/ticks;return {v,yy:y(v)}}),labels=[0,Math.floor((nums.length-1)/2),nums.length-1].filter((v,i,a)=>a.indexOf(v)===i);
+  const ticks=Array.from({length:5},(_,i)=>{const v=min+(max-min)*i/4;return {v,yy:y(v)}});
+  const labelIdx=[0, ...Array.from({length:Math.max(0,Math.floor((nums.length-2)/4))},(_,i)=>Math.round((i+1)*(nums.length-1)/Math.max(1,Math.floor((nums.length-1)/4)))), nums.length-1].filter((v,i,a)=>a.indexOf(v)===i);
   const id='wxg'+String(color).replace(/[^a-z0-9]/gi,'');
-  return `<svg class="weather-chart wx-pro-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Forecast trend chart" preserveAspectRatio="xMidYMid meet">
-  <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".28"/><stop offset="72%" stop-color="${color}" stop-opacity=".07"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient><filter id="${id}shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  ${grid.map(g=>`<line x1="${L}" y1="${g.yy}" x2="${L+plotW}" y2="${g.yy}" stroke="rgba(158,190,198,.17)" stroke-dasharray="3 6"/><text x="${L-12}" y="${g.yy+4}" text-anchor="end" fill="#8eabb5" font-size="12">${Math.round(g.v)}${suffix||''}</text>`).join('')}
-  <path d="${area}" fill="url(#${id})"/>
-  <path d="${smooth}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#${id}shadow)"/>
-  ${pts.map((p,i)=>i%Math.max(1,Math.floor(nums.length/8))===0||i===nums.length-1?`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#071722" stroke="${color}" stroke-width="2.5"><title>${nums[i]}${suffix||''}</title></circle>`:'').join('')}
-  ${labels.map(i=>`<text x="${x(i)}" y="${h-12}" text-anchor="${i===0?'start':i===nums.length-1?'end':'middle'}" fill="#9ab4bd" font-size="12">${i===0?'NOW':`+${i}H`}</text>`).join('')}
-  <line x1="${L}" y1="${T+plotH}" x2="${L+plotW}" y2="${T+plotH}" stroke="rgba(158,190,198,.25)"/>
-  </svg>`;
+  const label=i=>timeLabels?.[i]|| (i===0?'Now':`+${i}h`);
+  const fmt=v=>`${Number(v).toFixed(suffix==='%'?0:1).replace(/\.0$/,'')}${suffix||''}`;
+  return `<div class="wx-chart-shell">
+   <div class="wx-chart-meta"><span>HOURLY FORECAST GUIDANCE</span><span>${nums.length} forecast intervals · ${suffix==='%'?'precipitation probability':suffix===' mph'?'wind speed':'air temperature'}</span></div>
+   <svg class="weather-chart wx-pro-chart wx-live-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Hourly forecast chart" preserveAspectRatio="xMidYMid meet">
+   <defs>
+    <linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".30"/><stop offset="65%" stop-color="${color}" stop-opacity=".09"/><stop offset="100%" stop-color="${color}" stop-opacity=".015"/></linearGradient>
+    <filter id="${id}shadow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   ${ticks.map(t=>`<line x1="${L}" y1="${t.yy}" x2="${L+plotW}" y2="${t.yy}" stroke="rgba(171,205,211,.13)" stroke-dasharray="2 7"/><text x="${L-15}" y="${t.yy+4}" text-anchor="end" fill="#b7cbd0" font-size="13">${fmt(t.v)}</text>`).join('')}
+   <path d="${area}" fill="url(#${id})"/>
+   <path d="${smooth}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#${id}shadow)"/>
+   ${pts.map((p,i)=>`<circle class="wx-chart-point" cx="${p[0]}" cy="${p[1]}" r="${i===0||i===nums.length-1?5:3.2}" fill="#0b2631" stroke="${color}" stroke-width="2.5"><title>${label(i)} · ${fmt(nums[i])}</title></circle>`).join('')}
+   ${labelIdx.map(i=>`<text x="${x(i)}" y="${h-20}" text-anchor="${i===0?'start':i===nums.length-1?'end':'middle'}" fill="#b7cbd0" font-size="13">${label(i)}</text>`).join('')}
+   <line x1="${L}" y1="${T+plotH}" x2="${L+plotW}" y2="${T+plotH}" stroke="rgba(171,205,211,.25)"/>
+   </svg>
+  </div>`;
  }
  function makeDiscussion(c,d){
   const code=c.weather_code??0,wind=Math.round(c.wind_speed_10m||0),gust=Math.round(c.wind_gusts_10m||0),temp=Math.round(c.temperature_2m||0),dew=Math.round(c.dew_point_2m||0),pop=Math.max(...(d.hourly?.precipitation_probability||[]).slice(0,24),0),hi=Math.max(...(d.daily?.temperature_2m_max||[temp])),lo=Math.min(...(d.daily?.temperature_2m_min||[temp]));
@@ -1718,9 +1748,9 @@ renderBadges();
   const now=new Date(),times=d.hourly?.time||[],first=Math.max(0,times.findIndex(t=>new Date(t)>=now)),indices=times.map((_,i)=>i).slice(first,first+24);
   $('weatherHourly').innerHTML=indices.map(i=>{const label=new Intl.DateTimeFormat(undefined,{hour:'numeric',timeZone:d.timezone||undefined}).format(new Date(times[i])),info=codeInfo(d.hourly.weather_code[i],true),pop=d.hourly.precipitation_probability?.[i],wind=d.hourly.wind_speed_10m?.[i];return `<div class="weather-hour"><div class="weather-hour-time">${safe(label)}</div><div class="weather-hour-icon">${info[0]}</div><div class="weather-hour-temp">${Math.round(d.hourly.temperature_2m[i])}°</div><div class="weather-hour-meta">${pop==null?'':`Rain ${pop}%`}</div><div class="weather-hour-meta">${wind==null?'':`Wind ${Math.round(wind)} mph`}</div></div>`}).join('')||'<div class="weather-hour">Hourly outlook unavailable.</div>';
   const hs=indices.map(i=>Number(d.hourly.temperature_2m[i])),ps=indices.map(i=>Number(d.hourly.precipitation_probability[i]??0)),ws=indices.map(i=>Number(d.hourly.wind_speed_10m[i]??0));
-  document.getElementById('weatherTempChart').innerHTML=lineChart(hs,'#d79b3e');
-  document.getElementById('weatherRainChart').innerHTML=lineChart(ps,'#4f91a6', '%',100);
-  document.getElementById('weatherWindChart').innerHTML=lineChart(ws,'#648d78',' mph');
+  document.getElementById('weatherTempChart').innerHTML=lineChart(hs,'#e3b45c','°F',undefined,indices.map(i=>fmtHour(d.hourly.time[i])));
+  document.getElementById('weatherRainChart').innerHTML=lineChart(ps,'#65bfd0', '%',100,indices.map(i=>fmtHour(d.hourly.time[i])));
+  document.getElementById('weatherWindChart').innerHTML=lineChart(ws,'#75b7a0',' mph',undefined,indices.map(i=>fmtHour(d.hourly.time[i])));
   document.getElementById('weatherBroadcast').innerHTML=buildBroadcast(c,d,name);
   document.getElementById('weatherDiscussion').textContent=makeDiscussion(c,d);
   document.getElementById('weatherUpdated').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
