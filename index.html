@@ -5403,6 +5403,275 @@ nav.main-tabs button:focus-visible::before,
 #movieTheaterTab .ccmt-smart-hint{display:block;margin-top:7px;color:#aa9b78;font-size:9px;letter-spacing:.1em}
 #movieTheaterTab .ccmt-stream-era{min-width:170px}
 @media(max-width:650px){#movieTheaterTab .ccmt-title-suggestions{max-height:280px}}
+
+/* Calvin & Co. Movie Theater — mobile usability and overflow safeguards */
+#movieTheaterTab{width:100%;max-width:100%;overflow-x:clip}
+#movieTheaterTab .ccmt-shell{width:100%;min-width:0}
+#movieTheaterTab img,#movieTheaterTab iframe{max-width:100%}
+#movieTheaterTab button,#movieTheaterTab input,#movieTheaterTab select{font-family:inherit}
+#movieTheaterTab button{touch-action:manipulation}
+#movieTheaterTab :focus-visible{outline:2px solid #e5ce98;outline-offset:3px}
+#movieTheaterTab .ccmt-tv-form>*,
+#movieTheaterTab .ccmt-stream-search-form>*,
+#movieTheaterTab .ccmt-dining-grid>*,
+#movieTheaterTab .ccmt-service-panel>*{min-width:0}
+#movieTheaterTab .ccmt-tv-field input,
+#movieTheaterTab .ccmt-tv-field select,
+#movieTheaterTab .ccmt-stream-search-field input,
+#movieTheaterTab .ccmt-stream-search-field select{max-width:100%;font-size:16px}
+#movieTheaterTab .ccmt-app{min-width:0;overflow-wrap:anywhere}
+#movieTheaterTab .ccmt-app-copy{overflow-wrap:anywhere}
+#movieTheaterTab .ccmt-app-copy small{line-height:1.45}
+#movieTheaterTab .ccmt-tv-directory-card,
+#movieTheaterTab .ccmt-title-suggestion{min-width:0;overflow-wrap:anywhere}
+#movieTheaterTab .ccmt-live-guide-head,
+#movieTheaterTab .ccmt-guide-toolbar{min-width:0;flex-wrap:wrap}
+#movieTheaterTab .ccmt-guide-meta{white-space:normal}
+#movieTheaterTab .ccmt-guide-frame-wrap{width:100%;max-width:100%;overflow:hidden}
+#movieTheaterTab .ccmt-guide-frame-wrap iframe{display:block;max-width:100%}
+@media(max-width:700px){
+ #movieTheaterTab .ccmt-shell{padding:12px 12px 36px}
+ #movieTheaterTab .ccmt-freshness{align-items:stretch;gap:10px;padding:12px;flex-direction:column}
+ #movieTheaterTab .ccmt-freshness button{width:100%;min-height:46px;white-space:normal}
+ #movieTheaterTab .ccmt-hero{min-height:0;padding:28px 18px 26px;gap:12px}
+ #movieTheaterTab .ccmt-hero:after{top:14%;height:27%;left:5%;right:5%}
+ #movieTheaterTab .ccmt-hero .ccmt-brand{gap:8px;letter-spacing:.16em}
+ #movieTheaterTab .ccmt-brand span:last-child{font-size:.52rem;letter-spacing:.12em}
+ #movieTheaterTab .ccmt-kicker{font-size:.58rem;letter-spacing:.16em}
+ #movieTheaterTab .ccmt-hero h1{font-size:clamp(2.5rem,12vw,4.6rem);line-height:1.02;overflow-wrap:anywhere}
+ #movieTheaterTab .ccmt-hero p{font-size:1rem;line-height:1.55}
+ #movieTheaterTab .ccmt-hero-meta{gap:10px 14px;font-size:.55rem;letter-spacing:.1em}
+ #movieTheaterTab .ccmt-section{margin-top:26px}
+ #movieTheaterTab .ccmt-section-head h2{font-size:1.55rem}
+ #movieTheaterTab .ccmt-section-head p{font-size:.82rem}
+ #movieTheaterTab .ccmt-room{padding:14px;min-height:0}
+ #movieTheaterTab .ccmt-screen{height:100px;margin-bottom:19px;font-size:1rem;border-width:3px}
+ #movieTheaterTab .ccmt-screen small{font-size:.48rem;letter-spacing:.16em}
+ #movieTheaterTab .ccmt-seating{gap:13px 18px;padding:12px 6px 4px}
+ #movieTheaterTab .ccmt-seat{width:clamp(54px,15vw,76px);height:68px}
+ #movieTheaterTab .ccmt-seat:before{height:40px;top:-14px;left:6px;right:6px}
+ #movieTheaterTab .ccmt-seat span{right:-11px;width:9px;height:24px;top:27px}
+ #movieTheaterTab .ccmt-room-caption{font-size:.53rem;line-height:1.5;letter-spacing:.1em;margin-top:19px}
+ #movieTheaterTab .ccmt-tv-finder,
+ #movieTheaterTab .ccmt-stream-search{padding:17px 14px;margin-left:0;margin-right:0}
+ #movieTheaterTab .ccmt-tv-heading{gap:12px}
+ #movieTheaterTab .ccmt-tv-live{white-space:normal;font-size:.55rem}
+ #movieTheaterTab .ccmt-tv-form{padding:12px;gap:12px}
+ #movieTheaterTab .ccmt-tv-field label,
+ #movieTheaterTab .ccmt-stream-search-field label{font-size:.62rem}
+ #movieTheaterTab .ccmt-tv-field input,
+ #movieTheaterTab .ccmt-tv-field select,
+ #movieTheaterTab .ccmt-stream-search-field input,
+ #movieTheaterTab .ccmt-stream-search-field select{height:50px;padding:0 11px}
+ #movieTheaterTab .ccmt-tv-submit,
+ #movieTheaterTab .ccmt-tv-secondary,
+ #movieTheaterTab .ccmt-stream-search-submit{min-height:48px;white-space:normal;line-height:1.35}
+ #movieTheaterTab .ccmt-tv-options{display:grid;grid-template-columns:1fr}
+ #movieTheaterTab .ccmt-tv-options button{width:100%;min-height:46px}
+ #movieTheaterTab .ccmt-tv-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #movieTheaterTab .ccmt-tv-directory-card{min-height:108px;padding:10px}
+ #movieTheaterTab .ccmt-tv-directory-card strong{font-size:.92rem}
+ #movieTheaterTab .ccmt-tv-directory-card small{font-size:.6rem}
+ #movieTheaterTab .ccmt-stream-search-top{align-items:flex-start;gap:10px}
+ #movieTheaterTab .ccmt-stream-search-top>div{min-width:0}
+ #movieTheaterTab .ccmt-search-seal{flex:0 0 54px;width:54px;height:54px;font-size:.4rem}
+ #movieTheaterTab .ccmt-stream-search-form{padding:11px;gap:13px}
+ #movieTheaterTab .ccmt-stream-search-submit{gap:10px;padding:10px 14px}
+ #movieTheaterTab .ccmt-stream-search-foot{display:grid;gap:8px;font-size:.52rem;line-height:1.5}
+ #movieTheaterTab .ccmt-title-suggestions{position:absolute;left:0;right:0;max-height:min(48vh,300px);overflow-y:auto;overscroll-behavior:contain}
+ #movieTheaterTab .ccmt-title-suggestion{min-height:66px;padding:10px}
+ #movieTheaterTab .ccmt-live-guide{margin:20px 0}
+ #movieTheaterTab .ccmt-live-guide-head{padding:16px}
+ #movieTheaterTab .ccmt-live-guide-head h3{font-size:25px}
+ #movieTheaterTab .ccmt-guide-toolbar{padding:12px 14px;gap:12px;font-size:9px}
+ #movieTheaterTab .ccmt-guide-frame-wrap{height:65vh;min-height:390px}
+ #movieTheaterTab .ccmt-guide-disclaimer{padding:12px 14px}
+ #movieTheaterTab .ccmt-service-panel{padding:17px;gap:14px}
+ #movieTheaterTab .ccmt-service-panel h3{font-size:1.2rem}
+ #movieTheaterTab .ccmt-service-btn{min-height:50px;padding:14px;white-space:normal;line-height:1.3}
+ #movieTheaterTab .ccmt-footnote{font-size:.7rem}
+}
+@media(max-width:390px){
+ #movieTheaterTab .ccmt-app-grid{grid-template-columns:1fr}
+ #movieTheaterTab .ccmt-tv-directory-grid{grid-template-columns:1fr}
+ #movieTheaterTab .ccmt-hero h1{font-size:clamp(2.25rem,11vw,3.2rem)}
+ #movieTheaterTab .ccmt-brand{letter-spacing:.12em}
+ #movieTheaterTab .ccmt-seat{width:58px}
+}
+@media(hover:none){
+ #movieTheaterTab .ccmt-app:hover{transform:none}
+ #movieTheaterTab .ccmt-studio-intel button:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #movieTheaterTab *,#movieTheaterTab *:before,#movieTheaterTab *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* Legible luxury form controls: preserve 18 typed characters on phone screens */
+#movieTheaterTab input:not([type="checkbox"]):not([type="radio"]),
+#movieTheaterTab select,
+#movieTheaterTab textarea{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  min-height:52px;
+  padding:13px 14px;
+  color:#f7f1e6;
+  background:linear-gradient(145deg,rgba(23,31,25,.98),rgba(12,18,14,.98));
+  border:1px solid rgba(215,189,131,.52);
+  border-radius:4px;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16px!important;
+  font-weight:450;
+  line-height:1.45;
+  letter-spacing:.01em;
+  text-align:left;
+  caret-color:#e4ca91;
+  -webkit-text-size-adjust:100%;
+}
+#movieTheaterTab input::placeholder,
+#movieTheaterTab textarea::placeholder{
+  color:#b9b2a4;
+  opacity:1;
+  letter-spacing:0;
+}
+#movieTheaterTab input:focus,
+#movieTheaterTab select:focus,
+#movieTheaterTab textarea:focus{
+  border-color:#e3cb94;
+  outline:none;
+  box-shadow:0 0 0 2px rgba(215,189,131,.19),0 0 18px rgba(215,189,131,.08);
+}
+#movieTheaterTab input[type="search"],
+#movieTheaterTab input[type="text"],
+#movieTheaterTab input[type="email"],
+#movieTheaterTab input[type="number"],
+#movieTheaterTab input[type="tel"],
+#movieTheaterTab input:not([type]){
+  font-variant-numeric:normal;
+  overflow:visible;
+  text-overflow:clip;
+  white-space:nowrap;
+}
+#movieTheaterTab select{
+  padding-right:34px;
+  white-space:normal;
+}
+#movieTheaterTab textarea{
+  min-height:112px;
+  resize:vertical;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+#movieTheaterTab input:-webkit-autofill,
+#movieTheaterTab input:-webkit-autofill:hover,
+#movieTheaterTab input:-webkit-autofill:focus{
+  -webkit-text-fill-color:#f7f1e6;
+  box-shadow:0 0 0 1000px #151b16 inset;
+  caret-color:#e4ca91;
+}
+@media(max-width:700px){
+  #movieTheaterTab input:not([type="checkbox"]):not([type="radio"]),
+  #movieTheaterTab select,
+  #movieTheaterTab textarea{
+    min-height:54px;
+    padding:14px 13px;
+    font-size:16px!important;
+    line-height:1.4;
+  }
+  #movieTheaterTab .ccmt-tv-form,
+  #movieTheaterTab .ccmt-stream-search-form{grid-template-columns:minmax(0,1fr)}
+  #movieTheaterTab .ccmt-tv-field,
+  #movieTheaterTab .ccmt-stream-search-field{width:100%;min-width:0}
+}
+
+
+/* Mobile screening room: a composed four-seat front row, never a wrapped fifth chair */
+@media(max-width:700px){
+ #movieTheaterTab .ccmt-room{
+   padding:clamp(14px,4vw,22px);
+   min-height:0;
+   display:flex;
+   flex-direction:column;
+   align-items:stretch;
+   gap:0;
+ }
+ #movieTheaterTab .ccmt-screen{
+   width:100%;
+   max-width:none;
+   height:clamp(92px,25vw,126px);
+   margin:0 auto 34px;
+   padding:8px;
+   font-size:clamp(.85rem,3.8vw,1.15rem);
+   letter-spacing:.1em;
+   border-width:3px;
+   outline-offset:3px;
+ }
+ #movieTheaterTab .ccmt-screen small{
+   margin-top:7px;
+   font-size:clamp(.42rem,1.8vw,.55rem);
+   letter-spacing:.18em;
+ }
+ #movieTheaterTab .ccmt-seating{
+   width:100%;
+   display:grid;
+   grid-template-columns:repeat(4,minmax(0,1fr));
+   align-items:end;
+   justify-items:center;
+   gap:clamp(7px,2.6vw,13px);
+   padding:0 2px;
+   flex-wrap:nowrap;
+ }
+ #movieTheaterTab .ccmt-seat{
+   width:100%;
+   max-width:94px;
+   min-width:0;
+   height:clamp(62px,17vw,78px);
+   margin-top:14px;
+   border-radius:clamp(13px,4vw,20px) clamp(13px,4vw,20px) 8px 8px;
+   box-shadow:inset 0 7px 12px #ffffff12,0 9px 18px #0009;
+ }
+ #movieTheaterTab .ccmt-seat:nth-child(n+5){display:none}
+ #movieTheaterTab .ccmt-seat:before{
+   left:8%;
+   right:8%;
+   top:-14px;
+   height:clamp(35px,10vw,45px);
+   border-radius:clamp(12px,3.6vw,18px) clamp(12px,3.6vw,18px) 9px 9px;
+ }
+ #movieTheaterTab .ccmt-seat:after{
+   left:-5%;
+   right:-5%;
+   bottom:4px;
+   height:15px;
+   border-radius:7px;
+ }
+ #movieTheaterTab .ccmt-seat span{
+   right:-5px;
+   top:27px;
+   width:7px;
+   height:22px;
+   border-radius:5px;
+ }
+ #movieTheaterTab .ccmt-room-caption{
+   max-width:320px;
+   margin:25px auto 0;
+   padding:0 8px;
+   font-size:clamp(.5rem,2vw,.62rem);
+   line-height:1.75;
+   letter-spacing:.13em;
+   text-align:center;
+ }
+}
+@media(max-width:360px){
+ #movieTheaterTab .ccmt-room{padding:12px}
+ #movieTheaterTab .ccmt-seating{gap:6px}
+ #movieTheaterTab .ccmt-seat{height:60px}
+ #movieTheaterTab .ccmt-seat:before{height:34px;top:-12px}
+ #movieTheaterTab .ccmt-seat span{right:-4px;width:6px}
+}
+
 </style>
 
 <style id="ccmt-streaming-studio-and-freshness-fix">
@@ -12673,13 +12942,13 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   h1{font:normal clamp(29px,6vw,39px)/1.12 Georgia,serif;margin:0 0 12px;color:#f4eddf}
   .copy{max-width:420px;margin:0 auto 26px;color:#bcb6a9;font:14px/1.7 Georgia,serif}
   label{display:block;text-align:left;margin:15px 0 7px;color:#d7bd83;font-size:10px;letter-spacing:.15em;font-weight:bold}
-  select,input{width:100%;min-height:52px;padding:0 14px;border:1px solid rgba(215,189,131,.48);border-radius:2px;background:#111914;color:#f4eddf;font-size:15px;outline:none}
+  select,input{box-sizing:border-box;width:100%;min-width:0;min-height:56px;padding:14px 15px;border:1px solid rgba(215,189,131,.58);border-radius:3px;background:linear-gradient(145deg,#172019,#101711);color:#f7f1e6;font:500 16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.01em;outline:none;caret-color:#e4ca91}input::placeholder{color:#b9b2a4;opacity:1}input:focus,select:focus{border-color:#e6d09c;box-shadow:0 0 0 2px #d7bd8330}select{padding-right:34px}
   select:focus,input:focus{border-color:#e6cf98;box-shadow:0 0 0 2px #d7bd8326}
   .row{display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
   button{width:100%;margin-top:22px;min-height:56px;border:1px solid #e0c98f;background:linear-gradient(115deg,#e1ca91,#b99a60);color:#171811;font-size:12px;font-weight:800;letter-spacing:.13em;cursor:pointer}
   button:hover{filter:brightness(1.08)}.hint{margin:17px 0 0;color:#918a7c;font-size:10px;line-height:1.6}
   .foot{margin-top:24px;color:#bda36d;font:10px Georgia,serif;letter-spacing:.2em}
-  @media(max-width:480px){.panel{padding:26px 18px}.row{grid-template-columns:1fr}}
+  @media(max-width:480px){.panel{padding:26px 18px}.row{grid-template-columns:1fr}select,input{min-height:58px;font-size:16px;padding:15px 14px}label{font-size:11px;line-height:1.5}}
   </style></head><body><main class="panel"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">THE SEAT-SIDE DINING CONCIERGE</div><h1>Discover exceptional dining.</h1><p class="copy">Find highly rated five-star restaurants that deliver to your location. Choose your country and enter the local postal code or area identifier.</p>
   <form id="diningSearch"><div class="row"><div><label for="country">COUNTRY</label><select id="country" name="country"><option value="United States" data-label="ZIP Code" selected>United States</option><option value="United Kingdom" data-label="Postcode">United Kingdom</option><option value="Canada" data-label="Postal Code">Canada</option><option value="Australia" data-label="Postcode">Australia</option><option value="New Zealand" data-label="Postcode">New Zealand</option><option value="India" data-label="PIN Code">India</option><option value="Ireland" data-label="Eircode">Ireland</option><option value="South Africa" data-label="Postal Code">South Africa</option><option value="Singapore" data-label="Postal Code">Singapore</option><option value="United Arab Emirates" data-label="Area / Postal Code">United Arab Emirates</option><option value="Philippines" data-label="ZIP Code">Philippines</option><option value="Other" data-label="Postal Code / Area">Other country</option></select></div><div><label for="postalType">POSTAL IDENTIFIER</label><select id="postalType"><option>ZIP Code</option><option>Postcode</option><option>Postal Code</option><option>PIN Code</option><option>Eircode</option><option>Area / Postal Code</option><option>City / District</option></select></div></div>
   <label for="postal">YOUR LOCATION</label><input id="postal" name="postal" autocomplete="postal-code" placeholder="Enter ZIP Code" required maxlength="100"/>
