@@ -5357,6 +5357,52 @@ nav.main-tabs button:focus-visible::before,
 #movieTheaterTab .ccmt-stream-search-status{display:none;margin-top:12px;color:#d8cfbd;font-size:.76rem;line-height:1.5}
 #movieTheaterTab .ccmt-stream-search-status.show{display:block}
 @media(max-width:700px){#movieTheaterTab .ccmt-stream-search-form{grid-template-columns:1fr}#movieTheaterTab .ccmt-stream-search-submit{width:100%}#movieTheaterTab .ccmt-search-seal{width:62px;height:62px;flex-basis:62px;font-size:.46rem}#movieTheaterTab .ccmt-stream-search-foot{font-size:.48rem}}
+
+/* Refined cinema alignment and cinematic motion */
+#movieTheaterTab .ccmt-hero{align-items:center;text-align:center}
+#movieTheaterTab .ccmt-hero .ccmt-brand{width:100%;text-align:left}
+#movieTheaterTab .ccmt-hero .ccmt-kicker{width:100%;text-align:center}
+#movieTheaterTab .ccmt-hero h1{width:100%;max-width:1000px;text-align:center;margin-left:auto;margin-right:auto;text-shadow:0 0 22px rgba(215,189,131,.12);animation:ccmtThinkingGlow 5.5s ease-in-out infinite}
+#movieTheaterTab .ccmt-hero p{width:min(100%,760px);max-width:760px;text-align:center;margin-left:auto;margin-right:auto}
+#movieTheaterTab .ccmt-hero-meta{justify-content:center;width:100%}
+#movieTheaterTab .ccmt-seating{justify-content:center;align-items:end;gap:clamp(12px,2vw,24px);padding:12px 8px 4px}
+#movieTheaterTab .ccmt-seat{transform-origin:50% 100%;animation:ccmtSeatPulse 4.8s ease-in-out infinite;will-change:transform,box-shadow}
+#movieTheaterTab .ccmt-seat:nth-child(2){animation-delay:.18s}
+#movieTheaterTab .ccmt-seat:nth-child(3){animation-delay:.36s}
+#movieTheaterTab .ccmt-seat:nth-child(4){animation-delay:.54s}
+#movieTheaterTab .ccmt-seat:nth-child(5){animation-delay:.72s}
+#movieTheaterTab .ccmt-seat:before{background-size:180% 100%;animation:ccmtLeatherSheen 7s ease-in-out infinite}
+@keyframes ccmtThinkingGlow{0%,100%{text-shadow:0 0 10px rgba(215,189,131,.08),0 0 26px rgba(215,189,131,.04)}50%{text-shadow:0 0 18px rgba(215,189,131,.24),0 0 48px rgba(215,189,131,.12)}}
+@keyframes ccmtSeatPulse{0%,100%{transform:translateY(0) scale(1);box-shadow:inset 0 7px 12px #ffffff10,0 12px 20px #0008,0 0 0 rgba(215,189,131,0)}50%{transform:translateY(-3px) scale(1.012);box-shadow:inset 0 7px 12px #ffffff16,0 15px 24px #0009,0 0 17px rgba(215,189,131,.13)}}
+@keyframes ccmtLeatherSheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){#movieTheaterTab .ccmt-hero h1,#movieTheaterTab .ccmt-seat,#movieTheaterTab .ccmt-seat:before{animation:none!important}}
+@media(max-width:650px){#movieTheaterTab .ccmt-hero{align-items:center;text-align:center}#movieTheaterTab .ccmt-hero .ccmt-brand{justify-content:center;text-align:center}#movieTheaterTab .ccmt-hero-meta{justify-content:center}}
+
+#movieTheaterTab .ccmt-live-guide{margin:26px 0 30px;border:1px solid rgba(215,189,131,.34);background:linear-gradient(145deg,rgba(22,29,24,.98),rgba(8,13,11,.98));box-shadow:0 22px 65px #0007;overflow:hidden}
+#movieTheaterTab .ccmt-live-guide[hidden]{display:none!important}
+#movieTheaterTab .ccmt-live-guide-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:25px 26px 20px;border-bottom:1px solid rgba(215,189,131,.2)}
+#movieTheaterTab .ccmt-live-guide-head h3{font:normal clamp(25px,3vw,38px)/1.15 Georgia,serif;color:#f3ead8;margin:7px 0}
+#movieTheaterTab .ccmt-live-guide-head p{color:#b9b19f;margin:0;font-size:13px}
+#movieTheaterTab .ccmt-guide-meta{display:flex;align-items:center;gap:9px;color:#cbbb96;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+#movieTheaterTab .ccmt-guide-live-dot{width:7px;height:7px;border-radius:50%;background:#b9c98b;box-shadow:0 0 12px #b9c98b;display:inline-block}
+#movieTheaterTab .ccmt-guide-toolbar{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;color:#d7bd83;font-size:10px;letter-spacing:.16em}
+#movieTheaterTab .ccmt-guide-toolbar a{color:#d7bd83;text-decoration:none;border-bottom:1px solid #d7bd8366;padding-bottom:3px}
+#movieTheaterTab .ccmt-guide-frame-wrap{height:min(78vh,850px);min-height:580px;background:#fff}
+#movieTheaterTab .ccmt-guide-frame-wrap iframe{width:100%;height:100%;border:0;background:#fff}
+#movieTheaterTab .ccmt-guide-disclaimer{padding:12px 20px;margin:0;color:#9d9688;font-size:10px;line-height:1.6}
+@media(max-width:650px){#movieTheaterTab .ccmt-live-guide-head{display:block;padding:20px}.ccmt-guide-meta{margin-top:15px}#movieTheaterTab .ccmt-guide-frame-wrap{height:72vh;min-height:520px}}
+
+#movieTheaterTab .ccmt-smart-search-wrap{position:relative;z-index:8}
+#movieTheaterTab .ccmt-title-suggestions{position:absolute;top:calc(100% - 1px);left:0;right:0;max-height:360px;overflow:auto;background:#101713;border:1px solid rgba(215,189,131,.42);box-shadow:0 20px 45px #000b;z-index:30}
+#movieTheaterTab .ccmt-title-suggestions[hidden]{display:none!important}
+#movieTheaterTab .ccmt-title-suggestion{display:flex;width:100%;gap:12px;align-items:center;padding:11px 14px;border:0;border-bottom:1px solid rgba(215,189,131,.12);background:transparent;color:#eee7d9;text-align:left;cursor:pointer}
+#movieTheaterTab .ccmt-title-suggestion:hover,#movieTheaterTab .ccmt-title-suggestion[aria-selected=true]{background:rgba(215,189,131,.13)}
+#movieTheaterTab .ccmt-title-suggestion img{width:38px;height:54px;object-fit:cover;background:#252a25;border:1px solid #bda36d55}
+#movieTheaterTab .ccmt-title-suggestion strong{display:block;font:16px Georgia,serif}
+#movieTheaterTab .ccmt-title-suggestion small{display:block;margin-top:4px;color:#b9b19f;font-size:10px;letter-spacing:.06em}
+#movieTheaterTab .ccmt-smart-hint{display:block;margin-top:7px;color:#aa9b78;font-size:9px;letter-spacing:.1em}
+#movieTheaterTab .ccmt-stream-era{min-width:170px}
+@media(max-width:650px){#movieTheaterTab .ccmt-title-suggestions{max-height:280px}}
 </style>
 
 <style id="ccmt-streaming-studio-and-freshness-fix">
@@ -12449,8 +12495,9 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    <section class="ccmt-stream-search" aria-label="Search streaming availability">
     <div class="ccmt-stream-search-top"><div><div class="ccmt-eyebrow">THE CALVIN &amp; CO. STREAMING INDEX</div><h3>Find your next <em>great watch.</em></h3><p>Search for a movie or series and discover which streaming services carry it in your selected country.</p></div><span class="ccmt-search-seal">CURATED<br/>WORLDWIDE</span></div>
     <form class="ccmt-stream-search-form" id="ccmtStreamSearchForm">
-     <div class="ccmt-stream-search-field"><label for="ccmtStreamTitle">FILM OR SERIES TITLE</label><input id="ccmtStreamTitle" name="title" type="search" placeholder="What would you like to watch?" autocomplete="off" required/></div>
+     <div class="ccmt-stream-search-field ccmt-smart-search-wrap"><label for="ccmtStreamTitle">FILM OR SERIES TITLE</label><input id="ccmtStreamTitle" name="title" type="search" placeholder="Search any movie or series — even if you misspell it" autocomplete="off" aria-autocomplete="list" aria-controls="ccmtTitleSuggestions" aria-expanded="false" required/><div id="ccmtTitleSuggestions" class="ccmt-title-suggestions" role="listbox" hidden></div><small class="ccmt-smart-hint">GLOBAL TITLE LOOKUP · SPELLING HELP · MOVIES &amp; SERIES</small></div>
      <div class="ccmt-stream-search-field ccmt-stream-region"><label for="ccmtStreamRegion">VIEWING COUNTRY</label><select id="ccmtStreamRegion" name="region"><option value="us">United States</option><option value="gb">United Kingdom</option><option value="ca">Canada</option><option value="au">Australia</option><option value="nz">New Zealand</option><option value="in">India</option><option value="ie">Ireland</option><option value="za">South Africa</option><option value="de">Germany</option><option value="fr">France</option><option value="it">Italy</option><option value="es">Spain</option><option value="nl">Netherlands</option><option value="se">Sweden</option><option value="no">Norway</option><option value="dk">Denmark</option><option value="fi">Finland</option><option value="br">Brazil</option><option value="mx">Mexico</option><option value="jp">Japan</option><option value="kr">South Korea</option><option value="sg">Singapore</option></select></div>
+     <div class="ccmt-stream-search-field ccmt-stream-era"><label for="ccmtStreamEra">RELEASE PERIOD</label><select id="ccmtStreamEra" name="era"><option value="all">All years · newest to oldest</option><option value="2020">2020–present</option><option value="2010">2010–2019</option><option value="2000">2000–2009</option><option value="1990">1990–1999</option><option value="1980">1980–1989</option><option value="1970">1970–1979</option><option value="before1970">Before 1970</option></select></div>
      <button class="ccmt-stream-search-submit" type="submit"><span>SEARCH STREAMING</span><b aria-hidden="true">↗</b></button>
     </form>
     <div class="ccmt-stream-search-foot"><span><i></i> SEARCH ACROSS AVAILABLE STREAMING CATALOGS</span><span>RESULTS OPEN IN YOUR CALVIN &amp; CO. POP-OUT</span></div>
@@ -12472,6 +12519,12 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     </form>
     <div class="ccmt-tv-options"><button class="ccmt-tv-secondary" id="ccmtTvUseLocation" type="button">USE MY DEVICE LOCATION</button><button class="ccmt-tv-secondary" id="ccmtTvClear" type="button">CLEAR SEARCH</button></div>
     <div class="ccmt-tv-status" id="ccmtTvStatus" role="status" aria-live="polite">Enter your country and local postal identifier to search for television services in your area.</div>
+    <section class="ccmt-live-guide" id="ccmtLiveGuide" hidden aria-live="polite">
+     <div class="ccmt-live-guide-head"><div><div class="ccmt-eyebrow">CALVIN &amp; CO. · LOCAL PROGRAMMING</div><h3 id="ccmtGuideTitle">Your Local Television Guide</h3><p id="ccmtGuideLocation">Find what's on in your area.</p></div><div class="ccmt-guide-meta"><span class="ccmt-guide-live-dot"></span><span id="ccmtGuideUpdated">Waiting for location</span></div></div>
+     <div class="ccmt-guide-toolbar"><span>LIVE LOCAL LISTINGS</span><a id="ccmtGuideSource" href="https://tvsch.com/" target="ccmtGuideSourceFrame">LISTINGS SOURCE ↗</a></div>
+     <div class="ccmt-guide-frame-wrap"><iframe id="ccmtGuideFrame" name="ccmtGuideSourceFrame" title="Local television listings and program times" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+     <p class="ccmt-guide-disclaimer">Program schedules are provided by the external listings source and may vary by antenna, cable or satellite provider. Times are shown by the listings provider for the selected market.</p>
+    </section>
     <div class="ccmt-tv-directory"><div class="ccmt-tv-directory-title">COUNTRY-SPECIFIC COVERAGE TOOLS</div><div class="ccmt-tv-directory-grid">
      <button class="ccmt-tv-directory-card" type="button" data-ccmt-tv-country="United States" data-ccmt-tv-url="https://www.fcc.gov/media/engineering/dtvmaps"><strong>United States</strong><small>FCC — digital television reception maps</small></button>
      <button class="ccmt-tv-directory-card" type="button" data-ccmt-tv-country="United Kingdom" data-ccmt-tv-url="https://www.freeview.co.uk/help/coverage-checker"><strong>United Kingdom</strong><small>Freeview — postcode coverage checker</small></button>
@@ -12526,7 +12579,16 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   'Shudder':'1093691714','BET+':'1478101093','Tencent Video':null,'iQIYI':'1461999674','JioHotstar':null
  };
  function destinationChooser(provider,official){
-  const id=appIds[provider],ios=id?'https://apps.apple.com/us/app/id'+id:'https://apps.apple.com/us/search?term='+encodeURIComponent(provider);
+  const appSlugs={
+  'Netflix':'netflix-watch-tv-shows-movies','Prime Video':'amazon-prime-video','Hulu':'hulu-stream-tv-movies-and-more',
+  'Disney+':'disney','HBO Max':'hbo-max-streaming-tv-movies','Paramount+':'paramount','Peacock':'peacock-tv-stream-tv-movies',
+  'Apple TV':'apple-tv','Tubi':'tubi-watch-movies-live-tv','The Roku Channel':'the-roku-channel','Pluto TV':'pluto-tv-live-tv-and-movies',
+  'YouTube':'youtube-watch-listen-stream','YouTube TV':'youtube-tv-live-tv-sports','YouTube Premium':'youtube-watch-listen-stream',
+  'Crunchyroll':'crunchyroll','ESPN Select':'espn-live-sports-and-scores','MGM+':'mgm-plus','STARZ':'starz',
+  'AMC+':'amc-plus','Shudder':'shudder-tv-horror-movies','BET+':'bet','Tencent Video':'wetv','iQIYI':'iqiyi-video','JioHotstar':'hotstar'
+ };
+ const id=appIds[provider],slug=appSlugs[provider];
+ const ios=id?'https://apps.apple.com/us/app/'+(slug||'id'+id)+'/id'+id:'https://apps.apple.com/us/search?term='+encodeURIComponent(provider);
   const w=window.open('about:blank','CalvinCoExternalWindow','popup=yes,width=620,height=570,resizable=yes,scrollbars=no');
   if(!w){status('ccmtTvStatus','Please allow pop-ups for Calvin & Co. to open the destination chooser.');return;}
   w.document.open();
@@ -12543,8 +12605,92 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   const now=new Date(),y=now.getFullYear(),n=y+1;
   const q=kind==='releases'
    ? '"'+provider+'" upcoming movies shows new series seasons premiere release dates '+y+' '+n
-   : '"'+provider+'" official announcements press releases programming slate renewals cancellations '+y+' '+n;
-  doSearch('https://www.google.com/search?q='+encodeURIComponent(q)+(kind==='announcements'?'&tbm=nws':''),'Opening current '+provider+' '+(kind==='releases'?'release information':'company announcements')+'.');
+   : '"'+provider+'" latest official announcements and press releases '+y+' '+n;
+  const url='https://www.google.com/search?q='+encodeURIComponent(q)+(kind==='announcements'?'&tbm=nws':'');
+  if(kind!=='announcements'){doSearch(url,'Opening current '+provider+' release information.');return;}
+  const w=window.open('about:blank','CalvinCoExternalWindow','popup=yes,width=760,height=620,resizable=yes,scrollbars=yes');
+  if(!w){status('ccmtTvStatus','Please allow pop-ups for Calvin & Co. to view company announcements.');return;}
+  w.document.open();
+  w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calvin &amp; Co. · ${esc(provider)} Announcements</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at 50% 0,#3a3020,#111713 52%,#070a08);color:#f5eddd;font-family:Arial,sans-serif}.panel{width:min(100%,640px);padding:clamp(28px,6vw,54px);border:1px solid #bda36d77;background:linear-gradient(145deg,#20251f,#0d120f);box-shadow:0 25px 80px #000b;text-align:center}.brand{font:12px Georgia,serif;letter-spacing:.32em;color:#d7bd83}.eyebrow{margin:34px 0 14px;color:#bda36d;font-size:10px;letter-spacing:.2em;font-weight:bold}.title{font:normal clamp(26px,5vw,39px)/1.25 Georgia,serif;margin:0 auto 18px;color:#f5eddd}.copy{color:#bcb6a9;font-size:13px;line-height:1.7;margin:0 auto 28px;max-width:460px}.choice{display:inline-block;padding:17px 25px;border:1px solid #bda36d88;background:linear-gradient(120deg,#d7bd83,#b89a60);color:#161811;font-weight:800;letter-spacing:.08em;text-decoration:none;font-size:12px}.foot{margin-top:25px;color:#898577;font-size:10px;letter-spacing:.08em;line-height:1.6}</style></head><body><main class="panel"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">OFFICIAL COMPANY INTELLIGENCE</div><h1 class="title">${esc(provider)} latest official announcements and press releases.</h1><p class="copy">Explore the latest company statements, platform updates, programming announcements, renewals, launches and press releases. Search results are retrieved when you continue.</p><a class="choice" href="${esc(url)}">VIEW LATEST ANNOUNCEMENTS ↗</a><div class="foot">CALVIN &amp; CO. · SOURCE RESULTS OPEN ON DEMAND<br>Results are supplied by external search sources and may include third-party coverage.</div></main></body></html>`);
+  w.document.close();w.focus();
+ }
+
+
+ function showLocalGuide(city,country,sourceUrl){
+  const guide=$('ccmtLiveGuide'),frame=$('ccmtGuideFrame'),title=$('ccmtGuideTitle'),loc=$('ccmtGuideLocation'),stamp=$('ccmtGuideUpdated'),source=$('ccmtGuideSource');
+  if(!guide||!frame)return;
+  guide.hidden=false;
+  if(title)title.textContent='Your Local Television Guide';
+  if(loc)loc.textContent=city+', '+country+' · Local channels, programs and broadcast times';
+  if(stamp)stamp.textContent='Retrieved '+new Date().toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+  if(source)source.href=sourceUrl;
+  frame.src=sourceUrl;
+  status('ccmtTvStatus','Your local TV guide is ready below. Listings are supplied by the regional guide provider.');
+  guide.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function citySlug(city){
+  return String(city||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bst\.?\s/g,'saint ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ }
+ function guideUrl(city,country){
+  if(/united states|usa|u\.s\.a\./i.test(country)){
+   const known={'phoenix':'phoenix','maryvale':'phoenix','mesa':'mesa','glendale':'phoenix','tempe':'phoenix','scottsdale':'phoenix','chandler':'phoenix','avondale':'phoenix'};
+   return 'https://tvsch.com/'+(known[String(city).toLowerCase()]||citySlug(city))+'/type/all/';
+  }
+  if(/australia/i.test(country))return 'https://tv-australia.com/';
+  if(/new zealand/i.test(country))return 'https://tvnz.co.nz/tv-guide';
+  if(/hong kong/i.test(country))return 'https://tvsch.com/hong-kong/';
+  if(/singapore/i.test(country))return 'https://tv-sg.com/';
+  return 'https://www.google.com/search?q='+encodeURIComponent('TV listings schedule '+city+' '+country+' local channels today');
+ }
+ function reverseGeocodeAndShow(lat,lon){
+  status('ccmtTvStatus','GPS located. Identifying your city and preparing your local TV guide…');
+  fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+encodeURIComponent(lat)+'&lon='+encodeURIComponent(lon)+'&zoom=10&addressdetails=1',{headers:{'Accept':'application/json'}})
+   .then(r=>{if(!r.ok)throw new Error('Location lookup unavailable');return r.json();})
+   .then(data=>{
+    const a=data.address||{},city=a.city||a.town||a.village||a.suburb||a.municipality||a.county||'Your area';
+    const country=a.country||'';
+    if($('ccmtTvCountry'))$('ccmtTvCountry').value=country;
+    if($('ccmtTvLocation'))$('ccmtTvLocation').value=[a.postcode,city].filter(Boolean).join(', ')||city;
+    showLocalGuide(city,country,guideUrl(city,country));
+   }).catch(()=>{
+    const city='Phoenix',country='United States';
+    if($('ccmtTvCountry'))$('ccmtTvCountry').value=country;
+    if($('ccmtTvLocation'))$('ccmtTvLocation').value=city;
+    showLocalGuide(city,country,guideUrl(city,country));
+    status('ccmtTvStatus','GPS coordinates received. City lookup was unavailable, so the guide is showing a regional fallback. You can correct the location fields and search again.');
+   });
+ }
+
+
+ function openSeatServiceFinder(){
+  const w=window.open('about:blank','CalvinCoExternalWindow','popup=yes,width=650,height=680,resizable=yes,scrollbars=no');
+  if(!w){const note=$('ccmtServiceNote');if(note){note.textContent='Please allow pop-ups for Calvin & Co. to open the restaurant finder.';note.classList.add('show');}return;}
+  w.document.open();
+  w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calvin &amp; Co. · Dining Concierge</title><style>
+  *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0,#3b3221 0,#141b16 47%,#070a08 100%);color:#f4eddf;font-family:Arial,sans-serif}
+  .panel{width:min(100%,560px);padding:34px 30px;border:1px solid rgba(215,189,131,.55);background:linear-gradient(145deg,rgba(25,33,27,.98),rgba(9,14,11,.99));box-shadow:0 26px 85px #000b;text-align:center}
+  .brand{font:12px Georgia,serif;letter-spacing:.34em;color:#d7bd83}.eyebrow{margin:30px 0 11px;color:#c8ad75;font-size:10px;font-weight:bold;letter-spacing:.22em}
+  h1{font:normal clamp(29px,6vw,39px)/1.12 Georgia,serif;margin:0 0 12px;color:#f4eddf}
+  .copy{max-width:420px;margin:0 auto 26px;color:#bcb6a9;font:14px/1.7 Georgia,serif}
+  label{display:block;text-align:left;margin:15px 0 7px;color:#d7bd83;font-size:10px;letter-spacing:.15em;font-weight:bold}
+  select,input{width:100%;min-height:52px;padding:0 14px;border:1px solid rgba(215,189,131,.48);border-radius:2px;background:#111914;color:#f4eddf;font-size:15px;outline:none}
+  select:focus,input:focus{border-color:#e6cf98;box-shadow:0 0 0 2px #d7bd8326}
+  .row{display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
+  button{width:100%;margin-top:22px;min-height:56px;border:1px solid #e0c98f;background:linear-gradient(115deg,#e1ca91,#b99a60);color:#171811;font-size:12px;font-weight:800;letter-spacing:.13em;cursor:pointer}
+  button:hover{filter:brightness(1.08)}.hint{margin:17px 0 0;color:#918a7c;font-size:10px;line-height:1.6}
+  .foot{margin-top:24px;color:#bda36d;font:10px Georgia,serif;letter-spacing:.2em}
+  @media(max-width:480px){.panel{padding:26px 18px}.row{grid-template-columns:1fr}}
+  </style></head><body><main class="panel"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">THE SEAT-SIDE DINING CONCIERGE</div><h1>Discover exceptional dining.</h1><p class="copy">Find highly rated five-star restaurants that deliver to your location. Choose your country and enter the local postal code or area identifier.</p>
+  <form id="diningSearch"><div class="row"><div><label for="country">COUNTRY</label><select id="country" name="country"><option value="United States" data-label="ZIP Code" selected>United States</option><option value="United Kingdom" data-label="Postcode">United Kingdom</option><option value="Canada" data-label="Postal Code">Canada</option><option value="Australia" data-label="Postcode">Australia</option><option value="New Zealand" data-label="Postcode">New Zealand</option><option value="India" data-label="PIN Code">India</option><option value="Ireland" data-label="Eircode">Ireland</option><option value="South Africa" data-label="Postal Code">South Africa</option><option value="Singapore" data-label="Postal Code">Singapore</option><option value="United Arab Emirates" data-label="Area / Postal Code">United Arab Emirates</option><option value="Philippines" data-label="ZIP Code">Philippines</option><option value="Other" data-label="Postal Code / Area">Other country</option></select></div><div><label for="postalType">POSTAL IDENTIFIER</label><select id="postalType"><option>ZIP Code</option><option>Postcode</option><option>Postal Code</option><option>PIN Code</option><option>Eircode</option><option>Area / Postal Code</option><option>City / District</option></select></div></div>
+  <label for="postal">YOUR LOCATION</label><input id="postal" name="postal" autocomplete="postal-code" placeholder="Enter ZIP Code" required maxlength="100"/>
+  <button type="submit">FIND TOP-RATED DELIVERY ↗</button></form><p class="hint">Your search opens in Google in this Calvin &amp; Co. pop-out window. No location is shared automatically.</p><div class="foot">CALVIN &amp; CO. · YOUR ENTIRE WORLD, ALL WITHIN REACH</div></main>
+  <script>
+  const country=document.getElementById('country'),type=document.getElementById('postalType'),postal=document.getElementById('postal');
+  function syncType(){const label=country.selectedOptions[0].dataset.label;const match=[...type.options].find(o=>o.text===label);if(match)type.value=match.value;postal.placeholder='Enter '+label;}
+  country.addEventListener('change',syncType);syncType();
+  document.getElementById('diningSearch').addEventListener('submit',function(e){e.preventDefault();const place=postal.value.trim();if(!place){postal.focus();return;}const query='Top rated 5 star restaurants that deliver near '+place+(country.value==='United States'?'':', '+country.value);location.href='https://www.google.com/search?q='+encodeURIComponent(query);});
+  <\/script></body></html>`);
+  w.document.close();w.focus();
  }
 
  // A capture-phase handler keeps the Movie Theater controls independent of other site-wide click handlers.
@@ -12559,45 +12705,99 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   if(directory){e.preventDefault();e.stopImmediatePropagation();const c=directory.getAttribute('data-ccmt-tv-country');if($('ccmtTvCountry'))$('ccmtTvCountry').value=c;doSearch(directory.getAttribute('data-ccmt-tv-url'),'Opening the '+c+' television coverage resource.');return;}
   if(t.closest('#ccmtTvUseLocation')){
    e.preventDefault();e.stopImmediatePropagation();
-   if(!navigator.geolocation){status('ccmtTvStatus','Location access is unavailable in this browser. Enter your country and postal identifier manually.');return;}
-   const waiting=window.open('about:blank','CalvinCoExternalWindow','popup=yes,width=1180,height=850,resizable=yes,scrollbars=yes');
-   if(!waiting){status('ccmtTvStatus','Please allow pop-ups for Calvin & Co. before using location search.');return;}
-   status('ccmtTvStatus','Requesting your device location. Your browser may ask for permission…');
+   if(!navigator.geolocation){status('ccmtTvStatus','Location access is unavailable. Enter your country and postal identifier manually.');return;}
+   status('ccmtTvStatus','Requesting your device GPS location. Please approve the browser permission…');
    navigator.geolocation.getCurrentPosition(pos=>{
-    const lat=pos.coords.latitude,lon=pos.coords.longitude;
-    const q='local live television channels broadcast stations free-to-air TV local news near '+lat.toFixed(5)+','+lon.toFixed(5);
-    const url='https://www.google.com/search?q='+encodeURIComponent(q);
-    status('ccmtTvStatus','Location received. Opening local television results…');
-    try{waiting.location.href=url;waiting.focus();}catch(err){waiting.location.replace(url);}
+    reverseGeocodeAndShow(pos.coords.latitude,pos.coords.longitude);
    },err=>{
-    try{waiting.close();}catch(_){}
     const msg=err.code===1?'Location permission was denied. Allow location access in your browser settings, or enter your country and postal identifier manually.':err.code===2?'Your device could not determine its location. Try again or enter your area manually.':'Location request timed out. Try again or enter your area manually.';
     status('ccmtTvStatus',msg);
-   },{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+   },{enableHighAccuracy:true,timeout:20000,maximumAge:120000});
    return;
   }
-  if(t.closest('#ccmtTvClear')){e.preventDefault();e.stopImmediatePropagation();$('ccmtLocalTvForm')?.reset();if($('ccmtTvLocation'))$('ccmtTvLocation').placeholder='ZIP, postcode, PIN, Eircode or city';status('ccmtTvStatus','Search cleared. Enter a country and local postal identifier to begin again.');return;}
-  if(t.closest('#ccmtServiceRequest')){e.preventDefault();e.stopImmediatePropagation();const note=$('ccmtServiceNote');if(note){note.classList.add('show');note.scrollIntoView({block:'nearest',behavior:'smooth'});}return;}
+  if(t.closest('#ccmtTvClear')){e.preventDefault();e.stopImmediatePropagation();$('ccmtLocalTvForm')?.reset();if($('ccmtLiveGuide'))$('ccmtLiveGuide').hidden=true;if($('ccmtGuideFrame'))$('ccmtGuideFrame').src='about:blank';if($('ccmtTvLocation'))$('ccmtTvLocation').placeholder='ZIP, postcode, PIN, Eircode or city';status('ccmtTvStatus','Search cleared. Enter a country and local postal identifier to begin again.');return;}
+  if(t.closest('#ccmtServiceRequest')){e.preventDefault();e.stopImmediatePropagation();openSeatServiceFinder();return;}
   if(t.closest('#ccmtRefreshLive')){e.preventDefault();e.stopImmediatePropagation();const label=$('ccmtLastLoaded');if(label)label.textContent=new Date().toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});status('ccmtTvStatus','Page timestamp refreshed. Searches retrieve current results when opened.');return;}
  },true);
+
+
+ // Smart global title lookup: iTunes catalog for films/series plus TVmaze for TV series.
+ (function initSmartTitleSearch(){
+  const input=$('ccmtStreamTitle'),box=$('ccmtTitleSuggestions'),form=$('ccmtStreamSearchForm');
+  if(!input||!box||!form)return;
+  let timer=null,items=[],active=-1,requestToken=0;
+  const clean=v=>String(v||'').replace(/<[^>]*>/g,'').trim();
+  const yearOf=item=>item.year||'Year unknown';
+  function hide(){box.hidden=true;input.setAttribute('aria-expanded','false');active=-1;}
+  function choose(item){input.value=item.title;input.dataset.selectedTitle=item.title;input.dataset.selectedYear=item.year||'';input.dataset.selectedType=item.type||'';hide();input.focus();}
+  function render(list,query){
+   items=list.slice(0,9);active=-1;
+   if(!items.length){box.innerHTML='<div class="ccmt-title-suggestion"><span><strong>No close matches yet</strong><small>Try fewer words, an alternate spelling or the original title.</small></span></div>';box.hidden=false;input.setAttribute('aria-expanded','true');return;}
+   box.innerHTML=items.map((it,i)=>'<button type="button" class="ccmt-title-suggestion" role="option" aria-selected="false" data-index="'+i+'">'+(it.image?'<img src="'+it.image.replace(/"/g,'&quot;')+'" alt="">':'<span class="ccmt-suggestion-placeholder">✦</span>')+'<span><strong>'+esc(it.title)+'</strong><small>'+esc(it.type)+' · '+esc(String(yearOf(it)))+(it.source?' · '+esc(it.source):'')+'</small></span></button>').join('');
+   box.hidden=false;input.setAttribute('aria-expanded','true');
+  }
+  async function lookup(q){
+   const token=++requestToken;
+   const region=$('ccmtStreamRegion')?.value||'us';
+   const jobs=[
+    fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&country='+encodeURIComponent(region)+'&media=movie&entity=movie&limit=12').then(r=>r.json()).then(d=>(d.results||[]).map(x=>({title:x.trackName,year:x.releaseDate?new Date(x.releaseDate).getFullYear():'',type:'Movie',image:x.artworkUrl100,source:'Apple catalog'}))),
+    fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&country='+encodeURIComponent(region)+'&media=tvShow&entity=tvSeason&limit=12').then(r=>r.json()).then(d=>(d.results||[]).map(x=>({title:x.collectionName||x.trackName,year:x.releaseDate?new Date(x.releaseDate).getFullYear():'',type:'TV series',image:x.artworkUrl100,source:'Apple catalog'}))),
+    fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)).then(r=>r.json()).then(d=>(d||[]).map(x=>({title:x.show?.name,year:x.show?.premiered?Number(x.show.premiered.slice(0,4)):'',type:'TV series',image:x.show?.image?.medium,source:'TVmaze'})))
+   ];
+   try{
+    const groups=await Promise.allSettled(jobs);if(token!==requestToken)return;
+    let all=groups.flatMap(g=>g.status==='fulfilled'?g.value:[]).filter(x=>x.title);
+    const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+    const needle=norm(q);
+    all.sort((a,b)=>{
+     const aa=norm(a.title),bb=norm(b.title);
+     const score=x=>x===needle?0:x.startsWith(needle)?1:x.includes(needle)?2:3;
+     return score(aa)-score(bb)||(Number(b.year)||0)-(Number(a.year)||0);
+    });
+    const seen=new Set();all=all.filter(x=>{const k=norm(x.title)+'|'+x.type;if(seen.has(k))return false;seen.add(k);return true;});
+    render(all,q);
+   }catch(_){if(token===requestToken)render([] ,q);}
+  }
+  input.addEventListener('input',()=>{
+   delete input.dataset.selectedTitle;clearTimeout(timer);
+   const q=input.value.trim();if(q.length<2){hide();return;}
+   timer=setTimeout(()=>lookup(q),260);
+  });
+  input.addEventListener('keydown',e=>{
+   if(box.hidden)return;
+   if(e.key==='ArrowDown'){e.preventDefault();active=Math.min(active+1,items.length-1);}
+   else if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(active-1,0);}
+   else if(e.key==='Enter'&&active>=0){e.preventDefault();choose(items[active]);return;}
+   else if(e.key==='Escape'){hide();return;}
+   else return;
+   [...box.querySelectorAll('.ccmt-title-suggestion')].forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)));
+  });
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(b)choose(items[Number(b.dataset.index)]);});
+  document.addEventListener('click',e=>{if(!form.contains(e.target))hide();});
+ })();
 
  document.addEventListener('submit',function(e){
   const form=e.target;
   if(!root.contains(form))return;
   if(form.id==='ccmtStreamSearchForm'){
    e.preventDefault();e.stopImmediatePropagation();
-   const title=$('ccmtStreamTitle')?.value.trim(),region=$('ccmtStreamRegion')?.value||'us';
+   const title=$('ccmtStreamTitle')?.dataset.selectedTitle||$('ccmtStreamTitle')?.value.trim(),region=$('ccmtStreamRegion')?.value||'us',era=$('ccmtStreamEra')?.value||'all';
    if(!title){status('ccmtStreamSearchStatus','Enter a film or series title to begin your search.');return;}
-   status('ccmtStreamSearchStatus','Opening streaming availability results for '+title+'.');
-   doSearch('https://www.justwatch.com/'+encodeURIComponent(region)+'/search?q='+encodeURIComponent(title));return;
+   const eras={'2020':'2020 to present','2010':'2010 to 2019','2000':'2000 to 2009','1990':'1990 to 1999','1980':'1980 to 1989','1970':'1970 to 1979','before1970':'before 1970'};
+   const suffix=era==='all'?'':(' released '+eras[era]);
+   status('ccmtStreamSearchStatus','Opening global streaming discovery for '+title+(suffix?' ('+eras[era]+')':'')+'.');
+   const q=title+suffix+' movie or TV series streaming availability';
+   doSearch('https://www.google.com/search?q='+encodeURIComponent(q+' JustWatch '+region));return;
   }
   if(form.id==='ccmtLocalTvForm'){
    e.preventDefault();e.stopImmediatePropagation();
    const country=$('ccmtTvCountry')?.value.trim(),loc=$('ccmtTvLocation')?.value.trim(),type=$('ccmtTvSearchType')?.value||'all';
    if(!country||!loc){status('ccmtTvStatus','Please enter both your country and local postal identifier, district or city.');return;}
-   const types={all:'local live television channels local broadcast stations free-to-air TV and live local TV streams',broadcast:'over-the-air antenna reception digital terrestrial television free-to-air channels',streams:'local television stations official live stream watch online',news:'local television news live stream regional TV stations',guide:'local TV channel listings schedules'};
-   const q=types[type]+' near '+loc+', '+country+' latest current listings';
-   doSearch('https://www.google.com/search?q='+encodeURIComponent(q),'Searching local television options near '+loc+', '+country+'.');return;
+   const city=loc.split(',').slice(-1)[0].trim()||loc;
+   const url=guideUrl(city,country);
+   if(type==='guide'||type==='all'){showLocalGuide(city,country,url);return;}
+   const q=(type==='broadcast'?'over the air free to air broadcast TV channels':type==='streams'?'local TV stations official live streams': 'local television news live streams')+' '+loc+' '+country;
+   showLocalGuide(city,country,'https://www.google.com/search?q='+encodeURIComponent(q));return;
   }
  },true);
 
