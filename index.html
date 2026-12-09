@@ -6837,6 +6837,47 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 })();
 </script>
 
+
+<style id="cc247-independent-live-indicators">
+/* Each station gets its own pulse cadence and phase. */
+#newsCoverageTab .cc247-player-heading>span:first-child>i{
+  animation-name:cc247IndependentStationPulse !important;
+  animation-duration:var(--cc247-pulse-duration,1.7s) !important;
+  animation-delay:var(--cc247-pulse-delay,0s) !important;
+  animation-timing-function:ease-in-out !important;
+  animation-iteration-count:infinite !important;
+  animation-fill-mode:both !important;
+  transform-origin:center;
+}
+@keyframes cc247IndependentStationPulse{
+  0%,100%{opacity:.78;transform:scale(.88);box-shadow:0 0 5px rgba(96,226,180,.42),0 0 0 0 rgba(96,226,180,0)}
+  45%{opacity:1;transform:scale(1.16);box-shadow:0 0 13px rgba(96,226,180,.95),0 0 0 5px rgba(96,226,180,.13)}
+  70%{opacity:.9;transform:scale(1);box-shadow:0 0 8px rgba(96,226,180,.65),0 0 0 8px rgba(96,226,180,0)}
+}
+#newsCoverageTab #cc247-abc-live-heading.cc247-live-unavailable>span:first-child>i{
+  animation:none !important;
+}
+@media(prefers-reduced-motion:reduce){
+ #newsCoverageTab .cc247-player-heading>span:first-child>i{animation:none!important}
+}
+</style>
+<script id="cc247-independent-live-phasing">
+(function(){
+ function phase(){
+  const dots=document.querySelectorAll('#newsCoverageTab .cc247-player-heading>span:first-child>i');
+  dots.forEach((dot,index)=>{
+   // Different cycle lengths and offsets prevent stations from pulsing in lockstep.
+   const duration=(1.35+Math.random()*1.15).toFixed(2)+'s';
+   const delay=(-Math.random()*2.5).toFixed(2)+'s';
+   dot.style.setProperty('--cc247-pulse-duration',duration);
+   dot.style.setProperty('--cc247-pulse-delay',delay);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',phase,{once:true});
+ else phase();
+})();
+</script>
+
 </body></html>');w.document.close();
  }
  root.querySelectorAll('[data-eg-url]').forEach(b=>b.addEventListener('click',()=>{const details=brief();if(!details)return;const searchUrl=buildProviderSearchUrl(b.dataset.egName)||b.dataset.egUrl;openConcierge(b.dataset.egName,searchUrl,details);}));
