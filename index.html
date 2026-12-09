@@ -6125,6 +6125,91 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 }
 </style>
 
+
+<style id="ccmt-nearby-cinema-styles">
+#movieTheaterTab .ccmt-nearby-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,52px);align-items:center;padding:clamp(20px,3.5vw,38px);border:1px solid rgba(215,189,131,.3);background:radial-gradient(ellipse at 12% 0%,rgba(194,160,95,.13),transparent 55%),linear-gradient(135deg,#17201a,#0b100d);box-shadow:0 18px 55px #0005}
+#movieTheaterTab .ccmt-nearby-kicker{font-size:10px;letter-spacing:.22em;color:#d7bd83;font-weight:800}
+#movieTheaterTab .ccmt-nearby-copy h3{font:normal clamp(25px,3vw,36px) Georgia,serif;margin:12px 0;color:#f5eddd}
+#movieTheaterTab .ccmt-nearby-copy p{color:#b9b2a4;line-height:1.75;max-width:440px;margin:0}
+#movieTheaterTab .ccmt-nearby-form label{display:block;color:#d7bd83;font-size:10px;letter-spacing:.16em;font-weight:800;margin-bottom:9px}
+#movieTheaterTab .ccmt-nearby-input-row{display:flex;gap:10px}
+#movieTheaterTab .ccmt-nearby-input-row input{flex:1;min-width:0;width:100%;padding:15px 16px;border:1px solid rgba(215,189,131,.35);background:#0b120e;color:#f5eddd;font:14px Arial,sans-serif;outline:none}
+#movieTheaterTab .ccmt-nearby-input-row input:focus{border-color:#d7bd83;box-shadow:0 0 0 3px #d7bd8322}
+#movieTheaterTab .ccmt-nearby-input-row button{position:relative;isolation:isolate;background:linear-gradient(112deg,#f1dfb4 0%,#d9bd82 38%,#c5a46b 72%,#ead7a8 100%);color:#17140d;padding:15px 22px;white-space:nowrap;font-family:"Cinzel","Palatino Linotype","Book Antiqua",Georgia,serif;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.34);border:1px solid rgba(255,239,199,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -2px 0 rgba(104,76,35,.16),0 8px 22px rgba(0,0,0,.24);cursor:pointer;transition:transform .28s ease,filter .28s ease,box-shadow .28s ease;min-height:50px}
+#movieTheaterTab .ccmt-nearby-input-row button:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 12px 28px rgba(0,0,0,.3),0 0 22px rgba(226,199,143,.22)}
+#movieTheaterTab .ccmt-nearby-input-row button:active{transform:translateY(0) scale(.99)}
+#movieTheaterTab .ccmt-nearby-input-row button:focus-visible{outline:2px solid #f4e4bd;outline-offset:4px}
+#movieTheaterTab .ccmt-nearby-gps{border:1px solid #d7bd83;background:transparent;color:#e5d5ad;padding:0 18px;min-height:48px;font-size:10px;font-weight:800;letter-spacing:.12em;cursor:pointer}
+#movieTheaterTab .ccmt-nearby-or{display:flex;align-items:center;gap:12px;color:#85877c;font-size:9px;letter-spacing:.2em;margin:13px 0}
+#movieTheaterTab .ccmt-nearby-or:before,#movieTheaterTab .ccmt-nearby-or:after{content:"";height:1px;background:rgba(215,189,131,.18);flex:1}
+#movieTheaterTab .ccmt-nearby-gps{width:100%;background:transparent;color:#e5d5ad}
+#movieTheaterTab .ccmt-nearby-status{font-size:11px;line-height:1.6;color:#a9aa9e;margin:12px 0 0}
+@media(max-width:760px){#movieTheaterTab .ccmt-nearby-panel{grid-template-columns:minmax(0,1fr);gap:22px}#movieTheaterTab .ccmt-nearby-input-row{flex-direction:column}#movieTheaterTab .ccmt-nearby-input-row button{width:100%;min-height:50px}}
+</style>
+
+<style id="ccmt-announcement-cards-mobile-containment">
+/* Keep each streaming intelligence action neatly contained inside its provider card. */
+#movieTheaterTab .ccmt-app-grid,
+#movieTheaterTab .ccmt-app-studio,
+#movieTheaterTab .ccmt-studio-intel{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+#movieTheaterTab .ccmt-app-studio{
+  width:100%!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:8px!important;
+}
+#movieTheaterTab .ccmt-studio-intel{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  width:100%!important;
+  gap:8px!important;
+}
+#movieTheaterTab .ccmt-studio-intel button{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:74px!important;
+  padding:10px 8px!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-align:center!important;
+  line-height:1.35!important;
+  font-size:clamp(9px,2.3vw,11px)!important;
+  letter-spacing:.075em!important;
+  border-radius:12px!important;
+}
+#movieTheaterTab .ccmt-studio-intel button span{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  line-height:1.4!important;
+  font-size:clamp(8px,1.9vw,9px)!important;
+  letter-spacing:.07em!important;
+  text-align:center!important;
+}
+@media(max-width:560px){
+  #movieTheaterTab .ccmt-app-studio{gap:7px!important}
+  #movieTheaterTab .ccmt-studio-intel{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  #movieTheaterTab .ccmt-studio-intel button{min-height:78px!important;padding:9px 6px!important;font-size:9px!important;letter-spacing:.06em!important}
+  #movieTheaterTab .ccmt-studio-intel button span{font-size:8px!important;letter-spacing:.055em!important}
+}
+</style>
 </head><body><header class="cc-obsidian-hero" id="ccCentralHero"><canvas aria-hidden="true" class="cc-hero-particles" id="ccHeroParticles"></canvas><div aria-hidden="true" class="cc-hero-grid"></div><div aria-hidden="true" class="cc-hero-ambient cc-hero-ambient-a"></div><div aria-hidden="true" class="cc-hero-ambient cc-hero-ambient-b"></div><div class="cc-hero-topline"><div class="cc-hero-signature"><span class="cc-signature-rule"></span><span>CALVIN <i>&amp;</i> CO.</span><span class="cc-signature-rule"></span></div><div class="cc-hero-edition">THE CALVIN &amp; CO. DIGITAL EXPERIENCE</div></div><button aria-label="Exclusive member access — Calvin and Company" class="member-live-badge hidden" id="memberLiveBadge" onclick="switchMainTab('account')" title="Exclusive member access — view account and sign out" type="button"><span class="live-dot"></span><span class="member-live-copy"><span class="member-live-title">EXCLUSIVE MEMBER ACCESS</span><span class="member-live-subtitle">CALVIN &amp; CO.</span></span></button><div class="cc-hero-core"><div aria-hidden="true" class="cc-hero-orbit cc-orbit-one"></div><div aria-hidden="true" class="cc-hero-orbit cc-orbit-two"></div><div aria-hidden="true" class="cc-hero-orbit cc-orbit-three"></div><div aria-hidden="true" class="cc-hero-prism"><div class="cc-prism-inner"></div><div class="cc-prism-glint"></div></div><div class="cc-hero-copy"><div class="cc-hero-overline"><span></span> THE CALVIN &amp; CO. DIGITAL UNIVERSE <span></span></div><h1 class="cc-hero-title"><span>CALVIN <i>&amp;</i> CO.</span><strong>CENTRAL</strong></h1><div class="cc-hero-divider"><span></span><b>✦</b><span></span></div><p class="cc-hero-tagline">Your Entire World, All Within Reach.</p><p class="cc-hero-description">A universe of experiences. One extraordinary destination.</p><div class="cc-hero-capabilities"><span>ENTERTAINMENT</span><i></i><span>LIFESTYLE</span><i></i><span>COMMERCE</span><i></i><span>INTELLIGENCE</span><i></i><span>DISCOVERY</span></div></div></div><div class="cc-hero-bottomline"><span>DESIGNED TO EXPLORE</span><span class="cc-hero-scroll"><b></b> SCROLL TO ENTER</span><span>IMAGINE · DESIGN · INSPIRE</span></div></header><section aria-label="Calvin &amp; Co. Radio" class="music-dock cc-radio-flagship" id="musicDock"><div class="cc-radio-header"><div class="cc-radio-brand"><div class="cc-radio-kicker"><span class="cc-radio-live"></span> PREMIUM SOUND EXPERIENCE</div><div class="music-brand"><span class="music-note">♫</span><span><b>CALVIN &amp; CO. RADIO</b><small>Your soundtrack. Your atmosphere. Your world.</small></span></div><p class="cc-radio-intro">Bring the music you love into the Central experience. Connect a service or cue up a favorite track.</p></div><div aria-hidden="true" class="cc-radio-visual"><div class="cc-radio-arc cc-radio-arc-left"></div><div class="cc-radio-arc cc-radio-arc-right"></div><div aria-hidden="true" class="cc-radio-electric"><canvas aria-hidden="true" id="ccRadioLiveWaveCanvas"></canvas></div><div aria-hidden="true" class="cc-radio-holo"><div class="cc-radio-holo-frame"><img alt="" id="ccRadioArtwork" referrerpolicy="no-referrer"/><span class="cc-radio-holo-sheen"></span><span class="cc-radio-holo-glint"></span></div></div></div><div class="cc-radio-visual-caption" id="ccRadioVisualCaption">PERSONAL AUDIO • STANDBY</div></div><div class="cc-radio-section-label"><span>01</span> CONNECT YOUR SOUNDTRACK <i></i><small>CHOOSE YOUR PLATFORM</small></div><div class="music-services cc-radio-services"><div class="music-service-card spotify-card"><div class="cc-service-heading"><span class="cc-service-symbol spotify-symbol">●</span><strong>Spotify</strong><small>STREAMING</small></div><div class="music-service-actions"><button class="service-action spotify-action" onclick="openMusicWebsite('spotify')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('spotify','track')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('spotify','playlist')" type="button">Playlist link</button></div></div><div class="music-service-card apple-card"><div class="cc-service-heading"><span class="cc-service-symbol apple-symbol">♪</span><strong>Apple Music</strong><small>STREAMING</small></div><div class="music-service-actions"><button class="service-action apple-action" onclick="openMusicWebsite('apple')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('apple','song')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('apple','playlist')" type="button">Playlist link</button></div></div><div class="music-service-card youtube-card"><div class="cc-service-heading"><span class="cc-service-symbol youtube-symbol">▶</span><strong>YouTube Music / YouTube</strong><small>VIDEO &amp; AUDIO</small></div><div class="music-service-actions"><button class="service-action youtube-action" onclick="openMusicWebsite('youtube')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('youtube','song')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('youtube','playlist')" type="button">Playlist link</button></div></div></div><div class="music-connect cc-radio-connect"><div class="cc-radio-section-label"><span>02</span> LOAD A TRACK OR PLAYLIST <i></i><small>PASTE A SHARE LINK</small></div><div class="cc-radio-link-panel"><div class="cc-radio-link-copy"><b>Bring your audio into Central</b><small>Paste a Spotify, Apple Music or YouTube song or playlist URL.</small></div><div class="music-link-row"><input autocomplete="off" id="musicLink" placeholder="Paste your song or playlist link…" type="url"/><button class="music-load" onclick="loadMusicLink()" type="button">LOAD SOUNDTRACK <span>↗</span></button></div></div><p class="music-help" id="musicHelp">Sign in to your preferred music service in a new tab, then paste a song or playlist share link here. Playback availability depends on the service and the link.</p></div><div class="music-player-wrap hidden" id="musicPlayerWrap"><div class="music-player-title"><strong id="musicPlayerName">Your soundtrack</strong><button class="music-clear" onclick="clearMusicPlayer()" type="button">Change music</button></div><iframe allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" id="musicFrame" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Music service player"></iframe></div></section><main><section aria-label="Quick navigation" class="cc-tab-finder"><div class="cc-tab-finder-heading"><span class="cc-tab-finder-kicker">CALVIN &amp; CO. · CENTRAL DIRECTORY</span><span class="cc-tab-finder-note">FIND YOUR DESTINATION</span></div><div class="cc-tab-finder-control"><span aria-hidden="true" class="cc-tab-finder-icon">⌕</span><input aria-label="Search website tabs" autocomplete="off" id="ccTabSearch" placeholder="Ask for anything — music, food, travel, games…" type="search"/><button aria-label="Clear tab search" hidden="" id="ccTabSearchClear" type="button">×</button><kbd>↵</kbd></div><div aria-label="Matching tabs" class="cc-tab-search-results" hidden="" id="ccTabSearchResults" role="listbox"></div><p class="cc-tab-search-hint">Type a destination and select a result to open it instantly.</p></section><nav aria-label="Arcade sections" class="main-tabs"><button class="active cc-home-primary" id="tabLanding" onclick="switchMainTab('landing')"><svg aria-hidden="true" class="cc-home-luxe-icon" viewbox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.2 21v-6.2h5.6V21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path><path d="m3 10.5 9-7.5 9 7.5" fill="none" stroke="#d9c18b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><span>Home</span></button><button class="active" id="tabArcade" onclick="switchMainTab('arcade')">🎮 Arcade</button><button id="tabMotivation" onclick="switchMainTab('motivation')">✦ Motivation</button><button id="tabAudio" onclick="switchMainTab('audio')">🎧 Audiobooks &amp; Inspiration</button><button id="tabBreak" onclick="switchMainTab('break')">☕ Break lounge</button><button id="tabSoundscape" onclick="switchMainTab('soundscape')">〰️ Soundscape Studio</button><button id="tabClock" onclick="switchMainTab('clock')">◷ Sleep &amp; Restoration Suite</button><button id="tabHealthWellness" onclick="switchMainTab('healthWellness')">✧ Calvin &amp; Co. Health &amp; Wellness</button><button id="tabMovieTheater" onclick="switchMainTab('movieTheater')">✦ Movie Theater</button><button id="tabCalculator" onclick="switchMainTab('calculator')">▦ TI-84 Evo Graphing Lab</button><button id="tabJournal" onclick="switchMainTab('journal')">✎ Private Reflections</button><button id="tabCampus" onclick="switchMainTab('campus')">✧ Digital campus</button><button id="tabBadges" onclick="switchMainTab('badges')">✦ Badges &amp; Certificates</button><button id="tabCommunity" onclick="switchMainTab('community')">💬 Live Community Chat</button><button id="tabSearchEngine" onclick="switchMainTab('searchEngine')">⌕ Calvin &amp; Co. Search engine</button><button id="tabWeather" onclick="switchMainTab('weather')">🌤️ Weather</button><button id="tabMaps" onclick="switchMainTab('maps')">🌐 Spatial Intelligence</button><button id="tabNews" onclick="switchMainTab('news')">📰 World News</button><button id="tabNewsCoverage" onclick="switchMainTab('newsCoverage')">▣ 24/7 News Coverage</button><button id="tabFreetime" onclick="switchMainTab('freetime')">✦ Free Time</button><button id="tabEatery" onclick="switchMainTab('eatery')">🍽️ Calvin &amp; Co. Eatery</button><button id="tabTransportation" onclick="switchMainTab('transportation')">✈️ Transportation</button><button id="tabEstates" onclick="switchMainTab('estates')">⌂ Calvin &amp; Co. Short Stays</button><button id="tabHomeSearch" onclick="switchMainTab('homeSearch')">⌂ Calvin &amp; Co. Home Search</button><button id="tabSocial" onclick="switchMainTab('social')">✦ Calvin &amp; Co. Social Studio</button><button id="tabShopping" onclick="switchMainTab('shopping')">🛍️ Shopping Center</button><button id="tabSportsArena" onclick="switchMainTab('sportsArena')">🏟️ Calvin &amp; Co. Sports Center</button><button id="tabBettingTable" onclick="switchMainTab('bettingTable')">◈ Calvin &amp; Co. Betting Table</button><button id="tabMarkets" onclick="switchMainTab('markets')">📈 Market Intelligence</button><button id="tabExecutive" onclick="switchMainTab('executive')">◈ Executive Brief</button><button id="tabBanking" onclick="switchMainTab('banking')">◈ Calvin &amp; Co. Banking</button><button id="tabAccount" onclick="switchMainTab('account')">👤 Member Account</button><button id="tabAI" onclick="switchMainTab('ai')">✦ Calvin &amp; Co. AI Assistant</button></nav><section aria-label="Calvin &amp; Co. Search engine" class="hidden" id="searchEngineTab"><div class="cc-search-shell"><div class="cc-search-topline"><span class="cc-search-live-dot"></span> CALVIN &amp; CO. INTELLIGENCE <span class="cc-search-topline-rule"></span><span>WEB DISCOVERY</span></div><header class="cc-search-hero"><div class="cc-search-monogram">C<span>&amp;</span>C</div><div class="cc-search-eyebrow">A CLEARER WAY TO EXPLORE WHAT'S OUT THERE</div><h1>Calvin &amp; Co. <em>Search Engine</em></h1><p>Explore the web. Find answers. Discover what matters.</p></header><form class="cc-search-form" id="ccSearchForm" role="search"><label class="cc-search-label" for="ccSearchQuery">WHAT ARE YOU LOOKING FOR?</label><div class="cc-search-inputrow"><span aria-hidden="true" class="cc-search-glass">⌕</span><input autocomplete="off" id="ccSearchQuery" placeholder="What would you like to search for?" required="" type="search"/></div><div class="cc-search-controlrow"><div class="cc-search-options"><label for="ccSearchProvider">SEARCH SERVICE</label><select id="ccSearchProvider"><option value="google">Google</option><option value="bing">Microsoft Bing</option><option value="yahoo">Yahoo</option><option value="duckduckgo">DuckDuckGo</option></select></div><div class="cc-search-options cc-browser-options"><label for="ccBrowserChoice">BROWSER</label><select id="ccBrowserChoice"><option value="safari">Apple Safari</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="firefox">Mozilla Firefox</option></select></div><button class="cc-search-submit" type="submit">SEARCH <span aria-hidden="true">↗</span></button></div><p class="cc-search-browser-note">Your search opens in a separate window using your device's current browser. The browser choice is a preference; websites cannot force a search to launch in another installed browser.</p></form><div class="cc-search-shortcuts"><div class="cc-search-section-label">EXPLORE POPULAR DESTINATIONS</div><div class="cc-search-chiprow"><button data-query="latest technology news" type="button">Technology</button><button data-query="world news today" type="button">World news</button><button data-query="weather forecast" type="button">Weather</button><button data-query="travel inspiration destinations" type="button">Travel</button><button data-query="science discoveries" type="button">Science</button><button data-query="business and finance news" type="button">Business</button></div></div><div class="cc-search-footer"><span>PRIVATE BY DESIGN</span><span>POWERED BY YOUR CHOSEN SEARCH PROVIDER</span><span>CALVIN &amp; CO. CENTRAL</span></div></div></section><section aria-label="Calvin &amp; Co. Travel and Transportation Concierge" class="hidden" id="transportationTab"><style>
 #transportationTab{--tc-gold:#d9c18b;--tc-ivory:#f4f0e6;--tc-muted:#a9afa8;color:var(--tc-ivory);padding:26px clamp(14px,3vw,42px) 60px;background:radial-gradient(ellipse at 50% -8%,rgba(184,151,87,.18),transparent 43%),linear-gradient(145deg,#070b0a,#101714 48%,#080c0b);min-height:78vh}
 #transportationTab *{box-sizing:border-box}.tc-shell{max-width:1420px;margin:auto}.tc-topline{display:flex;align-items:center;gap:12px;color:var(--tc-gold);font-size:10px;letter-spacing:.23em;font-weight:700;border-bottom:1px solid #d9c18b40;padding-bottom:14px}.tc-topline i{height:1px;background:linear-gradient(90deg,var(--tc-gold),transparent);flex:1}
@@ -13344,6 +13429,20 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 <p class="ccmt-tv-note">Search results open in a Calvin &amp; Co. pop-out window. Coverage tools differ by country: some show antenna reception and free-to-air stations, while others list broadcaster streams or schedules. Channel availability depends on local licensing, signal coverage, internet access and provider restrictions. Calvin &amp; Co. does not rebroadcast or unlock television channels.</p>
 </div>
 </section>
+
+<section class="ccmt-section" id="ccmt-nearby-cinemas">
+ <div class="ccmt-section-head"><div><div class="ccmt-eyebrow">DISCOVER NEAR YOU</div><h2>Find a theater nearby.</h2><p>Explore movie theaters and drive-ins within 50 miles of your location.</p></div></div>
+ <div class="ccmt-nearby-panel">
+  <div class="ccmt-nearby-copy"><span class="ccmt-nearby-kicker">YOUR LOCAL CINEMA GUIDE</span><h3>Make it a movie night.</h3><p>Enter a ZIP or postal code, city, or area—or use your device location to discover nearby cinemas and drive-ins.</p></div>
+  <form id="ccmt-nearby-form" class="ccmt-nearby-form">
+   <label for="ccmt-nearby-area">ZIP / POSTAL CODE, CITY OR AREA</label>
+   <div class="ccmt-nearby-input-row"><input id="ccmt-nearby-area" type="search" autocomplete="postal-code" placeholder="Enter ZIP, postal code, city or area" required><button type="submit">FIND THEATERS ↗</button></div>
+   <div class="ccmt-nearby-or"><span>OR</span></div>
+   <button type="button" id="ccmt-nearby-gps" class="ccmt-nearby-gps">◎ USE MY CURRENT LOCATION</button>
+   <p class="ccmt-nearby-status" id="ccmt-nearby-status" role="status" aria-live="polite">Search radius: 50 miles (80.5 km). Your location is used only when you choose to share it.</p>
+  </form>
+ </div>
+</section>
 <section class="ccmt-section">
 <div class="ccmt-section-head"><div><div class="ccmt-eyebrow">THE PRIVATE DINING MENU</div><h2>Something wonderful, served.</h2><p>A sample dine-in cinema menu concept for the screening room.</p></div></div>
 <div class="ccmt-dining-grid">
@@ -13924,4 +14023,78 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 })();
 </script>
 
+
+<script id="ccmt-nearby-cinema-search">
+(function(){
+ const root=document.getElementById("movieTheaterTab");
+ if(!root||root.dataset.nearbyCinemaReady)return;
+ root.dataset.nearbyCinemaReady="1";
+ const form=root.querySelector("#ccmt-nearby-form");
+ const input=root.querySelector("#ccmt-nearby-area");
+ const status=root.querySelector("#ccmt-nearby-status");
+ const gps=root.querySelector("#ccmt-nearby-gps");
+ function buildMapsUrl(query){
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);
+ }
+ function openSearchWindow(query){
+  const url=buildMapsUrl(query);
+  const features="popup=yes,width=1180,height=850,resizable=yes,scrollbars=yes";
+  const w=window.open(url,"CalvinCoCinemaFinder",features);
+  if(!w){
+   status.textContent="Your browser blocked the Calvin & Co. cinema pop-out. Allow pop-ups for this site, then try again.";
+   return false;
+  }
+  try{w.focus()}catch(e){}
+  status.textContent="Your cinema search is opening in the Calvin & Co. pop-out.";
+  return true;
+ }
+ function openLocationWindow(){
+  const features="popup=yes,width=1180,height=850,resizable=yes,scrollbars=yes";
+  const w=window.open("about:blank","CalvinCoCinemaFinder",features);
+  if(!w){
+   status.textContent="Your browser blocked the Calvin & Co. cinema pop-out. Allow pop-ups for this site, then try again.";
+   return null;
+  }
+  // Keep the temporary page minimal; the actual Maps URL is assigned after GPS permission resolves.
+  w.document.title="Calvin & Co. Cinema Finder";
+  return w;
+ }
+ function navigateLocationWindow(w,query){
+  if(!w||w.closed){
+   status.textContent="The cinema pop-out was closed before the search could finish. Please try again.";
+   return;
+  }
+  const url=buildMapsUrl(query);
+  try{
+   w.location.href=url;
+   w.focus();
+   status.textContent="Your nearby cinema search is opening in the Calvin & Co. pop-out.";
+  }catch(e){
+   status.textContent="The cinema search could not navigate. Please allow pop-ups and try again.";
+  }
+ }
+ form.addEventListener("submit",function(e){
+  e.preventDefault();
+  const area=input.value.trim();
+  if(!area){status.textContent="Please enter a ZIP or postal code, city, or area.";input.focus();return;}
+  openSearchWindow("movie theaters and drive-in theaters near "+area+" within 50 miles");
+ });
+ gps.addEventListener("click",function(){
+  if(!navigator.geolocation){status.textContent="Location services are not supported by this browser. Enter a ZIP or postal code instead.";return;}
+  const w=openLocationWindow();
+  if(!w)return;
+  gps.disabled=true;gps.textContent="LOCATING…";status.textContent="Requesting your permission to use this device's location…";
+  navigator.geolocation.getCurrentPosition(function(pos){
+   const lat=pos.coords.latitude,lon=pos.coords.longitude;
+   gps.disabled=false;gps.textContent="◎ USE MY CURRENT LOCATION";
+   status.textContent="Location found. Opening nearby cinema results…";
+   navigateLocationWindow(w,"movie theaters and drive-in theaters near "+lat+","+lon+" within 50 miles");
+  },function(err){
+   try{if(w&&!w.closed)w.close()}catch(e){}
+   gps.disabled=false;gps.textContent="◎ USE MY CURRENT LOCATION";
+   status.textContent=err.code===1?"Location permission was denied. Enter a ZIP or postal code instead.":err.code===2?"Your device couldn't determine its location. Enter an area instead.":"Location request timed out. Please try again or enter an area.";
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+ });
+})();
+</script>
 </body></html>
