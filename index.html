@@ -13724,7 +13724,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 <div class="ccmt-brand"><span>CALVIN &amp; CO.</span><span>THE PRIVATE CINEMA COLLECTION · EST. MMXXVI</span></div>
 <div class="ccmt-kicker">AN EVENING, BEAUTIFULLY ARRANGED</div>
 <h1>The <em>Movie</em><br/>Theater</h1>
-<p>Settle into the extraordinary. A private-cinema atmosphere, sumptuous recliner seating, curated dining and your favorite entertainment destinations — all in one Calvin &amp; Co. experience.</p>
+<p>Settle into the extraordinary. A private-cinema atmosphere, sumptuous recliner seating, curated dining and your favorite entertainment destinations — all in one luxury experience.</p>
 <div class="ccmt-hero-meta"><span>THE GRAND SCREENING ROOM</span><span>RECLINER LOUNGE</span><span>DINING &amp; SEAT SERVICE</span></div>
 </header>
 <section class="ccmt-section">
@@ -14322,7 +14322,8 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   if(window.__ccPullRefreshInstalled)return;
   window.__ccPullRefreshInstalled=true;
   var startY=0,startX=0,pulling=false,eligible=false,indicator=null,threshold=92,lastY=0,lastX=0;
-  var horizontalStart=false,horizontalEligible=false;
+  var horizontalStart=false,horizontalEligible=false,horizontalDirection="";
+  var horizontalThreshold=92,viewportWidth=window.innerWidth||document.documentElement.clientWidth;
   var SCROLL_KEY="calvinCoRefreshScrollY";
   function getScrollableChain(node){
     var chain=[],el=node;
@@ -14351,7 +14352,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     el.querySelector(".cc-pr-label").textContent=label;
   }
   function reset(){
-    pulling=false;eligible=false;horizontalStart=false;horizontalEligible=false;
+    pulling=false;eligible=false;horizontalStart=false;horizontalEligible=false;horizontalDirection="";
     startY=0;startX=0;lastY=0;lastX=0;
     if(indicator){indicator.style.opacity="0";indicator.style.transform="translate(-50%,-36px)";indicator.classList.remove("cc-pr-ready","cc-pr-loading");}
   }
@@ -14368,7 +14369,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     saveCurrentPage();
     var el=makeIndicator();
     el.classList.add("cc-pr-loading");
-    el.querySelector(".cc-pr-label").textContent="REFRESHING CURRENT PAGE";
+    el.querySelector(".cc-pr-label").textContent="REFRESHING YOUR EXPERIENCE";
     window.location.reload();
   }
   function isInteractiveTarget(node){
@@ -14393,21 +14394,32 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
       showIndicator(dy>=threshold?"RELEASE TO REFRESH":"PULL TO REFRESH",Math.min(1,dy/threshold));
       return;
     }
-    // Right-swipe refresh: works from the current scroll position, not just at page top.
-    // Start a little inside the left edge to avoid the OS/browser back-swipe gesture.
-    if(horizontalEligible&&startX>=28&&startX<=115&&dx>0&&dx>Math.abs(dy)*1.45&&dx>12){
-      if(e.cancelable)e.preventDefault();
-      showIndicator(dx>=115?"RELEASE TO REFRESH":"SWIPE RIGHT TO REFRESH",Math.min(1,dx/115));
+    // Horizontal refresh is available in both directions from inset edge zones,
+    // and works at any vertical scroll position. Inset zones avoid native edge gestures.
+    if(horizontalEligible&&dx>12&&Math.abs(dx)>Math.abs(dy)*1.35){
+      var fromLeft=startX>=24&&startX<=132&&dx>0;
+      var fromRight=startX>=viewportWidth-132&&startX<=viewportWidth-24&&dx<0;
+      if(fromLeft||fromRight){
+        horizontalDirection=fromLeft?"right":"left";
+        if(e.cancelable)e.preventDefault();
+        var distance=Math.abs(dx);
+        showIndicator(distance>=horizontalThreshold?"RELEASE TO REFRESH":
+          (horizontalDirection==="left"?"SWIPE LEFT TO REFRESH":"SWIPE RIGHT TO REFRESH"),
+          Math.min(1,distance/horizontalThreshold));
+      }
     }
   },{passive:false,capture:true});
   document.addEventListener("touchend",function(){
     var dy=lastY-startY,dx=lastX-startX;
     if(pulling&&dy>=threshold){refreshCurrentPage();return;}
-    if(horizontalEligible&&startX>=28&&startX<=115&&dx>=115&&dx>Math.abs(dy)*1.45){refreshCurrentPage();return;}
+    var leftSwipe=startX>=24&&startX<=132&&dx>=horizontalThreshold;
+    var rightSwipe=startX>=viewportWidth-132&&startX<=viewportWidth-24&&dx<=-horizontalThreshold;
+    if(horizontalEligible&&(leftSwipe||rightSwipe)&&Math.abs(dx)>Math.abs(dy)*1.35){refreshCurrentPage();return;}
     reset();
   },{passive:true,capture:true});
   document.addEventListener("touchcancel",reset,{passive:true,capture:true});
   window.addEventListener("pageshow",reset);
+  window.addEventListener("resize",function(){viewportWidth=window.innerWidth||document.documentElement.clientWidth;reset();},{passive:true});
 })();</script>
 
 
@@ -14433,8 +14445,11 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   if(directorTimer)clearTimeout(directorTimer);
   directorTimer=setTimeout(()=>directorSequence.classList.remove("is-playing"),3200);
  }
- function buildMapsUrl(query){
-  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);
+ function buildMapsUrl(locationText){
+  // Search for a category around the supplied location. Maps opens its results
+  // list (not a place-detail URL); the location is always explicit in the query.
+  const searchText="nearest movie theaters and drive-in theaters within 50 miles of "+String(locationText||"").trim()+", show a list of all matching theaters ordered from closest to farthest";
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(searchText)+"&hl=en";
  }
  function openPendingWindow(){
   const mobile=window.matchMedia("(max-width: 768px), (pointer: coarse)").matches ||
@@ -14451,8 +14466,8 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   if(pendingWindow && !pendingWindow.closed){try{pendingWindow.close()}catch(e){}}
   pendingWindow=null;
  }
- function navigateToResults(query,label){
-  const url=buildMapsUrl(query);
+ function navigateToResults(locationText,label){
+  const url=buildMapsUrl(locationText);
   const target=pendingWindow;
   pendingWindow=null;
   // Some mobile browsers report a newly opened named tab as closed even while
@@ -14478,11 +14493,11 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    status.appendChild(fallback);
   }else{fallback.href=url;}
  }
- function animateThenNavigate(query,label){
+ function animateThenNavigate(locationText,label){
   playDirectorSequence();
   status.textContent="Lights, camera, action. Your theater list is being prepared…";
   if(animationTimer)clearTimeout(animationTimer);
-  animationTimer=setTimeout(function(){navigateToResults(query,label);},3200);
+  animationTimer=setTimeout(function(){navigateToResults(locationText,label);},3200);
  }
  function beginSearchWindow(){
   closePendingWindow();
@@ -14497,8 +14512,8 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  function searchTypedArea(area){
   if(!beginSearchWindow())return;
   form.querySelectorAll("button").forEach(b=>b.disabled=true);
-  status.textContent="Preparing a 50-mile theater search near "+area+"…";
-  animateThenNavigate("movie theaters and drive-in theaters within 50 miles of "+area,"Theater results");
+  status.textContent="Preparing a theater list near "+area+" — closest locations first…";
+  animateThenNavigate(area,"Theater results");
   setTimeout(()=>form.querySelectorAll("button").forEach(b=>b.disabled=false),3250);
  }
  // The dedicated current-location action uses the device's actual coordinates.
@@ -14512,7 +14527,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   navigator.geolocation.getCurrentPosition(function(pos){
    const lat=pos.coords.latitude,lon=pos.coords.longitude;
    form.querySelectorAll("button").forEach(b=>b.disabled=false);
-   animateThenNavigate("movie theaters and drive-in theaters within 50 miles of "+lat+","+lon,"Nearby theater results");
+   animateThenNavigate(lat+","+lon,"Nearby theater results");
   },function(err){
    form.querySelectorAll("button").forEach(b=>b.disabled=false);closePendingWindow();
    if(err.code===1)status.textContent="Location access was denied. You can enter a ZIP code, city, or area instead.";
@@ -14522,11 +14537,13 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  }
  form.addEventListener("submit",function(e){
   e.preventDefault();
-  const area=input.value.trim();
+  e.stopPropagation();
+  const area=String(input.value||"").trim();
   if(!area){status.textContent="Enter a ZIP code, city, or area to find theaters nearby.";input.focus();return;}
+  // Capture the typed value before any async work; this path never calls geolocation.
   searchTypedArea(area);
  });
- if(gps){gps.addEventListener("click",function(e){e.preventDefault();searchCurrentLocation();});}
+ if(gps){gps.type="button";gps.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();searchCurrentLocation();});}
 })();
 </script>
 </body></html>
