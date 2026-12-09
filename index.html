@@ -13090,47 +13090,54 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  },true);
 
 
- // Smart global title lookup: iTunes catalog for films/series plus TVmaze for TV series.
+ // Premium multi-catalog title discovery: Apple, TVmaze and Wikipedia.
+ // Search suggestions are advisory; users can always submit an unlisted title.
  (function initSmartTitleSearch(){
   const input=$('ccmtStreamTitle'),box=$('ccmtTitleSuggestions'),form=$('ccmtStreamSearchForm');
   if(!input||!box||!form)return;
   let timer=null,items=[],active=-1,requestToken=0;
-  const clean=v=>String(v||'').replace(/<[^>]*>/g,'').trim();
-  const yearOf=item=>item.year||'Year unknown';
+  const yearOf=item=>item.year||'Year unavailable';
+  const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
   function hide(){box.hidden=true;input.setAttribute('aria-expanded','false');active=-1;}
   function choose(item){input.value=item.title;input.dataset.selectedTitle=item.title;input.dataset.selectedYear=item.year||'';input.dataset.selectedType=item.type||'';hide();input.focus();}
   function render(list,query){
-   items=list.slice(0,9);active=-1;
-   if(!items.length){box.innerHTML='<div class="ccmt-title-suggestion"><span><strong>No close matches yet</strong><small>Try fewer words, an alternate spelling or the original title.</small></span></div>';box.hidden=false;input.setAttribute('aria-expanded','true');return;}
-   box.innerHTML=items.map((it,i)=>'<button type="button" class="ccmt-title-suggestion" role="option" aria-selected="false" data-index="'+i+'">'+(it.image?'<img src="'+it.image.replace(/"/g,'&quot;')+'" alt="">':'<span class="ccmt-suggestion-placeholder">✦</span>')+'<span><strong>'+esc(it.title)+'</strong><small>'+esc(it.type)+' · '+esc(String(yearOf(it)))+(it.source?' · '+esc(it.source):'')+'</small></span></button>').join('');
+   items=list.slice(0,12);active=-1;
+   const fallback='<button type="button" class="ccmt-title-suggestion ccmt-title-direct" data-direct="1"><span class="ccmt-suggestion-placeholder">↗</span><span><strong>Search “'+esc(query)+'” anyway</strong><small>Continue even when a catalog suggestion is unavailable</small></span></button>';
+   if(!items.length){box.innerHTML='<div class="ccmt-title-suggestion"><span><strong>No catalog suggestions returned</strong><small>Your title can still be searched across streaming discovery.</small></span></div>'+fallback;box.hidden=false;input.setAttribute('aria-expanded','true');return;}
+   box.innerHTML=items.map((it,i)=>'<button type="button" class="ccmt-title-suggestion" role="option" aria-selected="false" data-index="'+i+'">'+(it.image?'<img src="'+it.image.replace(/"/g,'&quot;')+'" alt="">':'<span class="ccmt-suggestion-placeholder">✦</span>')+'<span><strong>'+esc(it.title)+'</strong><small>'+esc(it.type)+' · '+esc(String(yearOf(it)))+(it.source?' · '+esc(it.source):'')+'</small></span></button>').join('')+fallback;
    box.hidden=false;input.setAttribute('aria-expanded','true');
   }
+  async function safeJson(url){
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8500);
+   try{const r=await fetch(url,{signal:controller.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}
+   finally{clearTimeout(timeout);}
+  }
   async function lookup(q){
-   const token=++requestToken;
-   const region=$('ccmtStreamRegion')?.value||'us';
+   const token=++requestToken,region=$('ccmtStreamRegion')?.value||'us';
+   const term=encodeURIComponent(q);
    const jobs=[
-    fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&country='+encodeURIComponent(region)+'&media=movie&entity=movie&limit=12').then(r=>r.json()).then(d=>(d.results||[]).map(x=>({title:x.trackName,year:x.releaseDate?new Date(x.releaseDate).getFullYear():'',type:'Movie',image:x.artworkUrl100,source:'Apple catalog'}))),
-    fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&country='+encodeURIComponent(region)+'&media=tvShow&entity=tvSeason&limit=12').then(r=>r.json()).then(d=>(d.results||[]).map(x=>({title:x.collectionName||x.trackName,year:x.releaseDate?new Date(x.releaseDate).getFullYear():'',type:'TV series',image:x.artworkUrl100,source:'Apple catalog'}))),
-    fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)).then(r=>r.json()).then(d=>(d||[]).map(x=>({title:x.show?.name,year:x.show?.premiered?Number(x.show.premiered.slice(0,4)):'',type:'TV series',image:x.show?.image?.medium,source:'TVmaze'})))
+    safeJson('https://itunes.apple.com/search?term='+term+'&country='+encodeURIComponent(region)+'&media=movie&entity=movie&limit=50').then(d=>(d.results||[]).map(x=>({title:x.trackName,year:x.releaseDate?new Date(x.releaseDate).getFullYear():'',type:'Movie',image:x.artworkUrl100,source:'Apple'}))),
+    safeJson('https://itunes.apple.com/search?term='+term+'&country='+encodeURIComponent(region)+'&media=tvShow&entity=tvSeason&limit=50').then(d=>(d.results||[]).map(x=>({title:x.collectionName||x.trackName,year:x.releaseDate?new Date(x.releaseDate).getFullYear():'',type:'TV series',image:x.artworkUrl100,source:'Apple'}))),
+    safeJson('https://itunes.apple.com/search?term='+term+'&country='+encodeURIComponent(region)+'&media=tvShow&entity=tvEpisode&limit=50').then(d=>(d.results||[]).map(x=>({title:x.trackName,year:x.releaseDate?new Date(x.releaseDate).getFullYear():'',type:'TV episode · '+(x.collectionName||'Series'),image:x.artworkUrl100,source:'Apple episodes'}))),
+    safeJson('https://api.tvmaze.com/search/shows?q='+term).then(d=>(d||[]).map(x=>({title:x.show?.name,year:x.show?.premiered?Number(x.show.premiered.slice(0,4)):'',type:'TV series',image:x.show?.image?.medium,source:'TVmaze'}))),
+    safeJson('https://en.wikipedia.org/w/api.php?action=opensearch&search='+term+'&limit=20&namespace=0&format=json&origin=*').then(d=>(d?.[1]||[]).map((title,i)=>({title,year:'',type:'Film / television reference',image:'',source:'Wikipedia'})))
    ];
-   try{
-    const groups=await Promise.allSettled(jobs);if(token!==requestToken)return;
-    let all=groups.flatMap(g=>g.status==='fulfilled'?g.value:[]).filter(x=>x.title);
-    const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-    const needle=norm(q);
-    all.sort((a,b)=>{
-     const aa=norm(a.title),bb=norm(b.title);
-     const score=x=>x===needle?0:x.startsWith(needle)?1:x.includes(needle)?2:3;
-     return score(aa)-score(bb)||(Number(b.year)||0)-(Number(a.year)||0);
-    });
-    const seen=new Set();all=all.filter(x=>{const k=norm(x.title)+'|'+x.type;if(seen.has(k))return false;seen.add(k);return true;});
-    render(all,q);
-   }catch(_){if(token===requestToken)render([] ,q);}
+   const groups=await Promise.allSettled(jobs);if(token!==requestToken)return;
+   let all=groups.flatMap(g=>g.status==='fulfilled'?g.value:[]).filter(x=>x.title);
+   const needle=norm(q);
+   all.sort((a,b)=>{
+    const aa=norm(a.title),bb=norm(b.title);
+    const score=x=>x===needle?0:x.startsWith(needle)?1:x.includes(needle)?2:3;
+    return score(aa)-score(bb)||(Number(b.year)||0)-(Number(a.year)||0);
+   });
+   const seen=new Set();all=all.filter(x=>{const k=norm(x.title)+'|'+x.type;if(!norm(x.title)||seen.has(k))return false;seen.add(k);return true;});
+   if(token===requestToken)render(all,q);
   }
   input.addEventListener('input',()=>{
    delete input.dataset.selectedTitle;clearTimeout(timer);
    const q=input.value.trim();if(q.length<2){hide();return;}
-   timer=setTimeout(()=>lookup(q),260);
+   box.innerHTML='<div class="ccmt-title-suggestion"><span><strong>Searching worldwide catalogs…</strong><small>Checking film, series and episode references</small></span></div>';box.hidden=false;input.setAttribute('aria-expanded','true');
+   timer=setTimeout(()=>lookup(q).catch(()=>{if(input.value.trim()===q)render([],q);}),220);
   });
   input.addEventListener('keydown',e=>{
    if(box.hidden)return;
@@ -13139,9 +13146,12 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    else if(e.key==='Enter'&&active>=0){e.preventDefault();choose(items[active]);return;}
    else if(e.key==='Escape'){hide();return;}
    else return;
-   [...box.querySelectorAll('.ccmt-title-suggestion')].forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)));
+   [...box.querySelectorAll('[data-index]')].forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)));
   });
-  box.addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(b)choose(items[Number(b.dataset.index)]);});
+  box.addEventListener('click',e=>{
+   const b=e.target.closest('[data-index]');if(b)choose(items[Number(b.dataset.index)]);
+   if(e.target.closest('[data-direct]')){hide();form.requestSubmit();}
+  });
   document.addEventListener('click',e=>{if(!form.contains(e.target))hide();});
  })();
 
@@ -13151,12 +13161,14 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   if(form.id==='ccmtStreamSearchForm'){
    e.preventDefault();e.stopImmediatePropagation();
    const title=$('ccmtStreamTitle')?.dataset.selectedTitle||$('ccmtStreamTitle')?.value.trim(),region=$('ccmtStreamRegion')?.value||'us',era=$('ccmtStreamEra')?.value||'all';
-   if(!title){status('ccmtStreamSearchStatus','Enter a film or series title to begin your search.');return;}
-   const eras={'2020':'2020 to present','2010':'2010 to 2019','2000':'2000 to 2009','1990':'1990 to 1999','1980':'1980 to 1989','1970':'1970 to 1979','before1970':'before 1970'};
-   const suffix=era==='all'?'':(' released '+eras[era]);
-   status('ccmtStreamSearchStatus','Opening global streaming discovery for '+title+(suffix?' ('+eras[era]+')':'')+'.');
-   const q=title+suffix+' movie or TV series streaming availability';
-   doSearch('https://www.google.com/search?q='+encodeURIComponent(q+' JustWatch '+region));return;
+   if(!title){status('ccmtStreamSearchStatus','Enter a film, series, season or episode title to begin.');return;}
+   const countryNames={us:'United States',gb:'United Kingdom',ca:'Canada',au:'Australia',nz:'New Zealand',in:'India',ie:'Ireland',za:'South Africa',de:'Germany',fr:'France',it:'Italy',es:'Spain',nl:'Netherlands',se:'Sweden',no:'Norway',dk:'Denmark',fi:'Finland',br:'Brazil',mx:'Mexico',jp:'Japan',kr:'South Korea',sg:'Singapore'};
+   const eraLabel=era==='all'?'all release years':'the selected release period';
+   status('ccmtStreamSearchStatus','Searching streaming availability for “'+title+'” in '+(countryNames[region]||region.toUpperCase())+'.');
+   // JustWatch performs the country-specific provider search. Do not append release-year
+   // words to the title: doing so can break exact-title matches and exclude episodes.
+   const url='https://www.justwatch.com/'+encodeURIComponent(region)+'/search?q='+encodeURIComponent(title);
+   doSearch(url,'Searching '+title+' across streaming providers in '+(countryNames[region]||region.toUpperCase())+'. Catalog suggestions are supporting references; the full title is passed through even when no suggestion is selected.');return;
   }
   if(form.id==='ccmtLocalTvForm'){
    e.preventDefault();e.stopImmediatePropagation();
