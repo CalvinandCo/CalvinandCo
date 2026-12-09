@@ -14693,12 +14693,12 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  const companies=[
   {name:'Fox News',key:'fox',domain:'foxnews.com',feed:'https://moxie.foxnews.com/google-publisher/latest.xml',aliases:['fox','fox news']},
   {name:'MS NOW',key:'msnow',domain:'ms.now',feed:'https://www.ms.now/feed',aliases:['ms now','msnow','msnbc']},
-  {name:'CNN',key:'cnn',domain:'cnn.com',feed:'',aliases:['cnn']},
+  {name:'CNN',key:'cnn',domain:'cnn.com',feed:'https://feeds.cnn.com/feed/kaikai/non-news.rss',aliases:['cnn']},
   {name:'ABC News',key:'abc',domain:'abcnews.go.com',feed:'https://abcnews.com/abcnews/topstories',aliases:['abc','abc news']},
   {name:'NBC News',key:'nbc',domain:'nbcnews.com',feed:'https://feeds.nbcnews.com/nbcnews/public/news',aliases:['nbc','nbc news']},
   {name:'CBS News',key:'cbs',domain:'cbsnews.com',feed:'https://www.cbsnews.com/latest/rss/main',aliases:['cbs','cbs news']},
   {name:'Newsmax',key:'newsmax',domain:'newsmax.com',feed:'https://www.newsmax.com/rss/Newsfront/16/',aliases:['newsmax']},
-  {name:'NewsNation',key:'newsnation',domain:'newsnationnow.com',feed:'',aliases:['newsnation','news nation']},
+  {name:'NewsNation',key:'newsnation',domain:'newsnationnow.com',feed:'https://www.newsnationnow.com/feed/',aliases:['newsnation','news nation']},
   {name:'CNBC',key:'cnbc',domain:'cnbc.com',feed:'https://www.cnbc.com/id/100003114/device/rss/rss.html',aliases:['cnbc']},
   {name:'Fox Business',key:'foxbusiness',domain:'foxbusiness.com',feed:'https://moxie.foxbusiness.com/google-publisher/latest.xml',aliases:['fox business']},
   {name:'BBC News',key:'bbc',domain:'bbc.com',feed:'https://feeds.bbci.co.uk/news/rss.xml',aliases:['bbc','bbc news']}
@@ -14708,14 +14708,39 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const plain=s=>{const d=document.createElement('div');d.innerHTML=String(s||'');return(d.textContent||'').replace(/\s+/g,' ').trim();};
  function imageOf(item){
-  if(item.thumbnail&&/^https?:\/\//i.test(item.thumbnail))return item.thumbnail;
-  if(item.enclosure&&item.enclosure.link&&/^https?:\/\//i.test(item.enclosure.link))return item.enclosure.link;
-  const html=String(item.content||'')+' '+String(item.description||'')+' '+String(item.contentSnippet||'');
-  const m=html.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i);
-  if(m&&/^https?:\/\//i.test(m[1]))return m[1];
+  const candidates=[
+   item.thumbnail,item.image,item.image_url,item.imageUrl,
+   item.enclosure?.link,item.enclosure?.url,item.enclosure?.href,
+   item.media_thumbnail?.url,item.media_thumbnail?.[0]?.url,
+   item.media_content?.url,item.media_content?.[0]?.url,
+   item['media:thumbnail']?.url,item['media:content']?.url,
+   item.itunes?.image,item['itunes:image']?.href
+  ];
+  for(const value of candidates){
+   const url=typeof value==='string'?value:(value&&typeof value.url==='string'?value.url:'');
+   if(/^https?:\/\//i.test(url))return url;
+  }
+  const html=[
+   item['content:encoded'],item.content,item.description,item.contentSnippet,
+   item.summary,item['media:description']
+  ].filter(Boolean).join(' ');
+  const patterns=[
+   /<img[^>]+(?:src|data-src|data-original)=["']([^"']+)["']/i,
+   /<img[^>]+srcset=["']([^"']+)["']/i,
+   /<media:content[^>]+url=["']([^"']+)["']/i,
+   /<media:thumbnail[^>]+url=["']([^"']+)["']/i,
+   /<enclosure[^>]+url=["']([^"']+)["']/i
+  ];
+  for(const pattern of patterns){
+   const match=html.match(pattern);
+   if(match){
+    let url=match[1].split(',')[0].trim().split(/\s+/)[0];
+    if(/^https?:\/\//i.test(url))return url;
+   }
+  }
   return '';
  }
- const parseDate=item=>{const d=new Date(item.pubDate||item.isoDate||item.date||'');return Number.isNaN(d.getTime())?null:d;};
+ const parseDate=item=>{const raw=item.pubDate||item.isoDate||item.date||item.published||item.updated||item.created||'';const d=new Date(raw);return Number.isNaN(d.getTime())?null:d;};
  const fmt=d=>d?d.toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'Recent update';
  let records={},active='all',loading=false,lastUpdate=0,smartQuery='';
  function makeFilters(){
@@ -14757,12 +14782,19 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    .sort((a,b)=>b.date-a.date).filter(a=>{const k=a.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seen.has(k))return false;seen.add(k);return true;});
  }
  async function fetchCompany(c,query){
-  const jobs=[fetchRss(googleFeed(c,query||''))];
-  if(!query&&c.feed)jobs.push(fetchRss(c.feed));
-  const results=await Promise.allSettled(jobs);
-  const raw=results.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
+  const urls=[];
+  if(c.feed)urls.push(c.feed);
+  urls.push(googleFeed(c,query||''));
+  const results=await Promise.allSettled(urls.map(fetchRss));
+  let raw=results.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
   if(!raw.length)throw new Error(c.name+' unavailable');
-  return normalize(raw,c);
+  let articles=normalize(raw,c);
+  // If a publisher's own feed only returns stale/undated items, rely on its current publisher-specific Google News feed.
+  if(!articles.length&&urls.length>1){
+   const fallback=results[results.length-1];
+   if(fallback.status==='fulfilled')articles=normalize(fallback.value,c);
+  }
+  return articles;
  }
  function interpretQuery(raw){
   let q=String(raw||'').trim(),company=null;
