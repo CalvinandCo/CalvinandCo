@@ -6542,6 +6542,91 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 @media(prefers-reduced-motion:reduce){#cc247-abc-live-heading i{animation:none}}
 </style>
 
+
+<style id="cc247-official-publisher-logo-fallback">
+#cc247-newsroom .cc247-publisher-logo-fallback{
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+ width:100%;aspect-ratio:16/9;background:linear-gradient(145deg,#102433,#08131d);
+ border-bottom:1px solid rgba(111,227,238,.16);color:#e8edf1;
+ font:600 18px/1.2 Georgia,serif;letter-spacing:.04em;text-align:center;
+}
+#cc247-newsroom .cc247-publisher-logo-fallback img{
+ display:block;width:64px;height:64px;object-fit:contain;border-radius:12px;
+ background:#fff;padding:7px;box-shadow:0 8px 28px rgba(0,0,0,.24);
+}
+#cc247-newsroom .cc247-publisher-logo-fallback img[hidden]{display:none!important}
+</style>
+
+
+<style id="cc247-official-logo-only-when-photo-missing">
+#cc247-newsroom .cc247-publisher-logo-fallback[hidden]{display:none!important}
+#cc247-newsroom .cc247-publisher-logo-fallback:not([hidden]){display:flex!important}
+#cc247-newsroom .cc247-publisher-logo-fallback img{width:min(58%,260px);height:min(58%,130px);max-width:260px;max-height:130px;object-fit:contain;background:transparent;padding:0;border-radius:0;box-shadow:none}
+#cc247-newsroom .cc247-publisher-logo-fallback span{font:600 16px/1.2 Georgia,serif;letter-spacing:.03em}
+</style>
+
+
+<style id="cc247-premium-editorial-image-quality">
+#newsCoverageTab .cc247-article-image{
+ display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+ object-fit:cover!important;object-position:center!important;background:#0a1722;
+ image-rendering:auto;filter:none;transform:translateZ(0);
+}
+#newsCoverageTab .cc247-article-image:not([hidden]){visibility:visible}
+#newsCoverageTab .cc247-publisher-logo-fallback[hidden]{display:none!important}
+#newsCoverageTab .cc247-publisher-logo-fallback:not([hidden]){
+ display:flex!important;align-items:center;justify-content:center;
+ width:100%;aspect-ratio:16/9;background:linear-gradient(145deg,#102433,#08131d);
+ border-bottom:1px solid rgba(111,227,238,.16);
+}
+#newsCoverageTab .cc247-publisher-logo-fallback img{
+ display:block;width:min(54%,320px);height:min(62%,150px);max-width:320px;max-height:150px;
+ object-fit:contain;background:transparent;padding:0;border:0;border-radius:0;box-shadow:none;
+}
+#newsCoverageTab .cc247-article-copy{min-width:0}
+@media(max-width:560px){
+ #newsCoverageTab .cc247-article-image{height:100%;min-height:150px;aspect-ratio:auto}
+}
+</style>
+
+
+<style id="cc247-clean-article-imagery-foxbusiness-favicon-fallback">
+#newsCoverageTab .cc247-publisher-logo-fallback[hidden]{display:none!important}
+#newsCoverageTab .cc247-publisher-logo-fallback:not([hidden]){
+ display:flex!important;align-items:center;justify-content:center;
+ width:100%;aspect-ratio:16/9;background:#0a1722;
+ border-bottom:1px solid rgba(111,227,238,.16);
+}
+#newsCoverageTab .cc247-publisher-logo-fallback img{
+ display:block!important;width:96px!important;height:96px!important;
+ max-width:96px!important;max-height:96px!important;object-fit:contain!important;
+ background:#fff;padding:10px;border-radius:14px;box-shadow:none;
+}
+</style>
+
+<style id="cc247-remove-empty-image-reserved-space">
+/* A failed/absent article image must not leave an empty 16:9 block.
+   The [hidden] attribute must override the general display:block image rule. */
+#newsCoverageTab .cc247-article-image[hidden]{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+#newsCoverageTab .cc247-articles-grid{
+  align-items:start !important;
+  grid-auto-rows:max-content !important;
+  row-gap:16px !important;
+}
+#newsCoverageTab .cc247-article-card{
+  align-self:start !important;
+  min-height:0 !important;
+}
+</style>
+
 </head><body><header class="cc-obsidian-hero" id="ccCentralHero"><canvas aria-hidden="true" class="cc-hero-particles" id="ccHeroParticles"></canvas><div aria-hidden="true" class="cc-hero-grid"></div><div aria-hidden="true" class="cc-hero-ambient cc-hero-ambient-a"></div><div aria-hidden="true" class="cc-hero-ambient cc-hero-ambient-b"></div><div class="cc-hero-topline"><div class="cc-hero-signature"><span class="cc-signature-rule"></span><span>CALVIN <i>&amp;</i> CO.</span><span class="cc-signature-rule"></span></div><div class="cc-hero-edition">THE CALVIN &amp; CO. DIGITAL EXPERIENCE</div></div><button aria-label="Exclusive member access — Calvin and Company" class="member-live-badge hidden" id="memberLiveBadge" onclick="switchMainTab('account')" title="Exclusive member access — view account and sign out" type="button"><span class="live-dot"></span><span class="member-live-copy"><span class="member-live-title">EXCLUSIVE MEMBER ACCESS</span><span class="member-live-subtitle">CALVIN &amp; CO.</span></span></button><div class="cc-hero-core"><div aria-hidden="true" class="cc-hero-orbit cc-orbit-one"></div><div aria-hidden="true" class="cc-hero-orbit cc-orbit-two"></div><div aria-hidden="true" class="cc-hero-orbit cc-orbit-three"></div><div aria-hidden="true" class="cc-hero-prism"><div class="cc-prism-inner"></div><div class="cc-prism-glint"></div></div><div class="cc-hero-copy"><div class="cc-hero-overline"><span></span> THE CALVIN &amp; CO. DIGITAL UNIVERSE <span></span></div><h1 class="cc-hero-title"><span>CALVIN <i>&amp;</i> CO.</span><strong>CENTRAL</strong></h1><div class="cc-hero-divider"><span></span><b>✦</b><span></span></div><p class="cc-hero-tagline">Your Entire World, All Within Reach.</p><p class="cc-hero-description">A universe of experiences. One extraordinary destination.</p><div class="cc-hero-capabilities"><span>ENTERTAINMENT</span><i></i><span>LIFESTYLE</span><i></i><span>COMMERCE</span><i></i><span>INTELLIGENCE</span><i></i><span>DISCOVERY</span></div></div></div><div class="cc-hero-bottomline"><span>DESIGNED TO EXPLORE</span><span class="cc-hero-scroll"><b></b> SCROLL TO ENTER</span><span>IMAGINE · DESIGN · INSPIRE</span></div></header><section aria-label="Calvin &amp; Co. Radio" class="music-dock cc-radio-flagship" id="musicDock"><div class="cc-radio-header"><div class="cc-radio-brand"><div class="cc-radio-kicker"><span class="cc-radio-live"></span> PREMIUM SOUND EXPERIENCE</div><div class="music-brand"><span class="music-note">♫</span><span><b>CALVIN &amp; CO. RADIO</b><small>Your soundtrack. Your atmosphere. Your world.</small></span></div><p class="cc-radio-intro">Bring the music you love into the Central experience. Connect a service or cue up a favorite track.</p></div><div aria-hidden="true" class="cc-radio-visual"><div class="cc-radio-arc cc-radio-arc-left"></div><div class="cc-radio-arc cc-radio-arc-right"></div><div aria-hidden="true" class="cc-radio-electric"><canvas aria-hidden="true" id="ccRadioLiveWaveCanvas"></canvas></div><div aria-hidden="true" class="cc-radio-holo"><div class="cc-radio-holo-frame"><img alt="" id="ccRadioArtwork" referrerpolicy="no-referrer"/><span class="cc-radio-holo-sheen"></span><span class="cc-radio-holo-glint"></span></div></div></div><div class="cc-radio-visual-caption" id="ccRadioVisualCaption">PERSONAL AUDIO • STANDBY</div></div><div class="cc-radio-section-label"><span>01</span> CONNECT YOUR SOUNDTRACK <i></i><small>CHOOSE YOUR PLATFORM</small></div><div class="music-services cc-radio-services"><div class="music-service-card spotify-card"><div class="cc-service-heading"><span class="cc-service-symbol spotify-symbol">●</span><strong>Spotify</strong><small>STREAMING</small></div><div class="music-service-actions"><button class="service-action spotify-action" onclick="openMusicWebsite('spotify')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('spotify','track')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('spotify','playlist')" type="button">Playlist link</button></div></div><div class="music-service-card apple-card"><div class="cc-service-heading"><span class="cc-service-symbol apple-symbol">♪</span><strong>Apple Music</strong><small>STREAMING</small></div><div class="music-service-actions"><button class="service-action apple-action" onclick="openMusicWebsite('apple')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('apple','song')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('apple','playlist')" type="button">Playlist link</button></div></div><div class="music-service-card youtube-card"><div class="cc-service-heading"><span class="cc-service-symbol youtube-symbol">▶</span><strong>YouTube Music / YouTube</strong><small>VIDEO &amp; AUDIO</small></div><div class="music-service-actions"><button class="service-action youtube-action" onclick="openMusicWebsite('youtube')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('youtube','song')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('youtube','playlist')" type="button">Playlist link</button></div></div></div><div class="music-connect cc-radio-connect"><div class="cc-radio-section-label"><span>02</span> LOAD A TRACK OR PLAYLIST <i></i><small>PASTE A SHARE LINK</small></div><div class="cc-radio-link-panel"><div class="cc-radio-link-copy"><b>Bring your audio into Central</b><small>Paste a Spotify, Apple Music or YouTube song or playlist URL.</small></div><div class="music-link-row"><input autocomplete="off" id="musicLink" placeholder="Paste your song or playlist link…" type="url"/><button class="music-load" onclick="loadMusicLink()" type="button">LOAD SOUNDTRACK <span>↗</span></button></div></div><p class="music-help" id="musicHelp">Sign in to your preferred music service in a new tab, then paste a song or playlist share link here. Playback availability depends on the service and the link.</p></div><div class="music-player-wrap hidden" id="musicPlayerWrap"><div class="music-player-title"><strong id="musicPlayerName">Your soundtrack</strong><button class="music-clear" onclick="clearMusicPlayer()" type="button">Change music</button></div><iframe allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" id="musicFrame" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Music service player"></iframe></div></section><main><section aria-label="Quick navigation" class="cc-tab-finder"><div class="cc-tab-finder-heading"><span class="cc-tab-finder-kicker">CALVIN &amp; CO. · CENTRAL DIRECTORY</span><span class="cc-tab-finder-note">FIND YOUR DESTINATION</span></div><div class="cc-tab-finder-control"><span aria-hidden="true" class="cc-tab-finder-icon">⌕</span><input aria-label="Search website tabs" autocomplete="off" id="ccTabSearch" placeholder="Ask for anything — music, food, travel, games…" type="search"/><button aria-label="Clear tab search" hidden="" id="ccTabSearchClear" type="button">×</button><kbd>↵</kbd></div><div aria-label="Matching tabs" class="cc-tab-search-results" hidden="" id="ccTabSearchResults" role="listbox"></div><p class="cc-tab-search-hint">Type a destination and select a result to open it instantly.</p></section><nav aria-label="Arcade sections" class="main-tabs"><button class="active cc-home-primary" id="tabLanding" onclick="switchMainTab('landing')"><svg aria-hidden="true" class="cc-home-luxe-icon" viewbox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.2 21v-6.2h5.6V21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path><path d="m3 10.5 9-7.5 9 7.5" fill="none" stroke="#d9c18b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><span>Home</span></button><button class="active" id="tabArcade" onclick="switchMainTab('arcade')">🎮 Arcade</button><button id="tabMotivation" onclick="switchMainTab('motivation')">✦ Motivation</button><button id="tabAudio" onclick="switchMainTab('audio')">🎧 Audiobooks &amp; Inspiration</button><button id="tabBreak" onclick="switchMainTab('break')">☕ Break lounge</button><button id="tabSoundscape" onclick="switchMainTab('soundscape')">〰️ Soundscape Studio</button><button id="tabClock" onclick="switchMainTab('clock')">◷ Sleep &amp; Restoration Suite</button><button id="tabHealthWellness" onclick="switchMainTab('healthWellness')">✧ Calvin &amp; Co. Health &amp; Wellness</button><button id="tabMovieTheater" onclick="switchMainTab('movieTheater')">✦ Movie Theater</button><button id="tabCalculator" onclick="switchMainTab('calculator')">▦ TI-84 Evo Graphing Lab</button><button id="tabJournal" onclick="switchMainTab('journal')">✎ Private Reflections</button><button id="tabCampus" onclick="switchMainTab('campus')">✧ Digital campus</button><button id="tabBadges" onclick="switchMainTab('badges')">✦ Badges &amp; Certificates</button><button id="tabCommunity" onclick="switchMainTab('community')">💬 Live Community Chat</button><button id="tabSearchEngine" onclick="switchMainTab('searchEngine')">⌕ Calvin &amp; Co. Search engine</button><button id="tabWeather" onclick="switchMainTab('weather')">🌤️ Weather</button><button id="tabMaps" onclick="switchMainTab('maps')">🌐 Spatial Intelligence</button><button id="tabNews" onclick="switchMainTab('news')">📰 World News</button><button id="tabNewsCoverage" onclick="switchMainTab('newsCoverage')">▣ 24/7 News Coverage</button><button id="tabFreetime" onclick="switchMainTab('freetime')">✦ Free Time</button><button id="tabEatery" onclick="switchMainTab('eatery')">🍽️ Calvin &amp; Co. Eatery</button><button id="tabTransportation" onclick="switchMainTab('transportation')">✈️ Transportation</button><button id="tabEstates" onclick="switchMainTab('estates')">⌂ Calvin &amp; Co. Short Stays</button><button id="tabHomeSearch" onclick="switchMainTab('homeSearch')">⌂ Calvin &amp; Co. Home Search</button><button id="tabSocial" onclick="switchMainTab('social')">✦ Calvin &amp; Co. Social Studio</button><button id="tabShopping" onclick="switchMainTab('shopping')">🛍️ Shopping Center</button><button id="tabSportsArena" onclick="switchMainTab('sportsArena')">🏟️ Calvin &amp; Co. Sports Center</button><button id="tabBettingTable" onclick="switchMainTab('bettingTable')">◈ Calvin &amp; Co. Betting Table</button><button id="tabMarkets" onclick="switchMainTab('markets')">📈 Market Intelligence</button><button id="tabExecutive" onclick="switchMainTab('executive')">◈ Executive Brief</button><button id="tabBanking" onclick="switchMainTab('banking')">◈ Calvin &amp; Co. Banking</button><button id="tabAccount" onclick="switchMainTab('account')">👤 Member Account</button><button id="tabAI" onclick="switchMainTab('ai')">✦ Calvin &amp; Co. AI Assistant</button></nav><section aria-label="Calvin &amp; Co. Search engine" class="hidden" id="searchEngineTab"><div class="cc-search-shell"><div class="cc-search-topline"><span class="cc-search-live-dot"></span> CALVIN &amp; CO. INTELLIGENCE <span class="cc-search-topline-rule"></span><span>WEB DISCOVERY</span></div><header class="cc-search-hero"><div class="cc-search-monogram">C<span>&amp;</span>C</div><div class="cc-search-eyebrow">A CLEARER WAY TO EXPLORE WHAT'S OUT THERE</div><h1>Calvin &amp; Co. <em>Search Engine</em></h1><p>Explore the web. Find answers. Discover what matters.</p></header><form class="cc-search-form" id="ccSearchForm" role="search"><label class="cc-search-label" for="ccSearchQuery">WHAT ARE YOU LOOKING FOR?</label><div class="cc-search-inputrow"><span aria-hidden="true" class="cc-search-glass">⌕</span><input autocomplete="off" id="ccSearchQuery" placeholder="What would you like to search for?" required="" type="search"/></div><div class="cc-search-controlrow"><div class="cc-search-options"><label for="ccSearchProvider">SEARCH SERVICE</label><select id="ccSearchProvider"><option value="google">Google</option><option value="bing">Microsoft Bing</option><option value="yahoo">Yahoo</option><option value="duckduckgo">DuckDuckGo</option></select></div><div class="cc-search-options cc-browser-options"><label for="ccBrowserChoice">BROWSER</label><select id="ccBrowserChoice"><option value="safari">Apple Safari</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="firefox">Mozilla Firefox</option></select></div><button class="cc-search-submit" type="submit">SEARCH </button></div><p class="cc-search-browser-note">Your search opens in a separate window using your device's current browser. The browser choice is a preference; websites cannot force a search to launch in another installed browser.</p></form><div class="cc-search-shortcuts"><div class="cc-search-section-label">EXPLORE POPULAR DESTINATIONS</div><div class="cc-search-chiprow"><button data-query="latest technology news" type="button">Technology</button><button data-query="world news today" type="button">World news</button><button data-query="weather forecast" type="button">Weather</button><button data-query="travel inspiration destinations" type="button">Travel</button><button data-query="science discoveries" type="button">Science</button><button data-query="business and finance news" type="button">Business</button></div></div><div class="cc-search-footer"><span>PRIVATE BY DESIGN</span><span>POWERED BY YOUR CHOSEN SEARCH PROVIDER</span><span>CALVIN &amp; CO. CENTRAL</span></div></div></section><section aria-label="Calvin &amp; Co. Travel and Transportation Concierge" class="hidden" id="transportationTab"><style>
 #transportationTab{--tc-gold:#d9c18b;--tc-ivory:#f4f0e6;--tc-muted:#a9afa8;color:var(--tc-ivory);padding:26px clamp(14px,3vw,42px) 60px;background:radial-gradient(ellipse at 50% -8%,rgba(184,151,87,.18),transparent 43%),linear-gradient(145deg,#070b0a,#101714 48%,#080c0b);min-height:78vh}
 #transportationTab *{box-sizing:border-box}.tc-shell{max-width:1420px;margin:auto}.tc-topline{display:flex;align-items:center;gap:12px;color:var(--tc-gold);font-size:10px;letter-spacing:.23em;font-weight:700;border-bottom:1px solid #d9c18b40;padding-bottom:14px}.tc-topline i{height:1px;background:linear-gradient(90deg,var(--tc-gold),transparent);flex:1}
@@ -14691,55 +14776,115 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  if(!root||root.dataset.initialized==='true')return;
  root.dataset.initialized='true';
  const companies=[
+  {name:'ABC News',key:'abc',domain:'abcnews.go.com',feed:'https://abcnews.com/abcnews/topstories',aliases:['abc','abc news']},
+  {name:'BBC News',key:'bbc',domain:'bbc.com',feed:'https://feeds.bbci.co.uk/news/rss.xml',aliases:['bbc','bbc news']},
+  {name:'CNN',key:'cnn',domain:'cnn.com',feed:'https://feeds.cnn.com/feed/kaikai/non-news.rss',aliases:['cnn']},
+  {name:'Fox Business',key:'foxbusiness',domain:'foxbusiness.com',feed:'https://moxie.foxbusiness.com/google-publisher/latest.xml',aliases:['fox business']},
   {name:'Fox News',key:'fox',domain:'foxnews.com',feed:'https://moxie.foxnews.com/google-publisher/latest.xml',aliases:['fox','fox news']},
   {name:'MS NOW',key:'msnow',domain:'ms.now',feed:'https://www.ms.now/feed',aliases:['ms now','msnow','msnbc']},
-  {name:'CNN',key:'cnn',domain:'cnn.com',feed:'https://feeds.cnn.com/feed/kaikai/non-news.rss',aliases:['cnn']},
-  {name:'ABC News',key:'abc',domain:'abcnews.go.com',feed:'https://abcnews.com/abcnews/topstories',aliases:['abc','abc news']},
   {name:'NBC News',key:'nbc',domain:'nbcnews.com',feed:'https://feeds.nbcnews.com/nbcnews/public/news',aliases:['nbc','nbc news']},
-  {name:'CBS News',key:'cbs',domain:'cbsnews.com',feed:'https://www.cbsnews.com/latest/rss/main',aliases:['cbs','cbs news']},
   {name:'Newsmax',key:'newsmax',domain:'newsmax.com',feed:'https://www.newsmax.com/rss/Newsfront/16/',aliases:['newsmax']},
-  {name:'NewsNation',key:'newsnation',domain:'newsnationnow.com',feed:'https://www.newsnationnow.com/feed/',aliases:['newsnation','news nation']},
-  {name:'CNBC',key:'cnbc',domain:'cnbc.com',feed:'https://www.cnbc.com/id/100003114/device/rss/rss.html',aliases:['cnbc']},
-  {name:'Fox Business',key:'foxbusiness',domain:'foxbusiness.com',feed:'https://moxie.foxbusiness.com/google-publisher/latest.xml',aliases:['fox business']},
-  {name:'BBC News',key:'bbc',domain:'bbc.com',feed:'https://feeds.bbci.co.uk/news/rss.xml',aliases:['bbc','bbc news']}
- ];
+  {name:'NewsNation',key:'newsnation',domain:'newsnationnow.com',feed:'https://www.newsnationnow.com/feed/',aliases:['newsnation','news nation']}
+ ];;
  const $=id=>document.getElementById(id),grid=$('cc247NewsCompanies'),status=$('cc247NewsStatus'),search=$('cc247NewsSearch'),refresh=$('cc247NewsRefresh'),nav=$('cc247NetworkFilters');
  const twoWeeksAgo=()=>new Date(Date.now()-14*24*60*60*1000);
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const plain=s=>{const d=document.createElement('div');d.innerHTML=String(s||'');return(d.textContent||'').replace(/\s+/g,' ').trim();};
- function imageOf(item){
-  const candidates=[
-   item.thumbnail,item.image,item.image_url,item.imageUrl,
-   item.enclosure?.link,item.enclosure?.url,item.enclosure?.href,
-   item.media_thumbnail?.url,item.media_thumbnail?.[0]?.url,
-   item.media_content?.url,item.media_content?.[0]?.url,
-   item['media:thumbnail']?.url,item['media:content']?.url,
-   item.itunes?.image,item['itunes:image']?.href
-  ];
-  for(const value of candidates){
-   const url=typeof value==='string'?value:(value&&typeof value.url==='string'?value.url:'');
-   if(/^https?:\/\//i.test(url))return url;
-  }
+ function imageCandidatesOf(item){
+  const found=[];
+  const add=(value,priority=0)=>{
+   let url=typeof value==='string'?value:(value&&typeof value.url==='string'?value.url:(value&&typeof value.href==='string'?value.href:''));
+   if(!url)return;
+   url=url.replace(/&amp;/g,'&').trim();
+   if(!/^https?:\/\//i.test(url))return;
+   const existing=found.find(x=>x.url===url);
+   if(existing){existing.priority=Math.max(existing.priority,priority);return;}
+   found.push({url,priority});
+  };
+  const addSrcset=value=>{
+   if(typeof value!=='string')return;
+   value.split(',').map(part=>part.trim()).filter(Boolean).forEach(part=>{
+    const bits=part.split(/\s+/),url=bits[0],descriptor=bits[1]||'';
+    const width=descriptor.endsWith('w')?parseInt(descriptor,10):0;
+    add(url,Math.min(width,4000));
+   });
+  };
+  // Prefer full-size publisher assets and large srcset variants over feed thumbnails.
+  [
+   [item['media:content']?.url,1800],[item.media_content?.url,1800],
+   [item.media_content?.[0]?.url,1800],[item.mediaContent?.url,1800],
+   [item.mediaContent?.[0]?.url,1800],[item.enclosure?.url,1600],
+   [item.enclosure?.link,1600],[item.enclosure?.[0]?.url,1600],
+   [item.image_url,1400],[item.imageUrl,1400],[item.featured_image,1400],
+   [item.featuredImage,1400],[item.image,1200],[item.thumbnail,250],
+   [item.media_thumbnail?.url,250],[item.media_thumbnail?.[0]?.url,250],
+   [item.mediaThumbnail?.url,250],[item.mediaThumbnail?.[0]?.url,250],
+   [item['media:thumbnail']?.url,250],[item.itunes?.image,1000],
+   [item['itunes:image']?.href,1000]
+  ].forEach(([v,p])=>add(v,p));
   const html=[
    item['content:encoded'],item.content,item.description,item.contentSnippet,
    item.summary,item['media:description']
   ].filter(Boolean).join(' ');
-  const patterns=[
-   /<img[^>]+(?:src|data-src|data-original)=["']([^"']+)["']/i,
-   /<img[^>]+srcset=["']([^"']+)["']/i,
-   /<media:content[^>]+url=["']([^"']+)["']/i,
-   /<media:thumbnail[^>]+url=["']([^"']+)["']/i,
-   /<enclosure[^>]+url=["']([^"']+)["']/i
-  ];
-  for(const pattern of patterns){
-   const match=html.match(pattern);
-   if(match){
-    let url=match[1].split(',')[0].trim().split(/\s+/)[0];
-    if(/^https?:\/\//i.test(url))return url;
-   }
+  const tagPattern=/<img\b[^>]*>/ig;
+  let tag;
+  while((tag=tagPattern.exec(html))){
+   const t=tag[0];
+   const attrs={};
+   t.replace(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g,(_,k,a,b,c)=>{attrs[k.toLowerCase()]=a??b??c??'';return _;});
+   ['data-src','data-original','data-lazy-src','data-original-src','src'].forEach((k,i)=>add(attrs[k],i===4?900:1300));
+   ['data-srcset','srcset'].forEach(k=>addSrcset(attrs[k]));
   }
-  return '';
+  const patterns=[
+   /<media:content[^>]+url=["']([^"']+)["']/ig,
+   /<media:thumbnail[^>]+url=["']([^"']+)["']/ig,
+   /<enclosure[^>]+url=["']([^"']+)["']/ig
+  ];
+  for(const pattern of patterns){let m;while((m=pattern.exec(html)))add(m[1],1100);}
+  return found.sort((a,b)=>b.priority-a.priority).map(x=>x.url);
  }
+ function imageOf(item){return imageCandidatesOf(item)[0]||'';}
+ function safeImageList(list){return esc(JSON.stringify(list||[]));}
+ window.cc247TryNextImage=function(img){
+  try{
+   const candidates=JSON.parse(img.dataset.imageCandidates||'[]');
+   const next=Number(img.dataset.imageCandidateIndex||0)+1;
+   if(next<candidates.length){
+    img.dataset.imageCandidateIndex=String(next);
+    img.src=candidates[next];
+   }else{
+    img.hidden=true;
+    if(img.dataset.articleUrl&&img.dataset.articleImageRetried!=='1'){
+     img.dataset.articleImageRetried='1';
+     fetchOriginalArticleImage({link:img.dataset.articleUrl}).then(url=>{
+      if(url){img.dataset.imageCandidates=JSON.stringify([url]);img.dataset.imageCandidateIndex='0';img.hidden=false;img.src=url;}
+      else showPublisherFallback(img);
+     });
+    }else showPublisherFallback(img);
+   }
+  }catch(e){showPublisherFallback(img);}
+ };
+ function showPublisherFallback(img){
+  const fallback=img.nextElementSibling;
+  if(fallback&&fallback.classList.contains('cc247-publisher-logo-fallback'))fallback.hidden=false;
+ }
+ window.cc247ValidateEditorialImage=function(img){
+  // Prefer a sharper alternative when one exists, but never erase an article's
+  // only original photo just because the publisher supplies a smaller asset.
+  if(img.naturalWidth&&img.naturalWidth<640){
+   try{
+    const candidates=JSON.parse(img.dataset.imageCandidates||'[]');
+    const next=Number(img.dataset.imageCandidateIndex||0)+1;
+    if(next<candidates.length){
+     img.dataset.imageCandidateIndex=String(next);
+     img.src=candidates[next];
+     return;
+    }
+   }catch(e){}
+  }
+  img.classList.add('cc247-image-ready');
+  img.hidden=false;
+ };
  const parseDate=item=>{const raw=item.pubDate||item.isoDate||item.date||item.published||item.updated||item.created||'';const d=new Date(raw);return Number.isNaN(d.getTime())?null:d;};
  const fmt=d=>d?d.toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'Recent update';
  let records={},active='all',loading=false,lastUpdate=0,smartQuery='';
@@ -14747,8 +14892,30 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   nav.innerHTML='<button class="cc247-network-filter active" data-cc247-filter="all" type="button">ALL NETWORKS</button>'+companies.map(c=>'<button class="cc247-network-filter" data-cc247-filter="'+c.key+'" type="button">'+esc(c.name.toUpperCase())+'</button>').join('');
   nav.addEventListener('click',e=>{const b=e.target.closest('[data-cc247-filter]');if(!b)return;active=b.dataset.cc247Filter;nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render();});
  }
+
+ const publisherOfficialLogos={
+  fox:'https://commons.wikimedia.org/wiki/Special:FilePath/Fox_News_Channel_logo.svg',
+  msnow:'https://commons.wikimedia.org/wiki/Special:FilePath/MS_NOW_logo.svg',
+  cnn:'https://commons.wikimedia.org/wiki/Special:FilePath/CNN_International_logo.svg',
+  abc:'https://commons.wikimedia.org/wiki/Special:FilePath/ABC_News_logo.svg',
+  nbc:'https://commons.wikimedia.org/wiki/Special:FilePath/NBC_News_logo.svg',
+  newsmax:'https://commons.wikimedia.org/wiki/Special:FilePath/Newsmax_logo.svg',
+  newsnation:'https://commons.wikimedia.org/wiki/Special:FilePath/NewsNation_logo.svg',
+  foxbusiness:'https://commons.wikimedia.org/wiki/Special:FilePath/Fox_Business_Network_logo.svg',
+  bbc:'https://commons.wikimedia.org/wiki/Special:FilePath/BBC_Logo_2021.svg'
+ };
+ function publisherLogoMarkup(key,company){
+  // Only Fox Business receives a favicon fallback. Every other publisher card
+  // remains photo-only; never place logos, badges, or branding over article imagery.
+  if(key!=='foxbusiness')return '';
+  const domain='foxbusiness.com';
+  const logoUrl='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=256';
+  return '<div hidden class="cc247-article-image cc247-publisher-logo-fallback" aria-label="Fox Business site icon">'+
+   '<img src="'+esc(logoUrl)+'" alt="Fox Business icon" loading="lazy" decoding="async" onerror="this.hidden=true">'+
+   '</div>';
+ }
  function articleCard(a,index){
-  const im=a.image?'<img class="cc247-article-image" loading="lazy" referrerpolicy="no-referrer" src="'+esc(a.image)+'" alt="'+esc(a.title)+'">':'<div class="cc247-article-image cc247-no-image" aria-hidden="true">C&amp;C EDITORIAL</div>';
+  const fallback=publisherLogoMarkup(a.key,a.company); const im=a.image?'<img class="cc247-article-image" loading="lazy" decoding="async" fetchpriority="low" src="'+esc(a.image)+'" data-image-candidates="'+safeImageList(a.imageCandidates)+'" data-image-candidate-index="0" data-article-url="'+esc(a.link)+'" onload="cc247ValidateEditorialImage(this)" onerror="cc247TryNextImage(this)" alt="'+esc(a.title)+'">'+(fallback?fallback.replace('<div class="cc247-article-image cc247-publisher-logo-fallback"','<div hidden class="cc247-article-image cc247-publisher-logo-fallback"'):'') : fallback;
   return '<article class="cc247-article-card">'+im+'<div class="cc247-article-copy"><div class="cc247-article-meta"><span>'+esc(a.company)+'</span><time>'+esc(fmt(a.date))+'</time></div><h5>'+esc(a.title)+'</h5>'+(a.description?'<p>'+esc(a.description.slice(0,210))+(a.description.length>210?'…':'')+'</p>':'')+'<a class="cc247-article-open" data-popup-handled="true" data-article-title="'+esc(a.title)+'" data-article-company="'+esc(a.company)+'" href="'+esc(a.link)+'" onclick="return cc247OpenArticle(event,this.href,this.dataset.articleTitle,this.dataset.articleCompany)">READ ARTICLE <span>↗</span></a></div></article>';
  }
  function render(){
@@ -14774,12 +14941,70 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   return 'https://news.google.com/rss/search?q='+encodeURIComponent(parts.join(' '))+'&hl=en-US&gl=US&ceid=US:en';
  }
  function normalize(items,c){
-  const cutoff=twoWeeksAgo(),now=new Date(),seen=new Set();
-  return items.map(item=>{
+  const cutoff=twoWeeksAgo(),now=new Date(),byTitle=new Map();
+  items.forEach(item=>{
    const date=parseDate(item);
-   return{company:c.name,key:c.key,title:plain(item.title)||'Untitled story',description:plain(item.description||item.contentSnippet||item.content||''),link:item.link||item.url||'',image:imageOf(item),date};
-  }).filter(a=>a.title&&/^https?:\/\//i.test(a.link)&&a.date&&a.date>=cutoff&&a.date<=now)
-   .sort((a,b)=>b.date-a.date).filter(a=>{const k=a.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seen.has(k))return false;seen.add(k);return true;});
+   const title=plain(item.title)||'Untitled story';
+   const link=item.link||item.url||'';
+   if(!/^https?:\/\//i.test(link)||!date||date<cutoff||date>now)return;
+   const candidates=imageCandidatesOf(item);
+   const key=title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+   const existing=byTitle.get(key);
+   if(existing){
+    // Same story may arrive in both publisher RSS and Google News feeds.
+    // Merge their image candidates instead of discarding the richer image metadata.
+    const merged=[...existing.imageCandidates,...candidates].filter((url,i,arr)=>arr.indexOf(url)===i);
+    existing.imageCandidates=merged;
+    if(!existing.image&&merged.length)existing.image=merged[0];
+    if((!existing.description||existing.description.length<30)&&plain(item.description||item.contentSnippet||item.content||'')){
+     existing.description=plain(item.description||item.contentSnippet||item.content||'');
+    }
+    return;
+   }
+   byTitle.set(key,{
+    company:c.name,key:c.key,title,description:plain(item.description||item.contentSnippet||item.content||''),
+    link,image:candidates[0]||'',imageCandidates:candidates,date
+   });
+  });
+  return [...byTitle.values()].sort((a,b)=>b.date-a.date);
+ }
+ const articleImageCache=new Map();
+ async function fetchOriginalArticleImage(article){
+  if(!article||!article.link)return '';
+  if(articleImageCache.has(article.link))return articleImageCache.get(article.link);
+  const task=(async()=>{
+   try{
+    const endpoint='https://api.microlink.io/?url='+encodeURIComponent(article.link);
+    const response=await fetch(endpoint,{headers:{'Accept':'application/json'},cache:'no-store'});
+    if(!response.ok)return '';
+    const payload=await response.json();
+    const data=payload&&payload.data?payload.data:{};
+    const candidates=[
+     data.image&&data.image.url,
+     data.images&&data.images[0]&&(data.images[0].url||data.images[0])
+    ].filter(url=>typeof url==='string'&&/^https?:\/\//i.test(url));
+    // Use the article's lead photograph only. Never substitute a publisher logo.
+    return candidates[0]||'';
+   }catch(e){return '';}
+  })();
+  articleImageCache.set(article.link,task);
+  return task;
+ }
+ async function enrichMissingArticleImages(articles){
+  const missing=articles.filter(a=>!a.image);
+  let cursor=0;
+  const workers=Array.from({length:4},async()=>{
+   while(cursor<missing.length){
+    const article=missing[cursor++];
+    const image=await fetchOriginalArticleImage(article);
+    if(image){
+     article.image=image;
+     article.imageCandidates=[...(article.imageCandidates||[]),image].filter((url,i,arr)=>arr.indexOf(url)===i);
+    }
+   }
+  });
+  await Promise.all(workers);
+  return articles;
  }
  async function fetchCompany(c,query){
   const urls=[];
@@ -14794,6 +15019,9 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    const fallback=results[results.length-1];
    if(fallback.status==='fulfilled')articles=normalize(fallback.value,c);
   }
+  // For stories whose RSS item has no usable photo, inspect the article page
+  // metadata and retrieve its original lead image before rendering the cards.
+  await enrichMissingArticleImages(articles);
   return articles;
  }
  function interpretQuery(raw){
