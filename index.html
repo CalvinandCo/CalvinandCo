@@ -5922,6 +5922,208 @@ nav.main-tabs button:focus-visible::before,
   #musicDock .cc-radio-visual .cc-radio-holo-sheen{animation:none!important}
 }
 </style>
+<style id="cc-radio-final-translucent-layout">
+/* FINAL RADIO PRESENTATION — translucent hologram centered inside the orbital frame */
+#musicDock{box-sizing:border-box;max-width:100%;min-width:0}
+#musicDock *,#musicDock *:before,#musicDock *:after{box-sizing:border-box}
+#musicDock .cc-radio-visual{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ width:100%!important;max-width:100%!important;margin:12px auto 8px!important;
+ min-height:270px!important;height:270px!important;
+}
+#musicDock .cc-radio-visual .cc-radio-arc,
+#musicDock .cc-radio-visual .cc-radio-orbit,
+#musicDock .cc-radio-visual .cc-radio-orbit-two{z-index:2!important;pointer-events:none!important}
+#musicDock .cc-radio-visual .cc-radio-holo{
+ position:absolute!important;left:50%!important;top:50%!important;
+ width:clamp(150px,18vw,214px)!important;height:clamp(150px,18vw,214px)!important;
+ z-index:5!important;border-radius:15px!important;overflow:visible!important;
+ opacity:0!important;visibility:hidden!important;
+ transform:translate(-50%,-50%) perspective(850px) rotateY(-8deg) rotateX(4deg) scale(.88)!important;
+ filter:drop-shadow(0 0 16px rgba(123,244,222,.48))
+        drop-shadow(0 0 38px rgba(133,170,255,.28))!important;
+ transition:opacity .8s ease,transform 1s cubic-bezier(.2,.75,.25,1),visibility .8s ease!important;
+ pointer-events:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo-frame{
+ position:absolute!important;inset:0!important;border-radius:15px!important;
+ overflow:hidden!important;border:1px solid rgba(190,255,246,.62)!important;
+ background:rgba(116,220,211,.075)!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 26px rgba(117,244,222,.25),
+ inset 0 0 24px rgba(222,255,255,.14)!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+ opacity:.48!important;filter:saturate(1.22) contrast(1.08) brightness(1.12)!important;
+ mix-blend-mode:screen!important;transform:scale(1.015)!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo-frame:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:3!important;
+ border-radius:inherit!important;pointer-events:none!important;
+ background:linear-gradient(120deg,rgba(186,255,246,.10),transparent 24%,
+ rgba(255,255,255,.22) 46%,rgba(178,160,255,.12) 53%,transparent 72%),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px)!important;
+ mix-blend-mode:screen!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo-sheen{
+ position:absolute!important;inset:-40%!important;z-index:4!important;pointer-events:none!important;
+ background:linear-gradient(115deg,transparent 38%,rgba(191,255,250,.5) 49%,
+ rgba(201,183,255,.23) 53%,transparent 64%)!important;
+ mix-blend-mode:screen!important;animation:ccRadioHoloSweep 4.2s ease-in-out infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo-glint{
+ position:absolute!important;inset:0!important;z-index:5!important;border-radius:inherit!important;
+ pointer-events:none!important;box-shadow:inset 0 0 22px rgba(218,255,255,.28),
+ inset 0 0 48px rgba(111,226,255,.12)!important;
+}
+#musicDock .cc-radio-visual.is-playing.has-artwork .cc-radio-holo{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ transform:translate(-50%,-50%) perspective(850px) rotateY(-8deg) rotateX(4deg) scale(1)!important;
+ animation:ccRadioHoloFloat 5.4s ease-in-out infinite!important;
+}
+#musicDock .cc-radio-visual:not(.is-playing) .cc-radio-holo{visibility:hidden!important;opacity:0!important}
+@keyframes ccRadioHoloSweep{
+ 0%,8%{transform:translateX(-55%) rotate(7deg);opacity:0}
+ 28%{opacity:.85}68%{opacity:.7}
+ 92%,100%{transform:translateX(55%) rotate(7deg);opacity:0}
+}
+@keyframes ccRadioHoloFloat{
+ 0%,100%{margin-top:0}
+ 50%{margin-top:-7px}
+}
+/* Keep the artwork centered between the orbital rings on phones and the arches on desktop. */
+@media(max-width:760px){
+ #musicDock{width:100%!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important;
+  padding-left:clamp(14px,4.5vw,24px)!important;padding-right:clamp(14px,4.5vw,24px)!important}
+ #musicDock .cc-radio-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;gap:8px!important}
+ #musicDock .cc-radio-brand{width:100%!important;max-width:100%!important;min-width:0!important}
+ #musicDock .cc-radio-intro{max-width:100%!important;margin:14px 0 8px!important;font-size:clamp(14px,3.8vw,16px)!important;line-height:1.65!important}
+ #musicDock .cc-radio-visual{height:238px!important;min-height:238px!important;margin:4px auto 8px!important;
+  width:100%!important;max-width:100%!important;overflow:visible!important}
+ #musicDock .cc-radio-visual .cc-radio-holo{width:clamp(138px,43vw,176px)!important;
+  height:clamp(138px,43vw,176px)!important;top:50%!important}
+ #musicDock .cc-radio-visual-caption{position:relative!important;top:auto!important;left:auto!important;
+  width:100%!important;text-align:center!important;margin:0 auto 14px!important;white-space:normal!important;
+  line-height:1.6!important;letter-spacing:.14em!important;font-size:clamp(9px,2.5vw,11px)!important}
+ #musicDock .cc-radio-section-label{display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:7px!important;line-height:1.5!important;max-width:100%!important}
+ #musicDock .music-services{display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;max-width:100%!important;gap:12px!important}
+ #musicDock .music-service-card{width:100%!important;max-width:100%!important;min-width:0!important;padding:15px!important}
+ #musicDock .music-service-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important}
+ #musicDock .music-service-actions .service-action{flex:1 1 auto!important;min-width:0!important;
+  max-width:100%!important;padding:11px 12px!important;white-space:nowrap!important}
+ #musicDock .cc-service-heading{min-width:0!important;max-width:100%!important}
+ #musicDock .cc-service-heading small{margin-left:auto!important}
+}
+@media(max-width:420px){
+ #musicDock .cc-radio-visual{height:214px!important;min-height:214px!important}
+ #musicDock .cc-radio-visual .cc-radio-holo{width:142px!important;height:142px!important}
+ #musicDock .music-service-actions .service-action{font-size:12px!important;padding:10px 9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #musicDock .cc-radio-visual.is-playing.has-artwork .cc-radio-holo,
+ #musicDock .cc-radio-visual .cc-radio-holo-sheen{animation:none!important}
+}
+</style>
+<style id="cc-global-device-width-normalization">
+/* CALVIN & CO. — DEVICE-WIDTH AND RESPONSIVE LAYOUT NORMALIZATION
+   Applied at document level so every tab uses the available viewport,
+   rather than inheriting a narrow fixed-width content column. */
+html{
+  width:100%!important;max-width:100%!important;
+  min-width:0!important;overflow-x:hidden!important;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+body{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;overflow-x:hidden!important;
+}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+body>section[id$="Tab"],body>main[id$="Tab"],body>div[id$="Tab"],
+body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+}
+#movieTheaterTab{
+  position:relative!important;left:auto!important;right:auto!important;
+  width:100vw!important;max-width:100vw!important;min-width:0!important;
+  margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;
+  overflow-x:clip!important;
+}
+#movieTheaterTab .ccmt-shell{
+  width:100%!important;max-width:1480px!important;min-width:0!important;
+  margin-left:auto!important;margin-right:auto!important;
+}
+#movieTheaterTab .ccmt-tv-finder,
+#movieTheaterTab .ccmt-live-guide,
+#movieTheaterTab .ccmt-tv-directory,
+#movieTheaterTab .ccmt-tv-note,
+#movieTheaterTab .ccmt-section,
+#movieTheaterTab .ccmt-section-head,
+#movieTheaterTab .ccmt-dining-grid{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+}
+#movieTheaterTab .ccmt-tv-directory-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  width:100%!important;max-width:100%!important;
+}
+#movieTheaterTab .ccmt-tv-directory-card,
+#movieTheaterTab .ccmt-dining-card,
+#movieTheaterTab .ccmt-tv-field,
+#movieTheaterTab .ccmt-tv-options>*{
+  min-width:0!important;max-width:100%!important;
+}
+#movieTheaterTab .ccmt-tv-note,
+#movieTheaterTab .ccmt-section-head p,
+#movieTheaterTab .ccmt-tv-directory-card small{
+  overflow-wrap:anywhere!important;word-break:normal!important;
+}
+@media(max-width:900px){
+  body{overflow-x:hidden!important}
+  #movieTheaterTab .ccmt-shell{
+    padding-left:clamp(14px,3.5vw,24px)!important;
+    padding-right:clamp(14px,3.5vw,24px)!important;
+  }
+  #movieTheaterTab .ccmt-tv-form{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #movieTheaterTab .ccmt-tv-form>*{min-width:0!important}
+  #movieTheaterTab .ccmt-tv-field input,
+  #movieTheaterTab .ccmt-tv-field select{width:100%!important;min-width:0!important}
+}
+@media(max-width:600px){
+  #movieTheaterTab .ccmt-shell{
+    padding-left:14px!important;padding-right:14px!important;
+  }
+  #movieTheaterTab .ccmt-tv-form{
+    grid-template-columns:minmax(0,1fr)!important;
+    padding:12px!important;
+  }
+  #movieTheaterTab .ccmt-tv-directory-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+  }
+  #movieTheaterTab .ccmt-tv-directory-card{
+    width:100%!important;padding:13px!important;min-height:150px!important;
+  }
+  #movieTheaterTab .ccmt-tv-directory-card strong{
+    font-size:clamp(14px,4vw,18px)!important;overflow-wrap:anywhere!important;
+  }
+  #movieTheaterTab .ccmt-tv-directory-card small{
+    font-size:clamp(11px,3vw,13px)!important;line-height:1.45!important;
+  }
+  #movieTheaterTab .ccmt-tv-note{
+    font-size:clamp(12px,3.4vw,14px)!important;line-height:1.7!important;
+  }
+  #movieTheaterTab .ccmt-dining-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media(max-width:360px){
+  #movieTheaterTab .ccmt-tv-directory-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
 </head><body><header class="cc-obsidian-hero" id="ccCentralHero"><canvas aria-hidden="true" class="cc-hero-particles" id="ccHeroParticles"></canvas><div aria-hidden="true" class="cc-hero-grid"></div><div aria-hidden="true" class="cc-hero-ambient cc-hero-ambient-a"></div><div aria-hidden="true" class="cc-hero-ambient cc-hero-ambient-b"></div><div class="cc-hero-topline"><div class="cc-hero-signature"><span class="cc-signature-rule"></span><span>CALVIN <i>&amp;</i> CO.</span><span class="cc-signature-rule"></span></div><div class="cc-hero-edition">THE CALVIN &amp; CO. DIGITAL EXPERIENCE</div></div><button aria-label="Exclusive member access — Calvin and Company" class="member-live-badge hidden" id="memberLiveBadge" onclick="switchMainTab('account')" title="Exclusive member access — view account and sign out" type="button"><span class="live-dot"></span><span class="member-live-copy"><span class="member-live-title">EXCLUSIVE MEMBER ACCESS</span><span class="member-live-subtitle">CALVIN &amp; CO.</span></span></button><div class="cc-hero-core"><div aria-hidden="true" class="cc-hero-orbit cc-orbit-one"></div><div aria-hidden="true" class="cc-hero-orbit cc-orbit-two"></div><div aria-hidden="true" class="cc-hero-orbit cc-orbit-three"></div><div aria-hidden="true" class="cc-hero-prism"><div class="cc-prism-inner"></div><div class="cc-prism-glint"></div></div><div class="cc-hero-copy"><div class="cc-hero-overline"><span></span> THE CALVIN &amp; CO. DIGITAL UNIVERSE <span></span></div><h1 class="cc-hero-title"><span>CALVIN <i>&amp;</i> CO.</span><strong>CENTRAL</strong></h1><div class="cc-hero-divider"><span></span><b>✦</b><span></span></div><p class="cc-hero-tagline">Your Entire World, All Within Reach.</p><p class="cc-hero-description">A universe of experiences. One extraordinary destination.</p><div class="cc-hero-capabilities"><span>ENTERTAINMENT</span><i></i><span>LIFESTYLE</span><i></i><span>COMMERCE</span><i></i><span>INTELLIGENCE</span><i></i><span>DISCOVERY</span></div></div></div><div class="cc-hero-bottomline"><span>DESIGNED TO EXPLORE</span><span class="cc-hero-scroll"><b></b> SCROLL TO ENTER</span><span>IMAGINE · DESIGN · INSPIRE</span></div></header><section aria-label="Calvin &amp; Co. Radio" class="music-dock cc-radio-flagship" id="musicDock"><div class="cc-radio-header"><div class="cc-radio-brand"><div class="cc-radio-kicker"><span class="cc-radio-live"></span> PREMIUM SOUND EXPERIENCE</div><div class="music-brand"><span class="music-note">♫</span><span><b>CALVIN &amp; CO. RADIO</b><small>Your soundtrack. Your atmosphere. Your world.</small></span></div><p class="cc-radio-intro">Bring the music you love into the Central experience. Connect a service or cue up a favorite track.</p></div><div aria-hidden="true" class="cc-radio-visual"><div class="cc-radio-arc cc-radio-arc-left"></div><div class="cc-radio-arc cc-radio-arc-right"></div><div aria-hidden="true" class="cc-radio-electric"><canvas aria-hidden="true" id="ccRadioLiveWaveCanvas"></canvas></div><div aria-hidden="true" class="cc-radio-holo"><div class="cc-radio-holo-frame"><img alt="" id="ccRadioArtwork" referrerpolicy="no-referrer"/><span class="cc-radio-holo-sheen"></span><span class="cc-radio-holo-glint"></span></div></div></div><div class="cc-radio-visual-caption" id="ccRadioVisualCaption">PERSONAL AUDIO • STANDBY</div></div><div class="cc-radio-section-label"><span>01</span> CONNECT YOUR SOUNDTRACK <i></i><small>CHOOSE YOUR PLATFORM</small></div><div class="music-services cc-radio-services"><div class="music-service-card spotify-card"><div class="cc-service-heading"><span class="cc-service-symbol spotify-symbol">●</span><strong>Spotify</strong><small>STREAMING</small></div><div class="music-service-actions"><button class="service-action spotify-action" onclick="openMusicWebsite('spotify')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('spotify','track')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('spotify','playlist')" type="button">Playlist link</button></div></div><div class="music-service-card apple-card"><div class="cc-service-heading"><span class="cc-service-symbol apple-symbol">♪</span><strong>Apple Music</strong><small>STREAMING</small></div><div class="music-service-actions"><button class="service-action apple-action" onclick="openMusicWebsite('apple')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('apple','song')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('apple','playlist')" type="button">Playlist link</button></div></div><div class="music-service-card youtube-card"><div class="cc-service-heading"><span class="cc-service-symbol youtube-symbol">▶</span><strong>YouTube Music / YouTube</strong><small>VIDEO &amp; AUDIO</small></div><div class="music-service-actions"><button class="service-action youtube-action" onclick="openMusicWebsite('youtube')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('youtube','song')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('youtube','playlist')" type="button">Playlist link</button></div></div></div><div class="music-connect cc-radio-connect"><div class="cc-radio-section-label"><span>02</span> LOAD A TRACK OR PLAYLIST <i></i><small>PASTE A SHARE LINK</small></div><div class="cc-radio-link-panel"><div class="cc-radio-link-copy"><b>Bring your audio into Central</b><small>Paste a Spotify, Apple Music or YouTube song or playlist URL.</small></div><div class="music-link-row"><input autocomplete="off" id="musicLink" placeholder="Paste your song or playlist link…" type="url"/><button class="music-load" onclick="loadMusicLink()" type="button">LOAD SOUNDTRACK <span>↗</span></button></div></div><p class="music-help" id="musicHelp">Sign in to your preferred music service in a new tab, then paste a song or playlist share link here. Playback availability depends on the service and the link.</p></div><div class="music-player-wrap hidden" id="musicPlayerWrap"><div class="music-player-title"><strong id="musicPlayerName">Your soundtrack</strong><button class="music-clear" onclick="clearMusicPlayer()" type="button">Change music</button></div><iframe allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" id="musicFrame" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Music service player"></iframe></div></section><main><section aria-label="Quick navigation" class="cc-tab-finder"><div class="cc-tab-finder-heading"><span class="cc-tab-finder-kicker">CALVIN &amp; CO. · CENTRAL DIRECTORY</span><span class="cc-tab-finder-note">FIND YOUR DESTINATION</span></div><div class="cc-tab-finder-control"><span aria-hidden="true" class="cc-tab-finder-icon">⌕</span><input aria-label="Search website tabs" autocomplete="off" id="ccTabSearch" placeholder="Ask for anything — music, food, travel, games…" type="search"/><button aria-label="Clear tab search" hidden="" id="ccTabSearchClear" type="button">×</button><kbd>↵</kbd></div><div aria-label="Matching tabs" class="cc-tab-search-results" hidden="" id="ccTabSearchResults" role="listbox"></div><p class="cc-tab-search-hint">Type a destination and select a result to open it instantly.</p></section><nav aria-label="Arcade sections" class="main-tabs"><button class="active cc-home-primary" id="tabLanding" onclick="switchMainTab('landing')"><svg aria-hidden="true" class="cc-home-luxe-icon" viewbox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.2 21v-6.2h5.6V21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path><path d="m3 10.5 9-7.5 9 7.5" fill="none" stroke="#d9c18b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><span>Home</span></button><button class="active" id="tabArcade" onclick="switchMainTab('arcade')">🎮 Arcade</button><button id="tabMotivation" onclick="switchMainTab('motivation')">✦ Motivation</button><button id="tabAudio" onclick="switchMainTab('audio')">🎧 Audiobooks &amp; Inspiration</button><button id="tabBreak" onclick="switchMainTab('break')">☕ Break lounge</button><button id="tabSoundscape" onclick="switchMainTab('soundscape')">〰️ Soundscape Studio</button><button id="tabClock" onclick="switchMainTab('clock')">◷ Sleep &amp; Restoration Suite</button><button id="tabHealthWellness" onclick="switchMainTab('healthWellness')">✧ Calvin &amp; Co. Health &amp; Wellness</button><button id="tabMovieTheater" onclick="switchMainTab('movieTheater')">✦ Movie Theater</button><button id="tabCalculator" onclick="switchMainTab('calculator')">▦ TI-84 Evo Graphing Lab</button><button id="tabJournal" onclick="switchMainTab('journal')">✎ Private Reflections</button><button id="tabCampus" onclick="switchMainTab('campus')">✧ Digital campus</button><button id="tabBadges" onclick="switchMainTab('badges')">✦ Badges &amp; Certificates</button><button id="tabCommunity" onclick="switchMainTab('community')">💬 Live Community Chat</button><button id="tabSearchEngine" onclick="switchMainTab('searchEngine')">⌕ Calvin &amp; Co. Search engine</button><button id="tabWeather" onclick="switchMainTab('weather')">🌤️ Weather</button><button id="tabMaps" onclick="switchMainTab('maps')">🌐 Spatial Intelligence</button><button id="tabNews" onclick="switchMainTab('news')">📰 World News</button><button id="tabNewsCoverage" onclick="switchMainTab('newsCoverage')">▣ 24/7 News Coverage</button><button id="tabFreetime" onclick="switchMainTab('freetime')">✦ Free Time</button><button id="tabEatery" onclick="switchMainTab('eatery')">🍽️ Calvin &amp; Co. Eatery</button><button id="tabTransportation" onclick="switchMainTab('transportation')">✈️ Transportation</button><button id="tabEstates" onclick="switchMainTab('estates')">⌂ Calvin &amp; Co. Short Stays</button><button id="tabHomeSearch" onclick="switchMainTab('homeSearch')">⌂ Calvin &amp; Co. Home Search</button><button id="tabSocial" onclick="switchMainTab('social')">✦ Calvin &amp; Co. Social Studio</button><button id="tabShopping" onclick="switchMainTab('shopping')">🛍️ Shopping Center</button><button id="tabSportsArena" onclick="switchMainTab('sportsArena')">🏟️ Calvin &amp; Co. Sports Center</button><button id="tabBettingTable" onclick="switchMainTab('bettingTable')">◈ Calvin &amp; Co. Betting Table</button><button id="tabMarkets" onclick="switchMainTab('markets')">📈 Market Intelligence</button><button id="tabExecutive" onclick="switchMainTab('executive')">◈ Executive Brief</button><button id="tabBanking" onclick="switchMainTab('banking')">◈ Calvin &amp; Co. Banking</button><button id="tabAccount" onclick="switchMainTab('account')">👤 Member Account</button><button id="tabAI" onclick="switchMainTab('ai')">✦ Calvin &amp; Co. AI Assistant</button></nav><section aria-label="Calvin &amp; Co. Search engine" class="hidden" id="searchEngineTab"><div class="cc-search-shell"><div class="cc-search-topline"><span class="cc-search-live-dot"></span> CALVIN &amp; CO. INTELLIGENCE <span class="cc-search-topline-rule"></span><span>WEB DISCOVERY</span></div><header class="cc-search-hero"><div class="cc-search-monogram">C<span>&amp;</span>C</div><div class="cc-search-eyebrow">A CLEARER WAY TO EXPLORE WHAT'S OUT THERE</div><h1>Calvin &amp; Co. <em>Search Engine</em></h1><p>Explore the web. Find answers. Discover what matters.</p></header><form class="cc-search-form" id="ccSearchForm" role="search"><label class="cc-search-label" for="ccSearchQuery">WHAT ARE YOU LOOKING FOR?</label><div class="cc-search-inputrow"><span aria-hidden="true" class="cc-search-glass">⌕</span><input autocomplete="off" id="ccSearchQuery" placeholder="What would you like to search for?" required="" type="search"/></div><div class="cc-search-controlrow"><div class="cc-search-options"><label for="ccSearchProvider">SEARCH SERVICE</label><select id="ccSearchProvider"><option value="google">Google</option><option value="bing">Microsoft Bing</option><option value="yahoo">Yahoo</option><option value="duckduckgo">DuckDuckGo</option></select></div><div class="cc-search-options cc-browser-options"><label for="ccBrowserChoice">BROWSER</label><select id="ccBrowserChoice"><option value="safari">Apple Safari</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="firefox">Mozilla Firefox</option></select></div><button class="cc-search-submit" type="submit">SEARCH <span aria-hidden="true">↗</span></button></div><p class="cc-search-browser-note">Your search opens in a separate window using your device's current browser. The browser choice is a preference; websites cannot force a search to launch in another installed browser.</p></form><div class="cc-search-shortcuts"><div class="cc-search-section-label">EXPLORE POPULAR DESTINATIONS</div><div class="cc-search-chiprow"><button data-query="latest technology news" type="button">Technology</button><button data-query="world news today" type="button">World news</button><button data-query="weather forecast" type="button">Weather</button><button data-query="travel inspiration destinations" type="button">Travel</button><button data-query="science discoveries" type="button">Science</button><button data-query="business and finance news" type="button">Business</button></div></div><div class="cc-search-footer"><span>PRIVATE BY DESIGN</span><span>POWERED BY YOUR CHOSEN SEARCH PROVIDER</span><span>CALVIN &amp; CO. CENTRAL</span></div></div></section><section aria-label="Calvin &amp; Co. Travel and Transportation Concierge" class="hidden" id="transportationTab"><style>
 #transportationTab{--tc-gold:#d9c18b;--tc-ivory:#f4f0e6;--tc-muted:#a9afa8;color:var(--tc-ivory);padding:26px clamp(14px,3vw,42px) 60px;background:radial-gradient(ellipse at 50% -8%,rgba(184,151,87,.18),transparent 43%),linear-gradient(145deg,#070b0a,#101714 48%,#080c0b);min-height:78vh}
 #transportationTab *{box-sizing:border-box}.tc-shell{max-width:1420px;margin:auto}.tc-topline{display:flex;align-items:center;gap:12px;color:var(--tc-gold);font-size:10px;letter-spacing:.23em;font-weight:700;border-bottom:1px solid #d9c18b40;padding-bottom:14px}.tc-topline i{height:1px;background:linear-gradient(90deg,var(--tc-gold),transparent);flex:1}
