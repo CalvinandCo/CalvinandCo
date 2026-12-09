@@ -7287,7 +7287,158 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
  function openConcierge(provider,url,details){
   const w=window.open('about:blank','CalvinCoEstates'+provider.replace(/[^a-z0-9]/gi,''),'popup=yes,width=1180,height=850,resizable=yes,scrollbars=yes');if(!w){alert('Please allow pop-ups for Calvin & Co. Central.');return;}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  w.document.open();w.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(provider)+' | Calvin &amp; Co. Estates</title><style>body{margin:0;background:#09110d;color:#f4efe4;font:14px Arial;padding:28px}.shell{max-width:720px;margin:5vh auto;border:1px solid #d8c18e66;border-radius:16px;padding:28px;background:linear-gradient(145deg,#1b2920,#09100c)}.eyebrow{font-size:10px;letter-spacing:.23em;color:#d8c18e}h1{font:400 32px Georgia,serif}.brief{white-space:pre-line;background:#080e0b;border:1px solid #d8c18e44;border-radius:9px;padding:16px;line-height:1.8;color:#e9e4d8}p{color:#c0c8bd;line-height:1.7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button,a{border:0;border-radius:6px;padding:13px 16px;background:#dcc995;color:#161a14;font-weight:700;text-decoration:none;cursor:pointer}.note{font-size:11px;color:#aab4a8}</style></head><body><main class="shell"><div class="eyebrow">CALVIN &amp; CO. SHORT STAYS · PRIVATE CONCIERGE</div><h1>'+esc(provider)+'</h1><p>Your search brief is ready. The provider controls its own inventory, availability, pricing, and booking flow.</p><div class="brief" id="brief">'+esc(details)+'</div><div class="actions"><button id="copy">COPY SEARCH DETAILS</button><a href="'+esc(url)+'" target="_self" rel="noopener">CONTINUE TO '+esc(provider.toUpperCase())+' ↗</a></div><p class="note">Some platforms do not expose a public prefilled booking link. Confirm your details and final price on the provider site.</p></main><script>document.getElementById("copy").onclick=()=>navigator.clipboard?.writeText(document.getElementById("brief").innerText).then(()=>document.getElementById("copy").textContent="COPIED").catch(()=>alert("Select and copy the search details above."));<\/script>\n</body></html>');w.document.close();
+  w.document.open();w.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(provider)+' | Calvin &amp; Co. Estates</title><style>body{margin:0;background:#09110d;color:#f4efe4;font:14px Arial;padding:28px}.shell{max-width:720px;margin:5vh auto;border:1px solid #d8c18e66;border-radius:16px;padding:28px;background:linear-gradient(145deg,#1b2920,#09100c)}.eyebrow{font-size:10px;letter-spacing:.23em;color:#d8c18e}h1{font:400 32px Georgia,serif}.brief{white-space:pre-line;background:#080e0b;border:1px solid #d8c18e44;border-radius:9px;padding:16px;line-height:1.8;color:#e9e4d8}p{color:#c0c8bd;line-height:1.7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button,a{border:0;border-radius:6px;padding:13px 16px;background:#dcc995;color:#161a14;font-weight:700;text-decoration:none;cursor:pointer}.note{font-size:11px;color:#aab4a8}</style></head><body><main class="shell"><div class="eyebrow">CALVIN &amp; CO. SHORT STAYS · PRIVATE CONCIERGE</div><h1>'+esc(provider)+'</h1><p>Your search brief is ready. The provider controls its own inventory, availability, pricing, and booking flow.</p><div class="brief" id="brief">'+esc(details)+'</div><div class="actions"><button id="copy">COPY SEARCH DETAILS</button><a href="'+esc(url)+'" target="_self" rel="noopener">CONTINUE TO '+esc(provider.toUpperCase())+' ↗</a></div><p class="note">Some platforms do not expose a public prefilled booking link. Confirm your details and final price on the provider site.</p></main><script>document.getElementById("copy").onclick=()=>navigator.clipboard?.writeText(document.getElementById("brief").innerText).then(()=>document.getElementById("copy").textContent="COPIED").catch(()=>alert("Select and copy the search details above."));<\/script>\n
+<style id="cc-radio-artwork-centered-rgb-rings">
+/* Artwork is the centerpiece: contained by the orbital arcs on desktop and mobile. */
+#musicDock .cc-radio-visual{
+  width:100%!important;
+  max-width:430px!important;
+  min-width:0!important;
+  height:252px!important;
+  min-height:252px!important;
+  margin:0 auto!important;
+  overflow:hidden!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit,
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  display:block!important;
+  visibility:visible!important;
+  left:50%!important;
+  top:44%!important;
+  width:min(78%,290px)!important;
+  height:126px!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  z-index:1!important;
+  opacity:.92!important;
+  pointer-events:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit{
+  border:1.5px solid rgba(42,222,235,.78)!important;
+  box-shadow:0 0 9px rgba(0,220,255,.38),0 0 22px rgba(0,220,255,.22),inset 0 0 15px rgba(0,220,255,.08)!important;
+  animation:ccArtworkOrbitA 12s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  border:1.5px solid rgba(255,190,35,.82)!important;
+  box-shadow:0 0 9px rgba(255,176,0,.4),0 0 23px rgba(255,176,0,.22),inset 0 0 15px rgba(255,176,0,.08)!important;
+  animation:ccArtworkOrbitB 15s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  left:50%!important;
+  top:44%!important;
+  width:clamp(118px,34%,154px)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  z-index:3!important;
+  transform:translate(-50%,-50%)!important;
+  filter:saturate(1.2) contrast(1.08)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 14px rgba(50,235,255,.35),0 0 30px rgba(255,190,35,.25)!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;opacity:1!important;
+  filter:none!important;transform:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-core{z-index:2!important}
+#musicDock .cc-radio-visual .cc-radio-wave{
+  z-index:5!important;top:84%!important;gap:4px!important;
+  filter:drop-shadow(0 0 7px rgba(0,230,255,.7)) drop-shadow(0 0 12px rgba(255,0,180,.45))!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i{
+  width:3px!important;min-height:5px!important;
+  background:linear-gradient(180deg,#ff4bd8 0%,#8d5bff 28%,#20e7ff 58%,#62ff9c 78%,#ffd34e 100%)!important;
+  box-shadow:0 0 7px #22eaff,0 0 14px rgba(255,50,210,.62)!important;
+  animation:ccArtworkRgbBars .62s ease-in-out infinite alternate!important;
+  transform-origin:center!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(3n){animation-duration:.43s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(4n){animation-duration:.78s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(5n){animation-duration:.54s!important}
+#musicDock .cc-radio-visual.is-playing .cc-radio-holo{
+  opacity:1!important;transform:translate(-50%,-50%) scale(1.02)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 18px rgba(0,235,255,.55),0 0 38px rgba(255,0,190,.3),0 0 54px rgba(255,195,40,.22)!important;
+}
+#musicDock .cc-radio-visual.is-playing .cc-radio-wave i{
+  animation-play-state:running!important;filter:brightness(1.45) saturate(1.45)!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-wave i{
+  animation-play-state:paused!important;opacity:.48!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-holo{opacity:.72!important}
+#musicDock .cc-radio-visual .cc-radio-visual-caption{
+  top:96%!important;left:50%!important;transform:translateX(-50%)!important;
+  width:100%!important;white-space:normal!important;text-align:center!important;
+  font-size:clamp(7px,1.2vw,9px)!important;letter-spacing:.16em!important;
+}
+@keyframes ccArtworkOrbitA{to{transform:translate(-50%,-50%) rotate(335deg)}}
+@keyframes ccArtworkOrbitB{to{transform:translate(-50%,-50%) rotate(-335deg)}}
+@keyframes ccArtworkRgbBars{
+  0%{transform:scaleY(.22);opacity:.68}
+  45%{transform:scaleY(1);opacity:1}
+  100%{transform:scaleY(.42);opacity:.82}
+}
+@media(max-width:760px){
+  #musicDock .cc-radio-visual{
+    width:100%!important;max-width:350px!important;
+    height:218px!important;min-height:218px!important;
+    margin:0 auto!important;overflow:hidden!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{
+    display:block!important;visibility:visible!important;opacity:.96!important;
+    width:min(82%,278px)!important;height:112px!important;top:45%!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-holo{
+    width:clamp(112px,38vw,138px)!important;
+    top:45%!important;z-index:3!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-wave{top:84%!important}
+  #musicDock .cc-radio-visual .cc-radio-visual-caption{top:96%!important}
+}
+@media(max-width:390px){
+  #musicDock .cc-radio-visual{height:204px!important;min-height:204px!important}
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{width:84%!important;height:102px!important}
+  #musicDock .cc-radio-visual .cc-radio-holo{width:116px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two,
+  #musicDock .cc-radio-visual .cc-radio-wave i{animation:none!important}
+}
+</style>
+
+
+<style id="cc-radio-youtube-video-only">
+/* YouTube's own video is the artwork: do not stack duplicate artwork or metadata above it. */
+#musicDock.youtube-active .cc-radio-visual,
+#musicDock.youtube-active .cc-radio-visual-caption,
+#musicDock.youtube-active #musicHelp,
+#musicDock.youtube-active .cc-radio-player-stage,
+#musicDock.youtube-active .music-player-title{
+  display:none!important;
+}
+#musicDock.youtube-active .cc-radio-header{
+  display:none!important;
+}
+#musicDock.youtube-active #musicPlayerWrap{
+  margin-top:0!important;padding-top:0!important;
+}
+#musicDock.youtube-active #musicFrame{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:0!important;border:0!important;border-radius:12px!important;
+}
+</style>
+
+</body></html>');w.document.close();
  }
  root.querySelectorAll('[data-eg-url]').forEach(b=>b.addEventListener('click',()=>{const details=brief();if(!details)return;const searchUrl=buildProviderSearchUrl(b.dataset.egName)||b.dataset.egUrl;openConcierge(b.dataset.egName,searchUrl,details);}));
 })();
@@ -8200,7 +8351,7 @@ function ccRadioCreateYT(){
 function loadMusicLink(){
  const input=$("musicLink"),raw=input?input.value:"",parsed=musicEmbedFromLink(raw);
  if(!parsed){musicMessage("That link isn't recognized. Paste a Spotify, Apple Music or YouTube song/video/playlist share link and try again.");return;}
- if(ccRadioYT&&ccRadioYT.destroy){try{ccRadioYT.destroy();}catch(e){}ccRadioYT=null;}ccRadioCurrent=parsed;ccRadioSetState("standby","CONNECTING PLAYER • STANDBY");ccRadioSetArtwork("");
+ if(ccRadioYT&&ccRadioYT.destroy){try{ccRadioYT.destroy();}catch(e){}ccRadioYT=null;}ccRadioCurrent=parsed;const radioDock=$("musicDock");if(radioDock)radioDock.classList.toggle("youtube-active",parsed.service==="youtube");ccRadioSetState("standby","CONNECTING PLAYER • STANDBY");ccRadioSetArtwork("");
  const frame=$("musicFrame"),wrap=$("musicPlayerWrap");frame.removeAttribute("sandbox");
  if(parsed.service==="apple"){frame.setAttribute("allow","autoplay *; encrypted-media *; fullscreen *; clipboard-write");frame.style.height="450px";}
  else if(parsed.service==="youtube"){frame.setAttribute("allow","autoplay; encrypted-media; picture-in-picture; fullscreen");frame.style.height="315px";}
@@ -8214,7 +8365,7 @@ function loadMusicLink(){
 }
 function clearMusicPlayer(){
  if(ccRadioYT&&ccRadioYT.destroy){try{ccRadioYT.destroy();}catch(e){}ccRadioYT=null;}
- const frame=$("musicFrame");frame.src="about:blank";$("musicPlayerWrap").classList.add("hidden");ccRadioCurrent=null;ccRadioSetArtwork("");ccRadioSetState("standby","PERSONAL AUDIO • STANDBY");
+ const frame=$("musicFrame");frame.src="about:blank";$("musicPlayerWrap").classList.add("hidden");const radioDock=$("musicDock");if(radioDock)radioDock.classList.remove("youtube-active");ccRadioCurrent=null;ccRadioSetArtwork("");ccRadioSetState("standby","PERSONAL AUDIO • STANDBY");
 }
 function initMusicPlayer(){selectedMusicService="spotify";ccRadioSetState("standby","PERSONAL AUDIO • STANDBY");musicMessage("Choose Spotify, Apple Music or YouTube, sign in in a new tab, or paste a song or playlist link.")}
 function setMusicMode(m){/* Music continues independently while switching arcade games. */}
@@ -14746,7 +14897,158 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   <a class="choice" href="${app}"><span><strong>OPEN THE APP</strong><small>CONTINUE TO THE iOS APP STORE</small></span><span class="arrow">↗︎</span></a>
   <a class="choice secondary" href="${website}"><span><strong>VISIT OFFICIAL WEBSITE</strong><small>GO DIRECTLY TO ${providerName.toUpperCase()} ONLINE</small></span><span class="arrow">↗︎</span></a>
   <div class="foot">CALVIN &amp; CO. · YOUR ENTIRE WORLD | ALL WITHIN REACH<br>App availability and compatibility may vary by region and device.</div>
-  </main></body></html>`);
+  </main>
+<style id="cc-radio-artwork-centered-rgb-rings">
+/* Artwork is the centerpiece: contained by the orbital arcs on desktop and mobile. */
+#musicDock .cc-radio-visual{
+  width:100%!important;
+  max-width:430px!important;
+  min-width:0!important;
+  height:252px!important;
+  min-height:252px!important;
+  margin:0 auto!important;
+  overflow:hidden!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit,
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  display:block!important;
+  visibility:visible!important;
+  left:50%!important;
+  top:44%!important;
+  width:min(78%,290px)!important;
+  height:126px!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  z-index:1!important;
+  opacity:.92!important;
+  pointer-events:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit{
+  border:1.5px solid rgba(42,222,235,.78)!important;
+  box-shadow:0 0 9px rgba(0,220,255,.38),0 0 22px rgba(0,220,255,.22),inset 0 0 15px rgba(0,220,255,.08)!important;
+  animation:ccArtworkOrbitA 12s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  border:1.5px solid rgba(255,190,35,.82)!important;
+  box-shadow:0 0 9px rgba(255,176,0,.4),0 0 23px rgba(255,176,0,.22),inset 0 0 15px rgba(255,176,0,.08)!important;
+  animation:ccArtworkOrbitB 15s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  left:50%!important;
+  top:44%!important;
+  width:clamp(118px,34%,154px)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  z-index:3!important;
+  transform:translate(-50%,-50%)!important;
+  filter:saturate(1.2) contrast(1.08)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 14px rgba(50,235,255,.35),0 0 30px rgba(255,190,35,.25)!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;opacity:1!important;
+  filter:none!important;transform:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-core{z-index:2!important}
+#musicDock .cc-radio-visual .cc-radio-wave{
+  z-index:5!important;top:84%!important;gap:4px!important;
+  filter:drop-shadow(0 0 7px rgba(0,230,255,.7)) drop-shadow(0 0 12px rgba(255,0,180,.45))!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i{
+  width:3px!important;min-height:5px!important;
+  background:linear-gradient(180deg,#ff4bd8 0%,#8d5bff 28%,#20e7ff 58%,#62ff9c 78%,#ffd34e 100%)!important;
+  box-shadow:0 0 7px #22eaff,0 0 14px rgba(255,50,210,.62)!important;
+  animation:ccArtworkRgbBars .62s ease-in-out infinite alternate!important;
+  transform-origin:center!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(3n){animation-duration:.43s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(4n){animation-duration:.78s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(5n){animation-duration:.54s!important}
+#musicDock .cc-radio-visual.is-playing .cc-radio-holo{
+  opacity:1!important;transform:translate(-50%,-50%) scale(1.02)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 18px rgba(0,235,255,.55),0 0 38px rgba(255,0,190,.3),0 0 54px rgba(255,195,40,.22)!important;
+}
+#musicDock .cc-radio-visual.is-playing .cc-radio-wave i{
+  animation-play-state:running!important;filter:brightness(1.45) saturate(1.45)!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-wave i{
+  animation-play-state:paused!important;opacity:.48!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-holo{opacity:.72!important}
+#musicDock .cc-radio-visual .cc-radio-visual-caption{
+  top:96%!important;left:50%!important;transform:translateX(-50%)!important;
+  width:100%!important;white-space:normal!important;text-align:center!important;
+  font-size:clamp(7px,1.2vw,9px)!important;letter-spacing:.16em!important;
+}
+@keyframes ccArtworkOrbitA{to{transform:translate(-50%,-50%) rotate(335deg)}}
+@keyframes ccArtworkOrbitB{to{transform:translate(-50%,-50%) rotate(-335deg)}}
+@keyframes ccArtworkRgbBars{
+  0%{transform:scaleY(.22);opacity:.68}
+  45%{transform:scaleY(1);opacity:1}
+  100%{transform:scaleY(.42);opacity:.82}
+}
+@media(max-width:760px){
+  #musicDock .cc-radio-visual{
+    width:100%!important;max-width:350px!important;
+    height:218px!important;min-height:218px!important;
+    margin:0 auto!important;overflow:hidden!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{
+    display:block!important;visibility:visible!important;opacity:.96!important;
+    width:min(82%,278px)!important;height:112px!important;top:45%!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-holo{
+    width:clamp(112px,38vw,138px)!important;
+    top:45%!important;z-index:3!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-wave{top:84%!important}
+  #musicDock .cc-radio-visual .cc-radio-visual-caption{top:96%!important}
+}
+@media(max-width:390px){
+  #musicDock .cc-radio-visual{height:204px!important;min-height:204px!important}
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{width:84%!important;height:102px!important}
+  #musicDock .cc-radio-visual .cc-radio-holo{width:116px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two,
+  #musicDock .cc-radio-visual .cc-radio-wave i{animation:none!important}
+}
+</style>
+
+
+<style id="cc-radio-youtube-video-only">
+/* YouTube's own video is the artwork: do not stack duplicate artwork or metadata above it. */
+#musicDock.youtube-active .cc-radio-visual,
+#musicDock.youtube-active .cc-radio-visual-caption,
+#musicDock.youtube-active #musicHelp,
+#musicDock.youtube-active .cc-radio-player-stage,
+#musicDock.youtube-active .music-player-title{
+  display:none!important;
+}
+#musicDock.youtube-active .cc-radio-header{
+  display:none!important;
+}
+#musicDock.youtube-active #musicPlayerWrap{
+  margin-top:0!important;padding-top:0!important;
+}
+#musicDock.youtube-active #musicFrame{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:0!important;border:0!important;border-radius:12px!important;
+}
+</style>
+
+</body></html>`);
   w.document.close();w.focus();
  }
  function doSearch(url,msg){
@@ -14791,6 +15093,157 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   border-radius:0!important;
 }
 </style>
+
+<style id="cc-radio-artwork-centered-rgb-rings">
+/* Artwork is the centerpiece: contained by the orbital arcs on desktop and mobile. */
+#musicDock .cc-radio-visual{
+  width:100%!important;
+  max-width:430px!important;
+  min-width:0!important;
+  height:252px!important;
+  min-height:252px!important;
+  margin:0 auto!important;
+  overflow:hidden!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit,
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  display:block!important;
+  visibility:visible!important;
+  left:50%!important;
+  top:44%!important;
+  width:min(78%,290px)!important;
+  height:126px!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  z-index:1!important;
+  opacity:.92!important;
+  pointer-events:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit{
+  border:1.5px solid rgba(42,222,235,.78)!important;
+  box-shadow:0 0 9px rgba(0,220,255,.38),0 0 22px rgba(0,220,255,.22),inset 0 0 15px rgba(0,220,255,.08)!important;
+  animation:ccArtworkOrbitA 12s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  border:1.5px solid rgba(255,190,35,.82)!important;
+  box-shadow:0 0 9px rgba(255,176,0,.4),0 0 23px rgba(255,176,0,.22),inset 0 0 15px rgba(255,176,0,.08)!important;
+  animation:ccArtworkOrbitB 15s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  left:50%!important;
+  top:44%!important;
+  width:clamp(118px,34%,154px)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  z-index:3!important;
+  transform:translate(-50%,-50%)!important;
+  filter:saturate(1.2) contrast(1.08)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 14px rgba(50,235,255,.35),0 0 30px rgba(255,190,35,.25)!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;opacity:1!important;
+  filter:none!important;transform:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-core{z-index:2!important}
+#musicDock .cc-radio-visual .cc-radio-wave{
+  z-index:5!important;top:84%!important;gap:4px!important;
+  filter:drop-shadow(0 0 7px rgba(0,230,255,.7)) drop-shadow(0 0 12px rgba(255,0,180,.45))!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i{
+  width:3px!important;min-height:5px!important;
+  background:linear-gradient(180deg,#ff4bd8 0%,#8d5bff 28%,#20e7ff 58%,#62ff9c 78%,#ffd34e 100%)!important;
+  box-shadow:0 0 7px #22eaff,0 0 14px rgba(255,50,210,.62)!important;
+  animation:ccArtworkRgbBars .62s ease-in-out infinite alternate!important;
+  transform-origin:center!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(3n){animation-duration:.43s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(4n){animation-duration:.78s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(5n){animation-duration:.54s!important}
+#musicDock .cc-radio-visual.is-playing .cc-radio-holo{
+  opacity:1!important;transform:translate(-50%,-50%) scale(1.02)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 18px rgba(0,235,255,.55),0 0 38px rgba(255,0,190,.3),0 0 54px rgba(255,195,40,.22)!important;
+}
+#musicDock .cc-radio-visual.is-playing .cc-radio-wave i{
+  animation-play-state:running!important;filter:brightness(1.45) saturate(1.45)!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-wave i{
+  animation-play-state:paused!important;opacity:.48!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-holo{opacity:.72!important}
+#musicDock .cc-radio-visual .cc-radio-visual-caption{
+  top:96%!important;left:50%!important;transform:translateX(-50%)!important;
+  width:100%!important;white-space:normal!important;text-align:center!important;
+  font-size:clamp(7px,1.2vw,9px)!important;letter-spacing:.16em!important;
+}
+@keyframes ccArtworkOrbitA{to{transform:translate(-50%,-50%) rotate(335deg)}}
+@keyframes ccArtworkOrbitB{to{transform:translate(-50%,-50%) rotate(-335deg)}}
+@keyframes ccArtworkRgbBars{
+  0%{transform:scaleY(.22);opacity:.68}
+  45%{transform:scaleY(1);opacity:1}
+  100%{transform:scaleY(.42);opacity:.82}
+}
+@media(max-width:760px){
+  #musicDock .cc-radio-visual{
+    width:100%!important;max-width:350px!important;
+    height:218px!important;min-height:218px!important;
+    margin:0 auto!important;overflow:hidden!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{
+    display:block!important;visibility:visible!important;opacity:.96!important;
+    width:min(82%,278px)!important;height:112px!important;top:45%!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-holo{
+    width:clamp(112px,38vw,138px)!important;
+    top:45%!important;z-index:3!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-wave{top:84%!important}
+  #musicDock .cc-radio-visual .cc-radio-visual-caption{top:96%!important}
+}
+@media(max-width:390px){
+  #musicDock .cc-radio-visual{height:204px!important;min-height:204px!important}
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{width:84%!important;height:102px!important}
+  #musicDock .cc-radio-visual .cc-radio-holo{width:116px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two,
+  #musicDock .cc-radio-visual .cc-radio-wave i{animation:none!important}
+}
+</style>
+
+
+<style id="cc-radio-youtube-video-only">
+/* YouTube's own video is the artwork: do not stack duplicate artwork or metadata above it. */
+#musicDock.youtube-active .cc-radio-visual,
+#musicDock.youtube-active .cc-radio-visual-caption,
+#musicDock.youtube-active #musicHelp,
+#musicDock.youtube-active .cc-radio-player-stage,
+#musicDock.youtube-active .music-player-title{
+  display:none!important;
+}
+#musicDock.youtube-active .cc-radio-header{
+  display:none!important;
+}
+#musicDock.youtube-active #musicPlayerWrap{
+  margin-top:0!important;padding-top:0!important;
+}
+#musicDock.youtube-active #musicFrame{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:0!important;border:0!important;border-radius:12px!important;
+}
+</style>
+
 </body></html>`);
   w.document.close();w.focus();
  }
@@ -14938,6 +15391,157 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   border-radius:0!important;
 }
 </style>
+
+<style id="cc-radio-artwork-centered-rgb-rings">
+/* Artwork is the centerpiece: contained by the orbital arcs on desktop and mobile. */
+#musicDock .cc-radio-visual{
+  width:100%!important;
+  max-width:430px!important;
+  min-width:0!important;
+  height:252px!important;
+  min-height:252px!important;
+  margin:0 auto!important;
+  overflow:hidden!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit,
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  display:block!important;
+  visibility:visible!important;
+  left:50%!important;
+  top:44%!important;
+  width:min(78%,290px)!important;
+  height:126px!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  z-index:1!important;
+  opacity:.92!important;
+  pointer-events:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit{
+  border:1.5px solid rgba(42,222,235,.78)!important;
+  box-shadow:0 0 9px rgba(0,220,255,.38),0 0 22px rgba(0,220,255,.22),inset 0 0 15px rgba(0,220,255,.08)!important;
+  animation:ccArtworkOrbitA 12s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  border:1.5px solid rgba(255,190,35,.82)!important;
+  box-shadow:0 0 9px rgba(255,176,0,.4),0 0 23px rgba(255,176,0,.22),inset 0 0 15px rgba(255,176,0,.08)!important;
+  animation:ccArtworkOrbitB 15s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  left:50%!important;
+  top:44%!important;
+  width:clamp(118px,34%,154px)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  z-index:3!important;
+  transform:translate(-50%,-50%)!important;
+  filter:saturate(1.2) contrast(1.08)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 14px rgba(50,235,255,.35),0 0 30px rgba(255,190,35,.25)!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;opacity:1!important;
+  filter:none!important;transform:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-core{z-index:2!important}
+#musicDock .cc-radio-visual .cc-radio-wave{
+  z-index:5!important;top:84%!important;gap:4px!important;
+  filter:drop-shadow(0 0 7px rgba(0,230,255,.7)) drop-shadow(0 0 12px rgba(255,0,180,.45))!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i{
+  width:3px!important;min-height:5px!important;
+  background:linear-gradient(180deg,#ff4bd8 0%,#8d5bff 28%,#20e7ff 58%,#62ff9c 78%,#ffd34e 100%)!important;
+  box-shadow:0 0 7px #22eaff,0 0 14px rgba(255,50,210,.62)!important;
+  animation:ccArtworkRgbBars .62s ease-in-out infinite alternate!important;
+  transform-origin:center!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(3n){animation-duration:.43s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(4n){animation-duration:.78s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(5n){animation-duration:.54s!important}
+#musicDock .cc-radio-visual.is-playing .cc-radio-holo{
+  opacity:1!important;transform:translate(-50%,-50%) scale(1.02)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 18px rgba(0,235,255,.55),0 0 38px rgba(255,0,190,.3),0 0 54px rgba(255,195,40,.22)!important;
+}
+#musicDock .cc-radio-visual.is-playing .cc-radio-wave i{
+  animation-play-state:running!important;filter:brightness(1.45) saturate(1.45)!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-wave i{
+  animation-play-state:paused!important;opacity:.48!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-holo{opacity:.72!important}
+#musicDock .cc-radio-visual .cc-radio-visual-caption{
+  top:96%!important;left:50%!important;transform:translateX(-50%)!important;
+  width:100%!important;white-space:normal!important;text-align:center!important;
+  font-size:clamp(7px,1.2vw,9px)!important;letter-spacing:.16em!important;
+}
+@keyframes ccArtworkOrbitA{to{transform:translate(-50%,-50%) rotate(335deg)}}
+@keyframes ccArtworkOrbitB{to{transform:translate(-50%,-50%) rotate(-335deg)}}
+@keyframes ccArtworkRgbBars{
+  0%{transform:scaleY(.22);opacity:.68}
+  45%{transform:scaleY(1);opacity:1}
+  100%{transform:scaleY(.42);opacity:.82}
+}
+@media(max-width:760px){
+  #musicDock .cc-radio-visual{
+    width:100%!important;max-width:350px!important;
+    height:218px!important;min-height:218px!important;
+    margin:0 auto!important;overflow:hidden!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{
+    display:block!important;visibility:visible!important;opacity:.96!important;
+    width:min(82%,278px)!important;height:112px!important;top:45%!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-holo{
+    width:clamp(112px,38vw,138px)!important;
+    top:45%!important;z-index:3!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-wave{top:84%!important}
+  #musicDock .cc-radio-visual .cc-radio-visual-caption{top:96%!important}
+}
+@media(max-width:390px){
+  #musicDock .cc-radio-visual{height:204px!important;min-height:204px!important}
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{width:84%!important;height:102px!important}
+  #musicDock .cc-radio-visual .cc-radio-holo{width:116px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two,
+  #musicDock .cc-radio-visual .cc-radio-wave i{animation:none!important}
+}
+</style>
+
+
+<style id="cc-radio-youtube-video-only">
+/* YouTube's own video is the artwork: do not stack duplicate artwork or metadata above it. */
+#musicDock.youtube-active .cc-radio-visual,
+#musicDock.youtube-active .cc-radio-visual-caption,
+#musicDock.youtube-active #musicHelp,
+#musicDock.youtube-active .cc-radio-player-stage,
+#musicDock.youtube-active .music-player-title{
+  display:none!important;
+}
+#musicDock.youtube-active .cc-radio-header{
+  display:none!important;
+}
+#musicDock.youtube-active #musicPlayerWrap{
+  margin-top:0!important;padding-top:0!important;
+}
+#musicDock.youtube-active #musicFrame{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:0!important;border:0!important;border-radius:12px!important;
+}
+</style>
+
 </body></html>`);
   w.document.close();w.focus();
  }
@@ -15279,7 +15883,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 
  const $=id=>document.getElementById(id);
  const form=$('ccmt-nearby-form');
- const input=$('ccmt-nearby-query');
+ const input=$('ccmt-nearby-area');
  const gps=$('ccmt-nearby-gps');
  const status=$('ccmt-nearby-status');
  if(!form||!input||!gps||!status)return;
@@ -15322,7 +15926,158 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    .state{margin:18px 0;padding:22px;text-align:center;border:1px solid #bda36d66;background:#111a14;color:#c9c4b5;line-height:1.7}
    .footer{text-align:center;color:#898c7e;font-size:9px;letter-spacing:.16em;line-height:1.8;margin:30px 0 8px}
    @media(max-width:520px){body{padding:18px 13px}.place{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:13px}.rank{width:30px;height:30px;font-size:14px}.distance{grid-column:2;text-align:left;font-size:12px}.name{font-size:17px}.summary{font-size:10px}}
-   </style></head><body><main class="shell"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">DISCOVER NEAR YOU</div><h1>Nearby cinemas &amp; drive-ins</h1><p class="sub" id="intro">Finding movie theaters within 50 miles of your location, ordered by distance.</p><div class="summary" id="summary"><span>50-MILE SEARCH RADIUS</span><span>NEAREST FIRST</span></div><div class="state" id="state" role="status" aria-live="polite">Preparing your nearby cinema list…</div><div class="list" id="list"></div><div class="footer">CALVIN &amp; CO. · YOUR ENTIRE WORLD | ALL WITHIN REACH</div></main></body></html>`);
+   </style></head><body><main class="shell"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">DISCOVER NEAR YOU</div><h1>Nearby cinemas &amp; drive-ins</h1><p class="sub" id="intro">Finding movie theaters within 50 miles of your location, ordered by distance.</p><div class="summary" id="summary"><span>50-MILE SEARCH RADIUS</span><span>NEAREST FIRST</span></div><div class="state" id="state" role="status" aria-live="polite">Preparing your nearby cinema list…</div><div class="list" id="list"></div><div class="footer">CALVIN &amp; CO. · YOUR ENTIRE WORLD | ALL WITHIN REACH</div></main>
+<style id="cc-radio-artwork-centered-rgb-rings">
+/* Artwork is the centerpiece: contained by the orbital arcs on desktop and mobile. */
+#musicDock .cc-radio-visual{
+  width:100%!important;
+  max-width:430px!important;
+  min-width:0!important;
+  height:252px!important;
+  min-height:252px!important;
+  margin:0 auto!important;
+  overflow:hidden!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit,
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  display:block!important;
+  visibility:visible!important;
+  left:50%!important;
+  top:44%!important;
+  width:min(78%,290px)!important;
+  height:126px!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  z-index:1!important;
+  opacity:.92!important;
+  pointer-events:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit{
+  border:1.5px solid rgba(42,222,235,.78)!important;
+  box-shadow:0 0 9px rgba(0,220,255,.38),0 0 22px rgba(0,220,255,.22),inset 0 0 15px rgba(0,220,255,.08)!important;
+  animation:ccArtworkOrbitA 12s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  border:1.5px solid rgba(255,190,35,.82)!important;
+  box-shadow:0 0 9px rgba(255,176,0,.4),0 0 23px rgba(255,176,0,.22),inset 0 0 15px rgba(255,176,0,.08)!important;
+  animation:ccArtworkOrbitB 15s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  left:50%!important;
+  top:44%!important;
+  width:clamp(118px,34%,154px)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  z-index:3!important;
+  transform:translate(-50%,-50%)!important;
+  filter:saturate(1.2) contrast(1.08)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 14px rgba(50,235,255,.35),0 0 30px rgba(255,190,35,.25)!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;opacity:1!important;
+  filter:none!important;transform:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-core{z-index:2!important}
+#musicDock .cc-radio-visual .cc-radio-wave{
+  z-index:5!important;top:84%!important;gap:4px!important;
+  filter:drop-shadow(0 0 7px rgba(0,230,255,.7)) drop-shadow(0 0 12px rgba(255,0,180,.45))!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i{
+  width:3px!important;min-height:5px!important;
+  background:linear-gradient(180deg,#ff4bd8 0%,#8d5bff 28%,#20e7ff 58%,#62ff9c 78%,#ffd34e 100%)!important;
+  box-shadow:0 0 7px #22eaff,0 0 14px rgba(255,50,210,.62)!important;
+  animation:ccArtworkRgbBars .62s ease-in-out infinite alternate!important;
+  transform-origin:center!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(3n){animation-duration:.43s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(4n){animation-duration:.78s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(5n){animation-duration:.54s!important}
+#musicDock .cc-radio-visual.is-playing .cc-radio-holo{
+  opacity:1!important;transform:translate(-50%,-50%) scale(1.02)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 18px rgba(0,235,255,.55),0 0 38px rgba(255,0,190,.3),0 0 54px rgba(255,195,40,.22)!important;
+}
+#musicDock .cc-radio-visual.is-playing .cc-radio-wave i{
+  animation-play-state:running!important;filter:brightness(1.45) saturate(1.45)!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-wave i{
+  animation-play-state:paused!important;opacity:.48!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-holo{opacity:.72!important}
+#musicDock .cc-radio-visual .cc-radio-visual-caption{
+  top:96%!important;left:50%!important;transform:translateX(-50%)!important;
+  width:100%!important;white-space:normal!important;text-align:center!important;
+  font-size:clamp(7px,1.2vw,9px)!important;letter-spacing:.16em!important;
+}
+@keyframes ccArtworkOrbitA{to{transform:translate(-50%,-50%) rotate(335deg)}}
+@keyframes ccArtworkOrbitB{to{transform:translate(-50%,-50%) rotate(-335deg)}}
+@keyframes ccArtworkRgbBars{
+  0%{transform:scaleY(.22);opacity:.68}
+  45%{transform:scaleY(1);opacity:1}
+  100%{transform:scaleY(.42);opacity:.82}
+}
+@media(max-width:760px){
+  #musicDock .cc-radio-visual{
+    width:100%!important;max-width:350px!important;
+    height:218px!important;min-height:218px!important;
+    margin:0 auto!important;overflow:hidden!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{
+    display:block!important;visibility:visible!important;opacity:.96!important;
+    width:min(82%,278px)!important;height:112px!important;top:45%!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-holo{
+    width:clamp(112px,38vw,138px)!important;
+    top:45%!important;z-index:3!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-wave{top:84%!important}
+  #musicDock .cc-radio-visual .cc-radio-visual-caption{top:96%!important}
+}
+@media(max-width:390px){
+  #musicDock .cc-radio-visual{height:204px!important;min-height:204px!important}
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{width:84%!important;height:102px!important}
+  #musicDock .cc-radio-visual .cc-radio-holo{width:116px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two,
+  #musicDock .cc-radio-visual .cc-radio-wave i{animation:none!important}
+}
+</style>
+
+
+<style id="cc-radio-youtube-video-only">
+/* YouTube's own video is the artwork: do not stack duplicate artwork or metadata above it. */
+#musicDock.youtube-active .cc-radio-visual,
+#musicDock.youtube-active .cc-radio-visual-caption,
+#musicDock.youtube-active #musicHelp,
+#musicDock.youtube-active .cc-radio-player-stage,
+#musicDock.youtube-active .music-player-title{
+  display:none!important;
+}
+#musicDock.youtube-active .cc-radio-header{
+  display:none!important;
+}
+#musicDock.youtube-active #musicPlayerWrap{
+  margin-top:0!important;padding-top:0!important;
+}
+#musicDock.youtube-active #musicFrame{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:0!important;border:0!important;border-radius:12px!important;
+}
+</style>
+
+</body></html>`);
    w.document.close();
    return w;
   }catch(e){pendingWindow=null;return null;}
@@ -16407,6 +17162,157 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   #musicDock .music-help{
     overflow-wrap:anywhere!important;
   }
+}
+</style>
+
+
+<style id="cc-radio-artwork-centered-rgb-rings">
+/* Artwork is the centerpiece: contained by the orbital arcs on desktop and mobile. */
+#musicDock .cc-radio-visual{
+  width:100%!important;
+  max-width:430px!important;
+  min-width:0!important;
+  height:252px!important;
+  min-height:252px!important;
+  margin:0 auto!important;
+  overflow:hidden!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit,
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  display:block!important;
+  visibility:visible!important;
+  left:50%!important;
+  top:44%!important;
+  width:min(78%,290px)!important;
+  height:126px!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  z-index:1!important;
+  opacity:.92!important;
+  pointer-events:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit{
+  border:1.5px solid rgba(42,222,235,.78)!important;
+  box-shadow:0 0 9px rgba(0,220,255,.38),0 0 22px rgba(0,220,255,.22),inset 0 0 15px rgba(0,220,255,.08)!important;
+  animation:ccArtworkOrbitA 12s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-orbit-two{
+  border:1.5px solid rgba(255,190,35,.82)!important;
+  box-shadow:0 0 9px rgba(255,176,0,.4),0 0 23px rgba(255,176,0,.22),inset 0 0 15px rgba(255,176,0,.08)!important;
+  animation:ccArtworkOrbitB 15s linear infinite!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  left:50%!important;
+  top:44%!important;
+  width:clamp(118px,34%,154px)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  opacity:1!important;
+  z-index:3!important;
+  transform:translate(-50%,-50%)!important;
+  filter:saturate(1.2) contrast(1.08)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 14px rgba(50,235,255,.35),0 0 30px rgba(255,190,35,.25)!important;
+}
+#musicDock .cc-radio-visual .cc-radio-holo img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;opacity:1!important;
+  filter:none!important;transform:none!important;
+}
+#musicDock .cc-radio-visual .cc-radio-core{z-index:2!important}
+#musicDock .cc-radio-visual .cc-radio-wave{
+  z-index:5!important;top:84%!important;gap:4px!important;
+  filter:drop-shadow(0 0 7px rgba(0,230,255,.7)) drop-shadow(0 0 12px rgba(255,0,180,.45))!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i{
+  width:3px!important;min-height:5px!important;
+  background:linear-gradient(180deg,#ff4bd8 0%,#8d5bff 28%,#20e7ff 58%,#62ff9c 78%,#ffd34e 100%)!important;
+  box-shadow:0 0 7px #22eaff,0 0 14px rgba(255,50,210,.62)!important;
+  animation:ccArtworkRgbBars .62s ease-in-out infinite alternate!important;
+  transform-origin:center!important;
+}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(3n){animation-duration:.43s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(4n){animation-duration:.78s!important}
+#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(5n){animation-duration:.54s!important}
+#musicDock .cc-radio-visual.is-playing .cc-radio-holo{
+  opacity:1!important;transform:translate(-50%,-50%) scale(1.02)!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 18px rgba(0,235,255,.55),0 0 38px rgba(255,0,190,.3),0 0 54px rgba(255,195,40,.22)!important;
+}
+#musicDock .cc-radio-visual.is-playing .cc-radio-wave i{
+  animation-play-state:running!important;filter:brightness(1.45) saturate(1.45)!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-wave i{
+  animation-play-state:paused!important;opacity:.48!important;
+}
+#musicDock .cc-radio-visual.is-paused .cc-radio-holo{opacity:.72!important}
+#musicDock .cc-radio-visual .cc-radio-visual-caption{
+  top:96%!important;left:50%!important;transform:translateX(-50%)!important;
+  width:100%!important;white-space:normal!important;text-align:center!important;
+  font-size:clamp(7px,1.2vw,9px)!important;letter-spacing:.16em!important;
+}
+@keyframes ccArtworkOrbitA{to{transform:translate(-50%,-50%) rotate(335deg)}}
+@keyframes ccArtworkOrbitB{to{transform:translate(-50%,-50%) rotate(-335deg)}}
+@keyframes ccArtworkRgbBars{
+  0%{transform:scaleY(.22);opacity:.68}
+  45%{transform:scaleY(1);opacity:1}
+  100%{transform:scaleY(.42);opacity:.82}
+}
+@media(max-width:760px){
+  #musicDock .cc-radio-visual{
+    width:100%!important;max-width:350px!important;
+    height:218px!important;min-height:218px!important;
+    margin:0 auto!important;overflow:hidden!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{
+    display:block!important;visibility:visible!important;opacity:.96!important;
+    width:min(82%,278px)!important;height:112px!important;top:45%!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-holo{
+    width:clamp(112px,38vw,138px)!important;
+    top:45%!important;z-index:3!important;
+  }
+  #musicDock .cc-radio-visual .cc-radio-wave{top:84%!important}
+  #musicDock .cc-radio-visual .cc-radio-visual-caption{top:96%!important}
+}
+@media(max-width:390px){
+  #musicDock .cc-radio-visual{height:204px!important;min-height:204px!important}
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two{width:84%!important;height:102px!important}
+  #musicDock .cc-radio-visual .cc-radio-holo{width:116px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #musicDock .cc-radio-visual .cc-radio-orbit,
+  #musicDock .cc-radio-visual .cc-radio-orbit-two,
+  #musicDock .cc-radio-visual .cc-radio-wave i{animation:none!important}
+}
+</style>
+
+
+<style id="cc-radio-youtube-video-only">
+/* YouTube's own video is the artwork: do not stack duplicate artwork or metadata above it. */
+#musicDock.youtube-active .cc-radio-visual,
+#musicDock.youtube-active .cc-radio-visual-caption,
+#musicDock.youtube-active #musicHelp,
+#musicDock.youtube-active .cc-radio-player-stage,
+#musicDock.youtube-active .music-player-title{
+  display:none!important;
+}
+#musicDock.youtube-active .cc-radio-header{
+  display:none!important;
+}
+#musicDock.youtube-active #musicPlayerWrap{
+  margin-top:0!important;padding-top:0!important;
+}
+#musicDock.youtube-active #musicFrame{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:0!important;border:0!important;border-radius:12px!important;
 }
 </style>
 
