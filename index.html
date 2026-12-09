@@ -13457,5 +13457,19 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   rotate:none!important;
   border-radius:0!important;
 }
+
+/* Mobile-only dealer live badge wording; desktop remains unchanged. */
+@media (max-width: 767px) {
+  .cc-dealer-live {
+    font-size: 0 !important;
+    letter-spacing: 0 !important;
+  }
+  .cc-dealer-live::after {
+    content: "LIVE NOW";
+    font-size: 9px;
+    letter-spacing: .17em;
+    color: #f2dfb0;
+  }
+}
 </style>
 </body></html>
