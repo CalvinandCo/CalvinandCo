@@ -12743,11 +12743,33 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   const status=$('cchwCreatorStatus');status.textContent=force?'Refreshing creator uploads…':'Gathering the latest creator uploads…';
   $('cchwCreatorsRefresh').disabled=true;
   try{
-   const res=await fetch(ROOT,{cache:'no-store'});if(!res.ok)throw Error('Creator feed returned HTTP '+res.status);
-   const data=await res.json();if(!Array.isArray(data.channels))throw Error(data.error||'The creator feed response was incomplete.');
-   payload=data;loaded=true;render();
-   const updated=data.updatedAt?new Date(data.updatedAt).toLocaleString():new Date().toLocaleTimeString();
-   status.textContent=(data.videoCount||0)+' recent videos across '+data.channelCount+' channels · Updated '+updated+'.';
+   // The Worker intentionally accepts ONE category per request.
+   // Request all five supported categories and merge their responses here.
+   const results=await Promise.allSettled(order.map(async category=>{
+    const url=ROOT+'?category='+encodeURIComponent(category);
+    const res=await fetch(url,{cache:'no-store'});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok)throw Error(category+': '+(data.error||('HTTP '+res.status)));
+    if(!Array.isArray(data.channels))throw Error(category+': incomplete creator feed response');
+    return data;
+   }));
+   const successful=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+   const failures=results.filter(r=>r.status==='rejected').map(r=>r.reason?.message||'A creator category could not load.');
+   if(!successful.length)throw Error(failures.join(' · ')||'No creator categories could be loaded.');
+   const channels=successful.flatMap(data=>data.channels||[]);
+   const videos=successful.flatMap(data=>data.videos||[]);
+   payload={
+    channels,
+    videos,
+    channelCount:channels.length,
+    videoCount:videos.length,
+    configuredChannelCount:successful.reduce((n,data)=>n+(data.configuredChannelCount||0),0),
+    updatedAt:successful.map(data=>data.updatedAt).filter(Boolean).sort().slice(-1)[0]||new Date().toISOString(),
+    errors:successful.flatMap(data=>data.errors||[])
+   };
+   loaded=true;render();
+   const updated=new Date(payload.updatedAt).toLocaleString();
+   status.textContent=videos.length+' recent videos across '+channels.length+' channels · Updated '+updated+'.'+(failures.length?' Some categories could not refresh: '+failures.join(' · '):'');
   }catch(err){status.textContent='The creator library could not refresh: '+err.message+' Please try again shortly.';if(!loaded)$('cchwCreatorCollections').innerHTML='<div class="cchw-creator-empty">The video library is temporarily unavailable. Your wellness dashboard remains available.</div>'}
   finally{$('cchwCreatorsRefresh').disabled=false}
  }
