@@ -6221,6 +6221,107 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
  #newsCoverageTab .cc247-channel-heading{margin-top:10px}
 }
 </style>
+<style id="cc247-ten-more-broadcasts">
+#newsCoverageTab .cc247-live-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:radial-gradient(ellipse at center,rgba(28,62,61,.75),rgba(2,8,10,.98) 72%);color:#c5f5f4}
+#newsCoverageTab .cc247-live-fallback-brand{font-family:Georgia,serif;font-size:clamp(24px,4vw,42px);letter-spacing:.18em;color:#e1c58f}
+#newsCoverageTab .cc247-live-fallback p{margin:0;color:#a9bdc1;font-size:clamp(12px,1.3vw,15px)}
+#newsCoverageTab .cc247-live-fallback a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 22px;border:1px solid rgba(216,184,121,.65);border-radius:5px;background:linear-gradient(120deg,#e7d19b,#b99250);color:#111;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-decoration:none}
+@media(max-width:650px){#newsCoverageTab .cc247-live-fallback{gap:9px;padding:12px}#newsCoverageTab .cc247-live-fallback a{min-height:36px;padding:0 14px;font-size:9px}}
+</style>
+
+<style id="cc247-mobile-uniform-station-layout">
+@media (max-width: 700px){
+  #newsCoverageTab .cc247-player-heading,
+  #newsCoverageTab .cc247-channel-heading{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    flex-wrap:wrap!important;
+    padding-left:12px!important;
+    padding-right:12px!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  #newsCoverageTab .cc247-player-heading>span{
+    min-width:0!important;
+    max-width:100%!important;
+    overflow-wrap:anywhere!important;
+    line-height:1.35!important;
+  }
+  #newsCoverageTab .cc247-cinema-frame{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  #newsCoverageTab .cc247-screen-top,
+  #newsCoverageTab .cc247-screen-bottom{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    padding-left:10px!important;
+    padding-right:10px!important;
+  }
+  #newsCoverageTab .cc247-screen-top span,
+  #newsCoverageTab .cc247-screen-bottom span{
+    min-width:0!important;
+    max-width:100%!important;
+    overflow-wrap:anywhere!important;
+    line-height:1.35!important;
+  }
+  #newsCoverageTab .cc247-video-wrap{
+    display:block!important;
+    position:relative!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    aspect-ratio:16/9!important;
+    height:auto!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+  #newsCoverageTab .cc247-video-wrap iframe{
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    border:0!important;
+  }
+}
+@media (max-width: 420px){
+  #newsCoverageTab .cc247-player-heading,
+  #newsCoverageTab .cc247-channel-heading{
+    gap:6px!important;
+    padding-left:9px!important;
+    padding-right:9px!important;
+    font-size:clamp(9px,2.6vw,11px)!important;
+  }
+  #newsCoverageTab .cc247-screen-top,
+  #newsCoverageTab .cc247-screen-bottom{
+    gap:5px!important;
+    padding-left:8px!important;
+    padding-right:8px!important;
+    font-size:clamp(8px,2.2vw,10px)!important;
+  }
+}
+</style>
 </head><body><header class="cc-obsidian-hero" id="ccCentralHero"><canvas aria-hidden="true" class="cc-hero-particles" id="ccHeroParticles"></canvas><div aria-hidden="true" class="cc-hero-grid"></div><div aria-hidden="true" class="cc-hero-ambient cc-hero-ambient-a"></div><div aria-hidden="true" class="cc-hero-ambient cc-hero-ambient-b"></div><div class="cc-hero-topline"><div class="cc-hero-signature"><span class="cc-signature-rule"></span><span>CALVIN <i>&amp;</i> CO.</span><span class="cc-signature-rule"></span></div><div class="cc-hero-edition">THE CALVIN &amp; CO. DIGITAL EXPERIENCE</div></div><button aria-label="Exclusive member access — Calvin and Company" class="member-live-badge hidden" id="memberLiveBadge" onclick="switchMainTab('account')" title="Exclusive member access — view account and sign out" type="button"><span class="live-dot"></span><span class="member-live-copy"><span class="member-live-title">EXCLUSIVE MEMBER ACCESS</span><span class="member-live-subtitle">CALVIN &amp; CO.</span></span></button><div class="cc-hero-core"><div aria-hidden="true" class="cc-hero-orbit cc-orbit-one"></div><div aria-hidden="true" class="cc-hero-orbit cc-orbit-two"></div><div aria-hidden="true" class="cc-hero-orbit cc-orbit-three"></div><div aria-hidden="true" class="cc-hero-prism"><div class="cc-prism-inner"></div><div class="cc-prism-glint"></div></div><div class="cc-hero-copy"><div class="cc-hero-overline"><span></span> THE CALVIN &amp; CO. DIGITAL UNIVERSE <span></span></div><h1 class="cc-hero-title"><span>CALVIN <i>&amp;</i> CO.</span><strong>CENTRAL</strong></h1><div class="cc-hero-divider"><span></span><b>✦</b><span></span></div><p class="cc-hero-tagline">Your Entire World, All Within Reach.</p><p class="cc-hero-description">A universe of experiences. One extraordinary destination.</p><div class="cc-hero-capabilities"><span>ENTERTAINMENT</span><i></i><span>LIFESTYLE</span><i></i><span>COMMERCE</span><i></i><span>INTELLIGENCE</span><i></i><span>DISCOVERY</span></div></div></div><div class="cc-hero-bottomline"><span>DESIGNED TO EXPLORE</span><span class="cc-hero-scroll"><b></b> SCROLL TO ENTER</span><span>IMAGINE · DESIGN · INSPIRE</span></div></header><section aria-label="Calvin &amp; Co. Radio" class="music-dock cc-radio-flagship" id="musicDock"><div class="cc-radio-header"><div class="cc-radio-brand"><div class="cc-radio-kicker"><span class="cc-radio-live"></span> PREMIUM SOUND EXPERIENCE</div><div class="music-brand"><span class="music-note">♫</span><span><b>CALVIN &amp; CO. RADIO</b><small>Your soundtrack. Your atmosphere. Your world.</small></span></div><p class="cc-radio-intro">Bring the music you love into the Central experience. Connect a service or cue up a favorite track.</p></div><div aria-hidden="true" class="cc-radio-visual"><div class="cc-radio-arc cc-radio-arc-left"></div><div class="cc-radio-arc cc-radio-arc-right"></div><div aria-hidden="true" class="cc-radio-electric"><canvas aria-hidden="true" id="ccRadioLiveWaveCanvas"></canvas></div><div aria-hidden="true" class="cc-radio-holo"><div class="cc-radio-holo-frame"><img alt="" id="ccRadioArtwork" referrerpolicy="no-referrer"/><span class="cc-radio-holo-sheen"></span><span class="cc-radio-holo-glint"></span></div></div></div><div class="cc-radio-visual-caption" id="ccRadioVisualCaption">PERSONAL AUDIO • STANDBY</div></div><div class="cc-radio-section-label"><span>01</span> CONNECT YOUR SOUNDTRACK <i></i><small>CHOOSE YOUR PLATFORM</small></div><div class="music-services cc-radio-services"><div class="music-service-card spotify-card"><div class="cc-service-heading"><span class="cc-service-symbol spotify-symbol">●</span><strong>Spotify</strong><small>STREAMING</small></div><div class="music-service-actions"><button class="service-action spotify-action" onclick="openMusicWebsite('spotify')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('spotify','track')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('spotify','playlist')" type="button">Playlist link</button></div></div><div class="music-service-card apple-card"><div class="cc-service-heading"><span class="cc-service-symbol apple-symbol">♪</span><strong>Apple Music</strong><small>STREAMING</small></div><div class="music-service-actions"><button class="service-action apple-action" onclick="openMusicWebsite('apple')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('apple','song')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('apple','playlist')" type="button">Playlist link</button></div></div><div class="music-service-card youtube-card"><div class="cc-service-heading"><span class="cc-service-symbol youtube-symbol">▶</span><strong>YouTube Music / YouTube</strong><small>VIDEO &amp; AUDIO</small></div><div class="music-service-actions"><button class="service-action youtube-action" onclick="openMusicWebsite('youtube')" type="button">Sign in <span>↗</span></button><button class="service-action" onclick="chooseMusicLink('youtube','song')" type="button">Song link</button><button class="service-action" onclick="chooseMusicLink('youtube','playlist')" type="button">Playlist link</button></div></div></div><div class="music-connect cc-radio-connect"><div class="cc-radio-section-label"><span>02</span> LOAD A TRACK OR PLAYLIST <i></i><small>PASTE A SHARE LINK</small></div><div class="cc-radio-link-panel"><div class="cc-radio-link-copy"><b>Bring your audio into Central</b><small>Paste a Spotify, Apple Music or YouTube song or playlist URL.</small></div><div class="music-link-row"><input autocomplete="off" id="musicLink" placeholder="Paste your song or playlist link…" type="url"/><button class="music-load" onclick="loadMusicLink()" type="button">LOAD SOUNDTRACK <span>↗</span></button></div></div><p class="music-help" id="musicHelp">Sign in to your preferred music service in a new tab, then paste a song or playlist share link here. Playback availability depends on the service and the link.</p></div><div class="music-player-wrap hidden" id="musicPlayerWrap"><div class="music-player-title"><strong id="musicPlayerName">Your soundtrack</strong><button class="music-clear" onclick="clearMusicPlayer()" type="button">Change music</button></div><iframe allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" id="musicFrame" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Music service player"></iframe></div></section><main><section aria-label="Quick navigation" class="cc-tab-finder"><div class="cc-tab-finder-heading"><span class="cc-tab-finder-kicker">CALVIN &amp; CO. · CENTRAL DIRECTORY</span><span class="cc-tab-finder-note">FIND YOUR DESTINATION</span></div><div class="cc-tab-finder-control"><span aria-hidden="true" class="cc-tab-finder-icon">⌕</span><input aria-label="Search website tabs" autocomplete="off" id="ccTabSearch" placeholder="Ask for anything — music, food, travel, games…" type="search"/><button aria-label="Clear tab search" hidden="" id="ccTabSearchClear" type="button">×</button><kbd>↵</kbd></div><div aria-label="Matching tabs" class="cc-tab-search-results" hidden="" id="ccTabSearchResults" role="listbox"></div><p class="cc-tab-search-hint">Type a destination and select a result to open it instantly.</p></section><nav aria-label="Arcade sections" class="main-tabs"><button class="active cc-home-primary" id="tabLanding" onclick="switchMainTab('landing')"><svg aria-hidden="true" class="cc-home-luxe-icon" viewbox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.2 21v-6.2h5.6V21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path><path d="m3 10.5 9-7.5 9 7.5" fill="none" stroke="#d9c18b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><span>Home</span></button><button class="active" id="tabArcade" onclick="switchMainTab('arcade')">🎮 Arcade</button><button id="tabMotivation" onclick="switchMainTab('motivation')">✦ Motivation</button><button id="tabAudio" onclick="switchMainTab('audio')">🎧 Audiobooks &amp; Inspiration</button><button id="tabBreak" onclick="switchMainTab('break')">☕ Break lounge</button><button id="tabSoundscape" onclick="switchMainTab('soundscape')">〰️ Soundscape Studio</button><button id="tabClock" onclick="switchMainTab('clock')">◷ Sleep &amp; Restoration Suite</button><button id="tabHealthWellness" onclick="switchMainTab('healthWellness')">✧ Calvin &amp; Co. Health &amp; Wellness</button><button id="tabMovieTheater" onclick="switchMainTab('movieTheater')">✦ Movie Theater</button><button id="tabCalculator" onclick="switchMainTab('calculator')">▦ TI-84 Evo Graphing Lab</button><button id="tabJournal" onclick="switchMainTab('journal')">✎ Private Reflections</button><button id="tabCampus" onclick="switchMainTab('campus')">✧ Digital campus</button><button id="tabBadges" onclick="switchMainTab('badges')">✦ Badges &amp; Certificates</button><button id="tabCommunity" onclick="switchMainTab('community')">💬 Live Community Chat</button><button id="tabSearchEngine" onclick="switchMainTab('searchEngine')">⌕ Calvin &amp; Co. Search engine</button><button id="tabWeather" onclick="switchMainTab('weather')">🌤️ Weather</button><button id="tabMaps" onclick="switchMainTab('maps')">🌐 Spatial Intelligence</button><button id="tabNews" onclick="switchMainTab('news')">📰 World News</button><button id="tabNewsCoverage" onclick="switchMainTab('newsCoverage')">▣ 24/7 News Coverage</button><button id="tabFreetime" onclick="switchMainTab('freetime')">✦ Free Time</button><button id="tabEatery" onclick="switchMainTab('eatery')">🍽️ Calvin &amp; Co. Eatery</button><button id="tabTransportation" onclick="switchMainTab('transportation')">✈️ Transportation</button><button id="tabEstates" onclick="switchMainTab('estates')">⌂ Calvin &amp; Co. Short Stays</button><button id="tabHomeSearch" onclick="switchMainTab('homeSearch')">⌂ Calvin &amp; Co. Home Search</button><button id="tabSocial" onclick="switchMainTab('social')">✦ Calvin &amp; Co. Social Studio</button><button id="tabShopping" onclick="switchMainTab('shopping')">🛍️ Shopping Center</button><button id="tabSportsArena" onclick="switchMainTab('sportsArena')">🏟️ Calvin &amp; Co. Sports Center</button><button id="tabBettingTable" onclick="switchMainTab('bettingTable')">◈ Calvin &amp; Co. Betting Table</button><button id="tabMarkets" onclick="switchMainTab('markets')">📈 Market Intelligence</button><button id="tabExecutive" onclick="switchMainTab('executive')">◈ Executive Brief</button><button id="tabBanking" onclick="switchMainTab('banking')">◈ Calvin &amp; Co. Banking</button><button id="tabAccount" onclick="switchMainTab('account')">👤 Member Account</button><button id="tabAI" onclick="switchMainTab('ai')">✦ Calvin &amp; Co. AI Assistant</button></nav><section aria-label="Calvin &amp; Co. Search engine" class="hidden" id="searchEngineTab"><div class="cc-search-shell"><div class="cc-search-topline"><span class="cc-search-live-dot"></span> CALVIN &amp; CO. INTELLIGENCE <span class="cc-search-topline-rule"></span><span>WEB DISCOVERY</span></div><header class="cc-search-hero"><div class="cc-search-monogram">C<span>&amp;</span>C</div><div class="cc-search-eyebrow">A CLEARER WAY TO EXPLORE WHAT'S OUT THERE</div><h1>Calvin &amp; Co. <em>Search Engine</em></h1><p>Explore the web. Find answers. Discover what matters.</p></header><form class="cc-search-form" id="ccSearchForm" role="search"><label class="cc-search-label" for="ccSearchQuery">WHAT ARE YOU LOOKING FOR?</label><div class="cc-search-inputrow"><span aria-hidden="true" class="cc-search-glass">⌕</span><input autocomplete="off" id="ccSearchQuery" placeholder="What would you like to search for?" required="" type="search"/></div><div class="cc-search-controlrow"><div class="cc-search-options"><label for="ccSearchProvider">SEARCH SERVICE</label><select id="ccSearchProvider"><option value="google">Google</option><option value="bing">Microsoft Bing</option><option value="yahoo">Yahoo</option><option value="duckduckgo">DuckDuckGo</option></select></div><div class="cc-search-options cc-browser-options"><label for="ccBrowserChoice">BROWSER</label><select id="ccBrowserChoice"><option value="safari">Apple Safari</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="firefox">Mozilla Firefox</option></select></div><button class="cc-search-submit" type="submit">SEARCH <span aria-hidden="true">↗</span></button></div><p class="cc-search-browser-note">Your search opens in a separate window using your device's current browser. The browser choice is a preference; websites cannot force a search to launch in another installed browser.</p></form><div class="cc-search-shortcuts"><div class="cc-search-section-label">EXPLORE POPULAR DESTINATIONS</div><div class="cc-search-chiprow"><button data-query="latest technology news" type="button">Technology</button><button data-query="world news today" type="button">World news</button><button data-query="weather forecast" type="button">Weather</button><button data-query="travel inspiration destinations" type="button">Travel</button><button data-query="science discoveries" type="button">Science</button><button data-query="business and finance news" type="button">Business</button></div></div><div class="cc-search-footer"><span>PRIVATE BY DESIGN</span><span>POWERED BY YOUR CHOSEN SEARCH PROVIDER</span><span>CALVIN &amp; CO. CENTRAL</span></div></div></section><section aria-label="Calvin &amp; Co. Travel and Transportation Concierge" class="hidden" id="transportationTab"><style>
 #transportationTab{--tc-gold:#d9c18b;--tc-ivory:#f4f0e6;--tc-muted:#a9afa8;color:var(--tc-ivory);padding:26px clamp(14px,3vw,42px) 60px;background:radial-gradient(ellipse at 50% -8%,rgba(184,151,87,.18),transparent 43%),linear-gradient(145deg,#070b0a,#101714 48%,#080c0b);min-height:78vh}
 #transportationTab *{box-sizing:border-box}.tc-shell{max-width:1420px;margin:auto}.tc-topline{display:flex;align-items:center;gap:12px;color:var(--tc-gold);font-size:10px;letter-spacing:.23em;font-weight:700;border-bottom:1px solid #d9c18b40;padding-bottom:14px}.tc-topline i{height:1px;background:linear-gradient(90deg,var(--tc-gold),transparent);flex:1}
@@ -6607,6 +6708,89 @@ window.CalvinSocial={open:function(provider){const urls={linkedin:'https://www.l
 <div class="cc247-screen-bottom"><span>GLOBAL NEWS LIVE</span><span>FEATURE PRESENTATION</span></div>
 </div>
 <div class="cc247-note">Each broadcast has its own full-size player and YouTube playback controls. Streams are provided by their respective YouTube channels; availability and embedding permissions are controlled by those publishers.</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> BBC NEWS</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · BBC NEWS</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/PmmEevogFZg?playsinline=1" title="BBC News — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>BBC NEWS</span><span>UNITED KINGDOM · INTERNATIONAL NEWS</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> SKY NEWS</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · SKY NEWS</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCoMdktPbSTixAyNGwb-UYkQ&amp;playsinline=1" title="Sky News — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>SKY NEWS</span><span>UK · INTERNATIONAL NEWS</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> CBC NEWS</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · CBC NEWS</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCuFFtHWoLl5fauMMD5Ww2jA&amp;playsinline=1" title="CBC News — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>CBC NEWS</span><span>CANADA · NATIONAL & WORLD NEWS</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> NEWSMAX</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · NEWSMAX</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCx6h-dWzJ5NpAlja1YsApdg&amp;playsinline=1" title="Newsmax — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>NEWSMAX</span><span>UNITED STATES · NEWS</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> TRT WORLD</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · TRT WORLD</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UC7fWeaHhqgM4Ry-RMpM2YYw&amp;playsinline=1" title="TRT World — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>TRT WORLD</span><span>TÜRKIYE · INTERNATIONAL NEWS</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> CGTN</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · CGTN</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCgrNz-aDmcr2uuto8_DL2jg&amp;playsinline=1" title="CGTN — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>CGTN</span><span>CHINA · GLOBAL NEWS</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> ARIRANG TV</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · ARIRANG TV</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UC-PHIZjV-oX8H7zD1cCN2NQ&amp;playsinline=1" title="Arirang TV — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>ARIRANG TV</span><span>SOUTH KOREA · NEWS & CULTURE</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> FOX WEATHER</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · FOX WEATHER</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UC1FbPiXx59_ltnFVx7IxWow&amp;playsinline=1" title="FOX Weather — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>FOX WEATHER</span><span>UNITED STATES · WEATHER</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> NOTICIAS TELEMUNDO</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · NOTICIAS TELEMUNDO</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCRwA1NUcUnwsly35ikGhp0A&amp;playsinline=1" title="Noticias Telemundo AHORA — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>NOTICIAS TELEMUNDO</span><span>UNITED STATES · SPANISH-LANGUAGE NEWS</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> CNN EN ESPAÑOL</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · CNN EN ESPAÑOL</span><span>LIVE</span></div>
+<div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UC_lEiu6917IJz03TnntWUaQ&amp;playsinline=1" title="CNN en Español — Live Stream"></iframe></div>
+<div class="cc247-screen-bottom"><span>CNN EN ESPAÑOL</span><span>LATIN AMERICA · SPANISH-LANGUAGE NEWS</span></div>
+</div>
+
+<div class="cc247-player-heading cc247-channel-heading"><span><i></i> ARISE NEWS</span><span>LIVE BROADCAST</span></div>
+<div class="cc247-cinema-frame">
+<div class="cc247-screen-top"><span>CALVIN &amp; CO. · ARISE NEWS</span><span>LIVE</span></div>
+<div class="cc247-video-wrap cc247-arise-fallback">
+<div class="cc247-live-fallback">
+<div class="cc247-live-fallback-brand">ARISE NEWS</div>
+<p>Open the broadcaster's official live stream.</p>
+<a href="https://www.youtube.com/@AriseNewsChannel/live" target="CalvinCoExternalWindow" rel="noopener">WATCH ARISE NEWS LIVE ↗</a>
+</div>
+</div>
+<div class="cc247-screen-bottom"><span>ARISE NEWS</span><span>AFRICA · INTERNATIONAL NEWS</span></div>
+</div>
 </div>
 <div class="cc247-note">Select the play control in the video to watch. Playback is provided by YouTube and may depend on the video's embedding permissions and regional availability.</div><div class="cc247-signoff"><span>CALVIN &amp; CO.</span><b>INFORMATION WITHOUT BORDERS.</b></div></div></section><section aria-label="Calvin &amp; Co. Betting Table" class="hidden" id="bettingTableTab">
 <div class="cc-betting-shell">
