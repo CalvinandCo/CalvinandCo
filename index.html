@@ -5301,7 +5301,18 @@ nav.main-tabs button:focus-visible::before,
 .ccmt-dining-card p{font-size:.79rem;color:#aaa393;line-height:1.55;margin:0}
 .ccmt-service-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:22px;border:1px solid rgba(215,189,131,.36);background:linear-gradient(105deg,#27291f,#141a15)}
 .ccmt-service-panel h3{font:1.35rem Georgia,serif;margin:0 0 6px;color:#f6eddd}.ccmt-service-panel p{margin:0;color:#bdb4a3;font-size:.82rem;line-height:1.6}
-.ccmt-service-btn{background:var(--mt-gold);color:#151711;padding:13px 18px;white-space:nowrap}
+.ccmt-service-btn{position:relative;isolation:isolate;background:linear-gradient(112deg,#f1dfb4 0%,#d9bd82 38%,#c5a46b 72%,#ead7a8 100%);color:#17140d;padding:15px 22px;white-space:nowrap;font-family:"Cinzel","Palatino Linotype","Book Antiqua",Georgia,serif;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.34);border:1px solid rgba(255,239,199,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -2px 0 rgba(104,76,35,.16),0 8px 22px rgba(0,0,0,.24);cursor:pointer;transition:transform .28s ease,filter .28s ease,box-shadow .28s ease}
+.ccmt-service-btn:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 12px 28px rgba(0,0,0,.3),0 0 22px rgba(226,199,143,.22)}
+.ccmt-service-btn:active{transform:translateY(0) scale(.99)}
+.ccmt-service-btn:focus-visible{outline:2px solid #f4e4bd;outline-offset:4px}
+.ccmt-service-welcome-copy{min-width:0}
+.ccmt-service-welcome-copy .ccmt-eyebrow{letter-spacing:.2em;line-height:1.6}
+.ccmt-service-welcome-copy h3{font:1.55rem Georgia,serif;line-height:1.3;margin:12px 0 12px;color:#f6eddd}
+.ccmt-service-welcome-copy p{margin:0 0 14px;color:#c9c0b0;font-size:.88rem;line-height:1.75}
+.ccmt-service-welcome-copy .ccmt-welcome-emphasis{color:#eee3cf;margin-top:4px}
+.ccmt-service-welcome-copy .ccmt-welcome-emphasis strong{font-weight:600}
+.ccmt-service-welcome-copy .ccmt-welcome-signoff{margin-top:18px;color:#d7bd83;font-size:.72rem;font-weight:700;letter-spacing:.2em;line-height:1.7}
+@media(max-width:700px){.ccmt-service-welcome-copy h3{font-size:1.4rem}.ccmt-service-welcome-copy p{font-size:.9rem;line-height:1.7}.ccmt-service-welcome-copy .ccmt-welcome-signoff{letter-spacing:.14em}}
 .ccmt-service-note{display:none;margin-top:12px;padding:12px 14px;border-left:2px solid var(--mt-gold);background:#1a211b;color:#d8cfbd;font-size:.82rem;line-height:1.5}
 .ccmt-service-note.show{display:block}.ccmt-footnote{color:#8f8b7e;font-size:.72rem;line-height:1.6;margin-top:15px}
 @media(max-width:700px){.ccmt-hero{min-height:430px;padding:24px}.ccmt-hero:after{left:7%;right:7%;height:35%}.ccmt-dining-grid{grid-template-columns:1fr}.ccmt-service-panel{grid-template-columns:1fr}.ccmt-service-btn{width:100%}.ccmt-room{padding:18px}.ccmt-screen{height:115px}.ccmt-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ccmt-app{padding:10px;gap:8px;min-height:76px}.ccmt-app-mark{width:36px;height:36px;flex-basis:36px;font-size:.7rem}.ccmt-app-copy strong{font-size:.88rem}.ccmt-app-copy small{font-size:.46rem}}
@@ -9623,7 +9634,14 @@ nav.main-tabs > button::after {
       markets:'stocks stock market investing finance trading crypto economy portfolio',
       executive:'brief briefing summary intelligence overview executive',
       account:'profile login sign in membership settings personal',
-      ai:'assistant chatbot artificial intelligence ask help copilot'
+      ai:'assistant chatbot artificial intelligence ask help copilot',
+      bettingTable:'sportsbook sports betting bets wager odds bet365 betmgm gambling lines',
+      banking:'bank banks banking credit debit accounts financial services zelle money transfer',
+      healthWellness:'health wellness fitness nutrition medical exercise workout yoga meditation',
+      movieTheater:'movies films cinema theater streaming watch television tv shows entertainment',
+      transportation:'uber lyft waymo rideshare car rental turo flights airline airport travel transport',
+      shopping:'amazon walmart target shop store stores products buy purchase retail marketplace',
+      eatery:'restaurants food delivery takeout dining cafes coffee reservations meals'
     };
     const normalize = value => (value||'').toLocaleLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
@@ -9639,10 +9657,27 @@ nav.main-tabs > button::after {
     }).filter(item=>item.label&&item.target);
 
     const close=()=>{results.hidden=true;results.innerHTML='';};
-    const openTab=item=>{
+    // Central handoff: carry the member's original search into the relevant
+    // department so they do not have to type the same request twice.
+    const handoffFields={
+      searchEngine:'#ccSearchQuery', eatery:'#eaterySearch', shopping:'#ccShoppingQuery',
+      estates:'#egDestination', homeSearch:'#hsLocation', sportsArena:'#saSearch',
+      maps:'#ccMapPlace', movieTheater:'#ccmtStreamTitle'
+    };
+    const handoffQuery=(target,query)=>{
+      const selector=handoffFields[target];if(!selector||!query)return;
+      const field=document.querySelector(selector);if(!field)return;
+      field.value=query;
+      field.dispatchEvent(new Event('input',{bubbles:true}));
+      field.dispatchEvent(new Event('change',{bubbles:true}));
+      field.focus({preventScroll:true});
+    };
+    const openTab=(item,originalQuery)=>{
+      const query=(originalQuery||input.value||'').trim();
       close();input.value='';if(clear)clear.hidden=true;
       if(typeof window.switchMainTab==='function')window.switchMainTab(item.target);
       else item.button.click();
+      handoffQuery(item.target,query);
       input.blur();
     };
     const editDistance=(a,b)=>{
@@ -9723,7 +9758,7 @@ nav.main-tabs > button::after {
           button.innerHTML='<span class="cc-tab-suggest-name"></span><small></small>';
           button.querySelector('.cc-tab-suggest-name').textContent=item.label;
           button.querySelector('small').textContent=index===0?'BEST MATCH':'OPEN ↗';
-          button.addEventListener('click',()=>openTab(item));
+          button.addEventListener('click',()=>openTab(item,query));
           if(index===0)button.dataset.firstMatch='true';
           results.appendChild(button);
         });
@@ -9736,7 +9771,7 @@ nav.main-tabs > button::after {
       if(event.key==='Enter'){
         event.preventDefault();
         const query=input.value.trim();
-        if(query){const best=entries.map(item=>({item,score:score(item,query)})).sort((a,b)=>b.score-a.score)[0];if(best&&best.score>=10)openTab(best.item);}
+        if(query){const best=entries.map(item=>({item,score:score(item,query)})).sort((a,b)=>b.score-a.score)[0];if(best&&best.score>=10)openTab(best.item,query);}
       }
       if(event.key==='ArrowDown'&&!results.hidden){event.preventDefault();results.querySelector('button')?.focus();}
     });
@@ -12790,7 +12825,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     <div class="ccmt-tv-status" id="ccmtTvStatus" role="status" aria-live="polite">Enter your country and local postal identifier to search for television services in your area.</div>
     <section class="ccmt-live-guide" id="ccmtLiveGuide" hidden aria-live="polite">
      <div class="ccmt-live-guide-head"><div><div class="ccmt-eyebrow">CALVIN &amp; CO. · LOCAL PROGRAMMING</div><h3 id="ccmtGuideTitle">Your Local Television Guide</h3><p id="ccmtGuideLocation">Find what's on in your area.</p></div><div class="ccmt-guide-meta"><span class="ccmt-guide-live-dot"></span><span id="ccmtGuideUpdated">Waiting for location</span></div></div>
-     <div class="ccmt-guide-toolbar"><span>LIVE LOCAL LISTINGS</span><a id="ccmtGuideSource" href="https://tvsch.com/" target="ccmtGuideSourceFrame">LISTINGS SOURCE ↗</a></div>
+     <div class="ccmt-guide-toolbar"><span>LIVE LOCAL LISTINGS</span><a id="ccmtGuideSource" href="https://tvsch.com/phoenix/" target="ccmtGuideSourceFrame" rel="noopener">OPEN LISTINGS ↗</a></div>
      <div class="ccmt-guide-frame-wrap"><iframe id="ccmtGuideFrame" name="ccmtGuideSourceFrame" title="Local television listings and program times" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
      <p class="ccmt-guide-disclaimer">Program schedules are provided by the external listings source and may vary by antenna, cable or satellite provider. Times are shown by the listings provider for the selected market.</p>
     </section>
@@ -12816,7 +12851,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    </div>
   </section>
   <section class="ccmt-section">
-   <div class="ccmt-service-panel"><div><div class="ccmt-eyebrow">THE SEAT-SIDE CONCIERGE</div><h3>Your evening, without leaving your recliner.</h3><p>In a participating dine-in cinema, guests can request a server and have food and drinks brought directly to their seats. This is a service preview; live ordering and waiter dispatch require a connected theater partner.</p><div class="ccmt-service-note" id="ccmtServiceNote" role="status">Seat-side service preview selected. Live ordering is not connected yet; no order has been sent.</div></div><button class="ccmt-service-btn" id="ccmtServiceRequest" type="button">REQUEST SEAT SERVICE</button></div>
+   <div class="ccmt-service-panel"><div class="ccmt-service-welcome-copy"><div class="ccmt-eyebrow">CALVIN &amp; CO. · YOUR EVENING, BEAUTIFULLY SERVED</div><h3>We're so glad you're here.</h3><p>We want you to sit back, get comfortable and enjoy every moment of your evening. If there's anything we can do to make your experience more enjoyable, we'd be absolutely happy to help.</p><p>When you're ready for something delicious, we'd love to help you explore your dining options. At participating dine-in cinemas, you can request assistance from your theater's service team and have your selections brought right to your seat. Please click REQUEST SEAT SERVICE whenever you're ready. Thank you again for choosing Calvin &amp; Co. Cinema!</p><div class="ccmt-welcome-signoff">IT'S OUR PLEASURE TO HAVE YOU HERE.</div><div class="ccmt-service-note" id="ccmtServiceNote" role="status">Your dining concierge is ready to help you explore available options. Waiter requests and live ordering are provided by participating theater partners.</div></div><button class="ccmt-service-btn" id="ccmtServiceRequest" type="button">REQUEST SEAT SERVICE</button></div>
    <p class="ccmt-footnote">Calvin &amp; Co. is an entertainment interface, not a streaming provider or cinema operator. App access may require an active subscription. Service availability, menus, pricing and waiter service depend on the selected third-party provider or theater.</p>
   </section>
   <div class="ccmt-footnote" style="text-align:center;letter-spacing:.18em;margin-top:34px">CALVIN &amp; CO. · YOUR ENTIRE WORLD, ALL WITHIN REACH</div>
@@ -12903,7 +12938,9 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  function guideUrl(city,country){
   if(/united states|usa|u\.s\.a\./i.test(country)){
    const known={'phoenix':'phoenix','maryvale':'phoenix','mesa':'mesa','glendale':'phoenix','tempe':'phoenix','scottsdale':'phoenix','chandler':'phoenix','avondale':'phoenix'};
-   return 'https://tvsch.com/'+(known[String(city).toLowerCase()]||citySlug(city))+'/type/all/';
+   const market=known[String(city).toLowerCase()];
+   if(market)return 'https://tvsch.com/'+market+'/';
+   return 'https://www.tvpassport.com/search?search='+encodeURIComponent(city+', '+country);
   }
   if(/australia/i.test(country))return 'https://tv-australia.com/';
   if(/new zealand/i.test(country))return 'https://tvnz.co.nz/tv-guide';
@@ -12948,16 +12985,57 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   button{width:100%;margin-top:22px;min-height:56px;border:1px solid #e0c98f;background:linear-gradient(115deg,#e1ca91,#b99a60);color:#171811;font-size:12px;font-weight:800;letter-spacing:.13em;cursor:pointer}
   button:hover{filter:brightness(1.08)}.hint{margin:17px 0 0;color:#918a7c;font-size:10px;line-height:1.6}
   .foot{margin-top:24px;color:#bda36d;font:10px Georgia,serif;letter-spacing:.2em}
+  #diningEnjoyButton{position:relative;overflow:visible;isolation:isolate;font-family:"Cinzel","Palatino Linotype","Book Antiqua",Georgia,serif;font-size:15px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#17140d;text-shadow:0 1px 0 rgba(255,255,255,.34);background:linear-gradient(112deg,#f1dfb4 0%,#d9bd82 38%,#c5a46b 72%,#ead7a8 100%);border:1px solid rgba(255,239,199,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -2px 0 rgba(104,76,35,.16),0 8px 22px rgba(0,0,0,.24);transition:transform .28s ease,filter .28s ease,box-shadow .28s ease}
+  #diningEnjoyButton:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 12px 28px rgba(0,0,0,.3),0 0 22px rgba(226,199,143,.22)}
+  #diningEnjoyButton:active{transform:translateY(0) scale(.99)}
+  #diningEnjoyButton:focus-visible{outline:2px solid #f4e4bd;outline-offset:4px}
+  #diningEnjoyButton .enjoy-label{position:relative;z-index:2;display:inline-block;line-height:1.25}
+  .popcorn-burst{position:absolute;left:50%;top:50%;width:1px;height:1px;pointer-events:none;z-index:4;opacity:0}
+  .popcorn-burst i{position:absolute;left:0;top:0;font-style:normal;font-size:25px;opacity:0;transform:translate(-50%,-50%) scale(.25)}
+  #diningEnjoyButton.is-popping .popcorn-burst{opacity:1}
+  #diningEnjoyButton.is-popping .popcorn-burst i{animation:ccPopcorn 1.35s cubic-bezier(.16,.72,.22,1) forwards}
+  #diningEnjoyButton.is-popping .popcorn-burst i:nth-child(1){--dx:-104px;--dy:-65px;--rot:-28deg}
+  #diningEnjoyButton.is-popping .popcorn-burst i:nth-child(2){--dx:-68px;--dy:-112px;--rot:18deg;animation-delay:.04s}
+  #diningEnjoyButton.is-popping .popcorn-burst i:nth-child(3){--dx:-22px;--dy:-88px;--rot:-12deg;animation-delay:.08s}
+  #diningEnjoyButton.is-popping .popcorn-burst i:nth-child(4){--dx:28px;--dy:-116px;--rot:24deg;animation-delay:.02s}
+  #diningEnjoyButton.is-popping .popcorn-burst i:nth-child(5){--dx:78px;--dy:-92px;--rot:-20deg;animation-delay:.06s}
+  #diningEnjoyButton.is-popping .popcorn-burst i:nth-child(6){--dx:112px;--dy:-48px;--rot:32deg;animation-delay:.1s}
+  #diningEnjoyButton.is-popping .popcorn-burst i:nth-child(7){--dx:2px;--dy:-142px;--rot:-8deg;animation-delay:.12s}
+  @keyframes ccPopcorn{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}12%{opacity:1}68%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1.12) rotate(var(--rot))}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) - 24px)) scale(.78) rotate(calc(var(--rot) + 22deg))}}
+  @media(prefers-reduced-motion:reduce){#diningEnjoyButton.is-popping .popcorn-burst i{animation-duration:.01ms}}
   @media(max-width:480px){.panel{padding:26px 18px}.row{grid-template-columns:1fr}select,input{min-height:58px;font-size:16px;padding:15px 14px}label{font-size:11px;line-height:1.5}}
-  </style></head><body><main class="panel"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">THE SEAT-SIDE DINING CONCIERGE</div><h1>Discover exceptional dining.</h1><p class="copy">Find highly rated five-star restaurants that deliver to your location. Choose your country and enter the local postal code or area identifier.</p>
+  
+/* Premium guest-welcome typography: calm, elegant, and comfortably readable */
+#movieTheaterTab .ccmt-service-welcome-copy > p:not(.ccmt-service-note){
+  max-width:68ch;
+  margin:0 0 18px;
+  color:#e1d9ca;
+  font-family:"Iowan Old Style","Baskerville","Palatino Linotype",Georgia,serif;
+  font-size:1.02rem;
+  font-weight:400;
+  line-height:1.9;
+  letter-spacing:.012em;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+@media(max-width:700px){
+  #movieTheaterTab .ccmt-service-welcome-copy > p:not(.ccmt-service-note){
+    font-size:1rem;
+    line-height:1.82;
+    letter-spacing:.006em;
+    margin-bottom:16px;
+  }
+}
+
+</style></head><body><main class="panel"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">THE SEAT-SIDE DINING CONCIERGE</div><h1>Discover exceptional dining.</h1><p class="copy">Find highly rated five-star restaurants that deliver right to your location. Choose your country and enter the local postal code or area identifier.</p>
   <form id="diningSearch"><div class="row"><div><label for="country">COUNTRY</label><select id="country" name="country"><option value="United States" data-label="ZIP Code" selected>United States</option><option value="United Kingdom" data-label="Postcode">United Kingdom</option><option value="Canada" data-label="Postal Code">Canada</option><option value="Australia" data-label="Postcode">Australia</option><option value="New Zealand" data-label="Postcode">New Zealand</option><option value="India" data-label="PIN Code">India</option><option value="Ireland" data-label="Eircode">Ireland</option><option value="South Africa" data-label="Postal Code">South Africa</option><option value="Singapore" data-label="Postal Code">Singapore</option><option value="United Arab Emirates" data-label="Area / Postal Code">United Arab Emirates</option><option value="Philippines" data-label="ZIP Code">Philippines</option><option value="Other" data-label="Postal Code / Area">Other country</option></select></div><div><label for="postalType">POSTAL IDENTIFIER</label><select id="postalType"><option>ZIP Code</option><option>Postcode</option><option>Postal Code</option><option>PIN Code</option><option>Eircode</option><option>Area / Postal Code</option><option>City / District</option></select></div></div>
   <label for="postal">YOUR LOCATION</label><input id="postal" name="postal" autocomplete="postal-code" placeholder="Enter ZIP Code" required maxlength="100"/>
-  <button type="submit">FIND TOP-RATED DELIVERY ↗</button></form><p class="hint">Your search opens in Google in this Calvin &amp; Co. pop-out window. No location is shared automatically.</p><div class="foot">CALVIN &amp; CO. · YOUR ENTIRE WORLD, ALL WITHIN REACH</div></main>
+  <button type="submit" id="diningEnjoyButton"><span class="enjoy-label">ENJOY!</span><span class="popcorn-burst" aria-hidden="true"><i>🍿</i><i>🍿</i><i>🍿</i><i>🍿</i><i>🍿</i><i>🍿</i><i>🍿</i></span></button></form><p class="hint">Your search opens in Google in this Calvin &amp; Co. pop-out window. No location is shared automatically.</p><div class="foot">CALVIN &amp; CO. · YOUR ENTIRE WORLD, ALL WITHIN REACH</div></main>
   <script>
   const country=document.getElementById('country'),type=document.getElementById('postalType'),postal=document.getElementById('postal');
   function syncType(){const label=country.selectedOptions[0].dataset.label;const match=[...type.options].find(o=>o.text===label);if(match)type.value=match.value;postal.placeholder='Enter '+label;}
   country.addEventListener('change',syncType);syncType();
-  document.getElementById('diningSearch').addEventListener('submit',function(e){e.preventDefault();const place=postal.value.trim();if(!place){postal.focus();return;}const query='Top rated 5 star restaurants that deliver near '+place+(country.value==='United States'?'':', '+country.value);location.href='https://www.google.com/search?q='+encodeURIComponent(query);});
+  document.getElementById('diningSearch').addEventListener('submit',function(e){e.preventDefault();const place=postal.value.trim();if(!place){postal.focus();return;}const button=document.getElementById('diningEnjoyButton');if(button.classList.contains('is-popping'))return;const query='Top rated 5 star restaurants that deliver near '+place+(country.value==='United States'?'':', '+country.value);const destination='https://www.google.com/search?q='+encodeURIComponent(query);button.classList.add('is-popping');button.disabled=true;button.querySelector('.enjoy-label').textContent='ENJOY!';window.setTimeout(function(){location.href=destination;},1450);});
   <\/script></body></html>`);
   w.document.close();w.focus();
  }
