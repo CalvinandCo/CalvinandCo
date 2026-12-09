@@ -7576,7 +7576,7 @@ function renderAudioLibrary(){const list=$('audioList');if(!list)return;const q=
 function playAudio(index){const v=AUDIO_LIBRARY[index];if(!v)return;activeAudioIndex=index;$('audioFrame').src='https://www.youtube.com/embed/'+v.id+'?rel=0&modestbranding=1'+(v.start?'&start='+v.start:'')+'&origin='+encodeURIComponent(window.location.origin);$('audioNowTitle').textContent=v.label;$('audioNowDescription').textContent=v.description;$('audioYoutubeLink').href='https://www.youtube.com/watch?v='+v.id+(v.start?'&t='+v.start+'s':'');renderAudioLibrary();}
 function copyAudioLink(){const v=AUDIO_LIBRARY[activeAudioIndex];if(!v)return;const url='https://www.youtube.com/watch?v='+v.id+(v.start?'&t='+v.start+'s':'');if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(()=>{const b=document.querySelector('.audio-copy-link');if(b){const old=b.textContent;b.textContent='Copied!';setTimeout(()=>b.textContent=old,1400)}}).catch(()=>window.prompt('Copy this video link:',url));}else{window.prompt('Copy this video link:',url)}}
 $('audioSearch')?.addEventListener('input',renderAudioLibrary);
-renderAudioLibrary();
+playAudio(0);
 const CALVIN_ACTIVE_TAB_KEY="calvinCoActiveMainTab";
 const CALVIN_VALID_TABS=new Set(["landing","arcade","motivation","audio","break","soundscape","clock","calculator","journal","campus","badges","community","searchEngine","weather","maps","news","newsCoverage","freetime","eatery","transportation","estates","homeSearch","social","shopping","sportsArena","bettingTable","markets","executive","account","banking","healthWellness","movieTheater","ai"]);
 function calvinRememberTab(tab){
