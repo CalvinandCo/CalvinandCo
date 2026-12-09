@@ -15301,7 +15301,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    const parts=area.split(',').map(v=>Number(v.trim()));
    const lat=parts[0],lon=parts[1];
    if(Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180){
-    return "https://www.google.com/maps/search/movie+theaters/@"+lat+","+lon+",12z?hl=en";
+    return "https://www.google.com/maps/search/?api=1&query=movie%20theaters&center="+encodeURIComponent(lat+","+lon)+"&zoom=12";
    }
   }
   const searchText="movie theaters and drive-in theaters near "+area;
@@ -15399,8 +15399,18 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   navigator.geolocation.getCurrentPosition(function(pos){
    const lat=pos.coords.latitude,lon=pos.coords.longitude;
    setSearchBusy(true,gps);
-   animateThenNavigate(lat+","+lon,"Theater and drive-in listings");
-   setTimeout(()=>setSearchBusy(false),3300);
+   const coords=lat+","+lon;
+   const mobile=window.matchMedia("(max-width: 768px), (pointer: coarse)").matches ||
+    /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+   if(mobile){
+    // Mobile browsers suspend timers in background tabs. The results tab was
+    // opened synchronously from the tap; navigate it immediately after GPS resolves.
+    navigateToResults(coords,"Theater and drive-in listings");
+    setSearchBusy(false);
+   }else{
+    animateThenNavigate(coords,"Theater and drive-in listings");
+    setTimeout(()=>setSearchBusy(false),3300);
+   }
   },function(err){
    setSearchBusy(false);closePendingWindow();
    if(err.code===1)status.textContent="Location permission was denied. Allow location access in your browser settings, or enter any ZIP code, city, or area.";
