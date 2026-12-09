@@ -7012,7 +7012,7 @@ window.CalvinSocial={open:function(provider){const urls={linkedin:'https://www.l
 <div class="cc247-video-wrap"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/l4YcgWusdwk?rel=0&amp;playsinline=1" title="Global News Live — Live Stream"></iframe></div>
 <div class="cc247-screen-bottom"><span>GLOBAL NEWS LIVE</span><span>FEATURE PRESENTATION</span></div>
 </div>
-<div class="cc247-note">Each broadcast has its own full-size player and YouTube playback controls. Streams are provided by their respective YouTube channels; availability and embedding permissions are controlled by those publishers.</div>
+<div class="cc247-note"></div>
 
 
 
@@ -14836,10 +14836,11 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  window.cc247OpenArticle=function(event,url,title,company){
   if(event){event.preventDefault();event.stopPropagation();}
   if(!/^https?:\/\//i.test(url))return false;
-  const win=window.open('about:blank','CalvinCoEditorialStory','popup=yes,width=1280,height=900,resizable=yes,scrollbars=yes');
-  if(!win){status.textContent='Allow pop-up windows for Calvin & Co. to open this article.';return false;}
-  const safeTitle=esc(title),safeCompany=esc(company),safeUrl=esc(url);
-  try{win.document.open();win.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calvin &amp; Co. | Editorial Desk</title><style>*{box-sizing:border-box}body{margin:0;background:#07111b;color:#edf8fb;font:14px/1.5 Arial,sans-serif}.bar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:linear-gradient(100deg,#081a28,#123044);border-bottom:1px solid #b99a62;color:#e9d2a5}.brand{font:700 13px Georgia,serif;letter-spacing:.18em}.story{padding:18px 22px;border-bottom:1px solid #233b49}.story strong{display:block;margin-bottom:4px;color:#e8d0a2;font:20px Georgia,serif}.story span{color:#9ab2be;font-size:11px;letter-spacing:.12em}.actions{padding:12px 22px}.actions a{color:#e8d0a2;text-decoration:none;font-weight:700;font-size:11px;letter-spacing:.1em}.frame{width:100%;height:calc(100vh - 160px);border:0;background:#fff}.hint{padding:10px 22px;color:#92aab4;font-size:11px}</style></head><body><header class="bar"><span class="brand">CALVIN &amp; CO.</span><span>INDEPENDENT EDITORIAL WINDOW</span></header><div class="story"><strong>'+safeTitle+'</strong><span>'+safeCompany+' · ORIGINAL PUBLISHER</span></div><div class="actions"><a href="'+safeUrl+'" target="_self">OPEN PUBLISHER PAGE ↗</a></div><iframe class="frame" src="'+safeUrl+'" title="'+safeTitle.replace(/"/g,'&quot;')+'"></iframe><div class="hint">If the publisher blocks embedded viewing, use “OPEN PUBLISHER PAGE” above.</div></body></html>');win.document.close();win.focus();}catch(e){try{win.location.href=url;}catch(_){}}return false;
+  // Open the original publisher article directly in a standard browser pop-out.
+  const win=window.open(url,'_blank','popup=yes,width=1280,height=900,resizable=yes,scrollbars=yes,toolbar=yes,location=yes');
+  if(!win){status.textContent='Allow pop-up windows for Calvin & Co. to open the publisher article.';return false;}
+  try{win.focus();}catch(e){}
+  return false;
  };
  makeFilters();
  refresh.addEventListener('click',searchNews);
