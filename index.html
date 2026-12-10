@@ -4367,8 +4367,6 @@ hr{border-color:var(--cc-line)!important}
 }
 .main-tabs button:hover{background:rgba(81,151,143,.15)!important;border-color:rgba(107,203,188,.42)!important;color:#f4f7f2!important;transform:translateY(-2px)!important;box-shadow:0 8px 22px rgba(0,0,0,.2)!important}
 .main-tabs button.active{background:linear-gradient(135deg,rgba(49,117,110,.42),rgba(190,157,91,.16))!important;color:#fff!important;border-color:rgba(197,166,106,.56)!important;box-shadow:inset 0 0 0 1px rgba(197,166,106,.12),0 7px 22px rgba(0,0,0,.24)!important}
-#tabSearchEngine{border-color:rgba(197,166,106,.32)!important;color:#e7d4a6!important}
-#tabSearchEngine.active{background:linear-gradient(135deg,rgba(67,130,122,.42),rgba(197,166,106,.22))!important}
 /* Refined primary Home navigation and browser-choice controls */
 .main-tabs #tabLanding.cc-home-primary{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(217,193,139,.72);background:linear-gradient(135deg,rgba(217,193,139,.18),rgba(18,40,30,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(217,193,139,.12),0 5px 18px rgba(0,0,0,.18);color:#f3e6c7;font-weight:800;position:relative}
 .main-tabs #tabLanding.cc-home-primary .cc-home-luxe-icon{width:19px;height:19px;flex:none;color:#d9c18b;filter:drop-shadow(0 1px 3px rgba(217,193,139,.3))}
@@ -6779,7 +6777,7 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 @media(max-width:1100px){
  .cc-atlas-header{align-items:flex-start}
  .cc-atlas-coordinate{display:none}
- .cc-atlas-navigation nav.main-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .cc-atlas-navigation nav.main-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  .cc-atlas-navigation nav.main-tabs>button#tabTransportation,
  .cc-atlas-navigation nav.main-tabs>button#tabWeather,
  .cc-atlas-navigation nav.main-tabs>button#tabNews{grid-column:span 1!important}
@@ -6794,7 +6792,7 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
  .cc-atlas-footer{flex-wrap:wrap;font-size:7px}
 }
 @media(max-width:390px){
- .cc-atlas-navigation nav.main-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cc-atlas-navigation nav.main-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  .cc-atlas-navigation nav.main-tabs>button#tabTransportation,
  .cc-atlas-navigation nav.main-tabs>button#tabWeather,
  .cc-atlas-navigation nav.main-tabs>button#tabNews{grid-column:span 1!important}
@@ -7069,40 +7067,40 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
     </div>
   </div>
   <div class="cc-atlas-blueprint-rule"><span>DESTINATION INDEX</span><span>SELECT A NODE TO ENTER</span><span>CC—2027</span></div>
-  <nav aria-label="Arcade sections" class="main-tabs">
-<button data-atlas-index="01" class="active cc-home-primary" id="tabLanding" onclick="switchMainTab('landing')"><svg aria-hidden="true" class="cc-home-luxe-icon" viewbox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.2 21v-6.2h5.6V21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path><path d="m3 10.5 9-7.5 9 7.5" fill="none" stroke="#d9c18b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><span>Home</span></button>
-<button data-atlas-index="02" id="tabNewsCoverage" onclick="switchMainTab('newsCoverage')">24/7 News Coverage</button>
-<button data-atlas-index="03" class="active" id="tabArcade" onclick="switchMainTab('arcade')">Arcade</button>
-<button data-atlas-index="04" id="tabAudio" onclick="switchMainTab('audio')">Audiobooks &amp; Inspiration</button>
-<button data-atlas-index="05" id="tabBadges" onclick="switchMainTab('badges')">Badges &amp; Certificates</button>
-<button data-atlas-index="06" id="tabBreak" onclick="switchMainTab('break')">Break lounge</button>
-<button data-atlas-index="07" id="tabAI" onclick="switchMainTab('ai')">Calvin &amp; Co. AI Assistant</button>
-<button data-atlas-index="08" id="tabBanking" onclick="switchMainTab('banking')">Calvin &amp; Co. Banking</button>
-<button data-atlas-index="09" id="tabBettingTable" onclick="switchMainTab('bettingTable')">Calvin &amp; Co. Betting Table</button>
-<button data-atlas-index="10" id="tabEatery" onclick="switchMainTab('eatery')">Calvin &amp; Co. Eatery</button>
-<button data-atlas-index="11" id="tabHealthWellness" onclick="switchMainTab('healthWellness')">Calvin &amp; Co. Health &amp; Wellness</button>
-<button data-atlas-index="12" id="tabHomeSearch" onclick="switchMainTab('homeSearch')">Calvin &amp; Co. Home Search</button>
-<button data-atlas-index="13" id="tabSearchEngine" onclick="switchMainTab('searchEngine')">Calvin &amp; Co. Search engine</button>
-<button data-atlas-index="14" id="tabEstates" onclick="switchMainTab('estates')">Calvin &amp; Co. Short Stays</button>
-<button data-atlas-index="15" id="tabSocial" onclick="switchMainTab('social')">Calvin &amp; Co. Social Studio</button>
-<button data-atlas-index="16" id="tabSportsArena" onclick="switchMainTab('sportsArena')">Calvin &amp; Co. Sports Center</button>
-<button data-atlas-index="17" id="tabCampus" onclick="switchMainTab('campus')">Digital campus</button>
-<button data-atlas-index="18" id="tabExecutive" onclick="switchMainTab('executive')">Executive Brief</button>
-<button data-atlas-index="19" id="tabFreetime" onclick="switchMainTab('freetime')">Free Time</button>
-<button data-atlas-index="20" id="tabCommunity" onclick="switchMainTab('community')">Live Community Chat</button>
-<button data-atlas-index="21" id="tabMarkets" onclick="switchMainTab('markets')">Market Intelligence</button>
-<button data-atlas-index="22" id="tabAccount" onclick="switchMainTab('account')">Member Account</button>
-<button data-atlas-index="23" id="tabMotivation" onclick="switchMainTab('motivation')">Motivation</button>
-<button data-atlas-index="24" id="tabMovieTheater" onclick="switchMainTab('movieTheater')">Movie Theater</button>
-<button data-atlas-index="25" id="tabJournal" onclick="switchMainTab('journal')">Private Reflections</button>
-<button data-atlas-index="26" id="tabShopping" onclick="switchMainTab('shopping')">Shopping Center</button>
-<button data-atlas-index="27" id="tabClock" onclick="switchMainTab('clock')">Sleep &amp; Restoration Suite</button>
-<button data-atlas-index="28" id="tabSoundscape" onclick="switchMainTab('soundscape')">〰️ Soundscape Studio</button>
-<button data-atlas-index="29" id="tabMaps" onclick="switchMainTab('maps')">Spatial Intelligence</button>
-<button data-atlas-index="30" id="tabCalculator" onclick="switchMainTab('calculator')">TI-84 Evo Graphing Lab</button>
-<button data-atlas-index="31" id="tabTransportation" onclick="switchMainTab('transportation')">Transportation</button>
-<button data-atlas-index="32" id="tabWeather" onclick="switchMainTab('weather')">Weather</button>
-<button data-atlas-index="33" id="tabNews" onclick="switchMainTab('news')">World News</button>
+  <nav class="main-tabs">
+                <button data-atlas-index="01" class="active cc-home-primary" id="tabLanding" onclick="switchMainTab('landing')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><svg aria-hidden="true" class="cc-home-luxe-icon" viewbox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.2 21v-6.2h5.6V21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"></path><path d="m3 10.5 9-7.5 9 7.5" fill="none" stroke="#d9c18b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg><span class="cc-tab-label">Home</span></button>
+                <button data-atlas-index="02" id="tabNewsCoverage" onclick="switchMainTab('newsCoverage')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">24/7 News Coverage</span></button>
+                <button data-atlas-index="03" id="tabAI" onclick="switchMainTab('ai')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">AI Assistant</span></button>
+                <button data-atlas-index="04" id="tabArcade" onclick="switchMainTab('arcade')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Arcade</span></button>
+                <button data-atlas-index="05" id="tabAudio" onclick="switchMainTab('audio')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Audiobooks &amp; Inspiration</span></button>
+                <button data-atlas-index="06" id="tabBadges" onclick="switchMainTab('badges')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Badges &amp; Certificates</span></button>
+                <button data-atlas-index="07" id="tabBanking" onclick="switchMainTab('banking')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Banking</span></button>
+                <button data-atlas-index="08" id="tabBettingTable" onclick="switchMainTab('bettingTable')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Betting Table</span></button>
+                <button data-atlas-index="09" id="tabBreak" onclick="switchMainTab('break')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Break Lounge</span></button>
+                <button data-atlas-index="10" id="tabSearchEngine" onclick="switchMainTab('searchEngine')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Central Search</span></button>
+                <button data-atlas-index="11" id="tabCampus" onclick="switchMainTab('campus')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Digital Campus</span></button>
+                <button data-atlas-index="12" id="tabEatery" onclick="switchMainTab('eatery')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Eatery</span></button>
+                <button data-atlas-index="13" id="tabExecutive" onclick="switchMainTab('executive')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Executive Brief</span></button>
+                <button data-atlas-index="14" id="tabFreetime" onclick="switchMainTab('freetime')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Free Time</span></button>
+                <button data-atlas-index="15" id="tabHealthWellness" onclick="switchMainTab('healthWellness')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Health &amp; Wellness</span></button>
+                <button data-atlas-index="16" id="tabHomeSearch" onclick="switchMainTab('homeSearch')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Home Search</span></button>
+                <button data-atlas-index="17" id="tabCommunity" onclick="switchMainTab('community')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Live Community Chat</span></button>
+                <button data-atlas-index="18" id="tabMarkets" onclick="switchMainTab('markets')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Market Intelligence</span></button>
+                <button data-atlas-index="19" id="tabAccount" onclick="switchMainTab('account')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Member Account</span></button>
+                <button data-atlas-index="20" id="tabMotivation" onclick="switchMainTab('motivation')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Motivation</span></button>
+                <button data-atlas-index="21" id="tabMovieTheater" onclick="switchMainTab('movieTheater')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Movie Theater</span></button>
+                <button data-atlas-index="22" id="tabJournal" onclick="switchMainTab('journal')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Private Reflections</span></button>
+                <button data-atlas-index="23" id="tabShopping" onclick="switchMainTab('shopping')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Shopping Center</span></button>
+                <button data-atlas-index="24" id="tabEstates" onclick="switchMainTab('estates')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Short Stays</span></button>
+                <button data-atlas-index="25" id="tabClock" onclick="switchMainTab('clock')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Sleep &amp; Restoration Suite</span></button>
+                <button data-atlas-index="26" id="tabSocial" onclick="switchMainTab('social')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Social Studio</span></button>
+                <button data-atlas-index="27" id="tabSoundscape" onclick="switchMainTab('soundscape')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Soundscape Studio</span></button>
+                <button data-atlas-index="28" id="tabMaps" onclick="switchMainTab('maps')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Spatial Intelligence</span></button>
+                <button data-atlas-index="29" id="tabSportsArena" onclick="switchMainTab('sportsArena')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Sports Center</span></button>
+                <button data-atlas-index="30" id="tabCalculator" onclick="switchMainTab('calculator')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">TI-84 Evo Graphing Lab</span></button>
+                <button data-atlas-index="31" id="tabTransportation" onclick="switchMainTab('transportation')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Transportation</span></button>
+                <button data-atlas-index="32" id="tabWeather" onclick="switchMainTab('weather')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">Weather</span></button>
+                <button data-atlas-index="33" id="tabNews" onclick="switchMainTab('news')"><span class="cc-tab-thinking-shimmer" aria-hidden="true"></span><span class="cc-tab-label">World News</span></button>
 </nav>
   <div class="cc-atlas-footer"><span>CALVIN &amp; CO. CENTRAL</span><span>YOUR ENTIRE WORLD | ALL WITHIN REACH</span><span>DESIGNED TO CONNECT</span></div>
 </section><section aria-label="Calvin &amp; Co. Search engine" class="hidden" id="searchEngineTab"><div class="cc-search-shell"><div class="cc-search-topline"><span class="cc-search-live-dot"></span> CALVIN &amp; CO. INTELLIGENCE <span class="cc-search-topline-rule"></span><span>WEB DISCOVERY</span></div><header class="cc-search-hero"><div class="cc-search-monogram">C<span>&amp;</span>C</div><div class="cc-search-eyebrow">A CLEARER WAY TO EXPLORE WHAT'S OUT THERE</div><h1>Calvin &amp; Co. <em>Search Engine</em></h1><p>Explore the web. Find answers. Discover what matters.</p></header><form class="cc-search-form" id="ccSearchForm" role="search"><label class="cc-search-label" for="ccSearchQuery">WHAT ARE YOU LOOKING FOR?</label><div class="cc-search-inputrow"><span aria-hidden="true" class="cc-search-glass">⌕</span><input autocomplete="off" id="ccSearchQuery" placeholder="What would you like to search for?" required="" type="search"/></div><div class="cc-search-controlrow"><div class="cc-search-options"><label for="ccSearchProvider">SEARCH SERVICE</label><select id="ccSearchProvider"><option value="google">Google</option><option value="bing">Microsoft Bing</option><option value="yahoo">Yahoo</option><option value="duckduckgo">DuckDuckGo</option></select></div><div class="cc-search-options cc-browser-options"><label for="ccBrowserChoice">BROWSER</label><select id="ccBrowserChoice"><option value="safari">Apple Safari</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="firefox">Mozilla Firefox</option></select></div><button class="cc-search-submit" type="submit">SEARCH </button></div><p class="cc-search-browser-note">Your search opens in a separate window using your device's current browser. The browser choice is a preference; websites cannot force a search to launch in another installed browser.</p></form><div class="cc-search-shortcuts"><div class="cc-search-section-label">EXPLORE POPULAR DESTINATIONS</div><div class="cc-search-chiprow"><button data-query="latest technology news" type="button">Technology</button><button data-query="world news today" type="button">World news</button><button data-query="weather forecast" type="button">Weather</button><button data-query="travel inspiration destinations" type="button">Travel</button><button data-query="science discoveries" type="button">Science</button><button data-query="business and finance news" type="button">Business</button></div></div><div class="cc-search-footer"><span>PRIVATE BY DESIGN</span><span>POWERED BY YOUR CHOSEN SEARCH PROVIDER</span><span>CALVIN &amp; CO. CENTRAL</span></div></div></section><section aria-label="Calvin &amp; Co. Travel and Transportation Concierge" class="hidden" id="transportationTab"><style>
@@ -7285,9 +7283,14 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
   return urls[provider]||null;
  }
  function openConcierge(provider,url,details){
-  const w=window.open('about:blank','CalvinCoEstates'+provider.replace(/[^a-z0-9]/gi,''),'popup=yes,width=1180,height=850,resizable=yes,scrollbars=yes');if(!w){alert('Please allow pop-ups for Calvin & Co. Central.');return;}
+  const mobile=window.matchMedia('(max-width: 768px), (pointer: coarse)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);const w=mobile?window.open('about:blank','CalvinCoExternalWindow'):window.open('about:blank','CalvinCoExternalWindow','width=1180,height=850,resizable=yes,scrollbars=yes');if(!w){alert('Your browser blocked the Calvin & Co. destination window. Allow pop-ups for this site, then tap the provider button again.');return;}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  w.document.open();w.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(provider)+' | Calvin &amp; Co. Estates</title><style>body{margin:0;background:#09110d;color:#f4efe4;font:14px Arial;padding:28px}.shell{max-width:720px;margin:5vh auto;border:1px solid #d8c18e66;border-radius:16px;padding:28px;background:linear-gradient(145deg,#1b2920,#09100c)}.eyebrow{font-size:10px;letter-spacing:.23em;color:#d8c18e}h1{font:400 32px Georgia,serif}.brief{white-space:pre-line;background:#080e0b;border:1px solid #d8c18e44;border-radius:9px;padding:16px;line-height:1.8;color:#e9e4d8}p{color:#c0c8bd;line-height:1.7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button,a{border:0;border-radius:6px;padding:13px 16px;background:#dcc995;color:#161a14;font-weight:700;text-decoration:none;cursor:pointer}.note{font-size:11px;color:#aab4a8}</style></head><body><main class="shell"><div class="eyebrow">CALVIN &amp; CO. SHORT STAYS · PRIVATE CONCIERGE</div><h1>'+esc(provider)+'</h1><p>Your search brief is ready. The provider controls its own inventory, availability, pricing, and booking flow.</p><div class="brief" id="brief">'+esc(details)+'</div><div class="actions"><button id="copy">COPY SEARCH DETAILS</button><a href="'+esc(url)+'" target="_self" rel="noopener">CONTINUE TO '+esc(provider.toUpperCase())+' ↗</a></div><p class="note">Some platforms do not expose a public prefilled booking link. Confirm your details and final price on the provider site.</p></main><script>document.getElementById("copy").onclick=()=>navigator.clipboard?.writeText(document.getElementById("brief").innerText).then(()=>document.getElementById("copy").textContent="COPIED").catch(()=>alert("Select and copy the search details above."));<\/script>\n
+  w.document.open();w.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(provider)+' | Calvin &amp; Co. Estates</title><style>body{margin:0;background:#09110d;color:#f4efe4;font:14px Arial;padding:28px}.shell{max-width:720px;margin:5vh auto;border:1px solid #d8c18e66;border-radius:16px;padding:28px;background:linear-gradient(145deg,#1b2920,#09100c)}.eyebrow{font-size:10px;letter-spacing:.23em;color:#d8c18e}h1{font:400 32px Georgia,serif}.brief{white-space:pre-line;background:#080e0b;border:1px solid #d8c18e44;border-radius:9px;padding:16px;line-height:1.8;color:#e9e4d8}p{color:#c0c8bd;line-height:1.7}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}button,a{border:0;border-radius:6px;padding:13px 16px;background:#dcc995;color:#161a14;font-weight:700;text-decoration:none;cursor:pointer}.note{font-size:11px;color:#aab4a8}</style></head><body><main class="shell"><div class="eyebrow">CALVIN &amp; CO. SHORT STAYS · PRIVATE CONCIERGE</div><h1>'+esc(provider)+'</h1><p>Your search brief is ready. The provider controls its own inventory, availability, pricing, and booking flow.</p><div class="brief" id="brief">'+esc(details)+'</div><div class="actions"><button id="copy">COPY SEARCH DETAILS</button><a href="'+esc(url)+'" target="_self" rel="noopener">CONTINUE TO '+esc(provider.toUpperCase())+' ↗</a></div><p class="note">Some platforms do not expose a public prefilled booking link. Confirm your details and final price on the provider site.</p></main><script>document.getElementById("copy").onclick=()=>navigator.clipboard?.writeText(document.getElementById("brief").innerText).then(()=>document.getElementById("copy").textContent="COPIED").catch(()=>alert("Select and copy the search details above."));<\/script>\n');w.document.close();
+ }
+ root.querySelectorAll('[data-eg-url]').forEach(b=>b.addEventListener('click',()=>{const details=brief();if(!details)return;const searchUrl=buildProviderSearchUrl(b.dataset.egName)||b.dataset.egUrl;openConcierge(b.dataset.egName,searchUrl,details);}));
+})();
+</script>
+
 <style id="cc-radio-artwork-centered-rgb-rings">
 /* Artwork is the centerpiece: contained by the orbital arcs on desktop and mobile. */
 #musicDock .cc-radio-visual{
@@ -7438,11 +7441,7 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 }
 </style>
 
-</body></html>');w.document.close();
- }
- root.querySelectorAll('[data-eg-url]').forEach(b=>b.addEventListener('click',()=>{const details=brief();if(!details)return;const searchUrl=buildProviderSearchUrl(b.dataset.egName)||b.dataset.egUrl;openConcierge(b.dataset.egName,searchUrl,details);}));
-})();
-</script></section><style id="cc-betting-table-interaction-finish">
+</section><style id="cc-betting-table-interaction-finish">
 #bettingTableTab .cc-bet-direct{appearance:none;cursor:pointer;width:100%;font:inherit;font-size:.72rem;letter-spacing:.12em;background:transparent;border:1px solid rgba(216,189,130,.24);border-radius:9px;padding:11px 12px;transition:background .22s,border-color .22s,color .22s,transform .22s}
 #bettingTableTab .cc-bet-direct:hover,#bettingTableTab .cc-bet-direct:focus-visible{background:rgba(216,189,130,.1);border-color:rgba(216,189,130,.72);color:#fff0c5;transform:translateY(-1px);outline:none}
 #bettingTableTab button:focus-visible{outline:2px solid #8de5df;outline-offset:3px}
@@ -11038,46 +11037,104 @@ nav.main-tabs button{
 }
 /* Final three destinations form a balanced executive rail across the bottom. */
 nav.main-tabs button:nth-last-child(-n+3){grid-column:span 7!important;}
-/* A single razor-thin light blade travels across the surface. No radial bloom, circular glare or blurred halo. */
+/* Calm, full-surface thinking shimmer: a broad soft gradient, never a travelling bubble or thin blade. */
 nav.main-tabs button:before{
   content:""!important;position:absolute!important;z-index:2!important;pointer-events:none!important;
-  top:0!important;left:-145%!important;width:118%!important;height:1px!important;
-  opacity:0!important;transform:translateX(0) skewX(-28deg)!important;
-  background:linear-gradient(90deg,transparent 0%,rgba(117,245,224,.08) 18%,#9af5e5 43%,#fff1c7 51%,#78dcca 60%,transparent 100%)!important;
-  box-shadow:0 0 0 0 transparent!important;filter:none!important;
-  transition:left .72s cubic-bezier(.18,.72,.2,1),opacity .18s ease!important;
+  inset:0!important;width:auto!important;height:auto!important;left:0!important;top:0!important;
+  opacity:0!important;transform:none!important;border:0!important;border-radius:inherit!important;
+  background:linear-gradient(108deg,
+    transparent 0%,
+    rgba(116,231,213,.015) 28%,
+    rgba(116,231,213,.10) 42%,
+    rgba(236,222,185,.19) 50%,
+    rgba(116,231,213,.10) 58%,
+    transparent 74%)!important;
+  background-size:240% 100%!important;background-position:135% 0!important;
+  box-shadow:none!important;filter:none!important;
+  transition:opacity .5s ease!important;
 }
 nav.main-tabs button:after{
   content:""!important;position:absolute!important;z-index:1!important;pointer-events:none!important;
-  top:0!important;right:0!important;width:0!important;height:100%!important;
-  opacity:0!important;border-right:1px solid rgba(143,244,225,.0)!important;
-  background:linear-gradient(180deg,rgba(255,235,190,.95),rgba(110,232,211,.62) 48%,rgba(255,235,190,.08))!important;
-  transition:opacity .25s ease!important;
+  inset:1px!important;width:auto!important;height:auto!important;left:1px!important;top:1px!important;
+  border:1px solid rgba(143,244,225,0)!important;border-radius:inherit!important;
+  opacity:0!important;transform:none!important;
+  background:linear-gradient(135deg,rgba(111,225,208,.045),transparent 42%,rgba(220,197,139,.035))!important;
+  box-shadow:inset 0 0 0 1px rgba(235,255,248,0)!important;
+  transition:opacity .9s ease,border-color .9s ease!important;
+}
+@keyframes ccNavigationThinkingShimmer{
+  0%{background-position:135% 0;opacity:0}
+  14%{opacity:.7}
+  58%{opacity:.82}
+  100%{background-position:-135% 0;opacity:0}
+}
+@keyframes ccNavigationThinkingGlow{
+  0%,100%{opacity:.12}
+  50%{opacity:.58}
 }
 nav.main-tabs button:hover,nav.main-tabs button:focus-visible{
-  color:#f0f5f0!important;
-  border-color:rgba(125,235,215,.72)!important;
-  background:linear-gradient(110deg,rgba(24,65,63,.98),rgba(18,43,47,.98) 54%,rgba(33,48,43,.98))!important;
-  transform:translateY(-2px)!important;
-  box-shadow:inset 0 1px rgba(232,255,247,.13),inset 0 -1px rgba(0,0,0,.5),
-    0 0 0 1px rgba(110,224,205,.16),0 7px 0 -5px rgba(112,226,207,.85),0 12px 22px rgba(0,0,0,.3)!important;
+  color:#f0f5f0!important;border-color:rgba(125,235,215,.62)!important;
+  background:linear-gradient(110deg,rgba(22,53,53,.98),rgba(14,35,39,.98) 54%,rgba(27,47,44,.98))!important;
+  transform:none!important;
+  box-shadow:inset 0 1px rgba(232,255,247,.11),inset 0 -1px rgba(0,0,0,.48),
+    0 0 0 1px rgba(110,224,205,.12),0 8px 20px rgba(0,0,0,.26)!important;
   outline:none!important;
 }
-nav.main-tabs button:hover:before,nav.main-tabs button:focus-visible:before{left:135%!important;opacity:1!important;}
-nav.main-tabs button:hover:after,nav.main-tabs button:focus-visible:after{opacity:.9!important;}
-nav.main-tabs button.active,nav.main-tabs button[aria-current="page"]{
-  color:#f1eee4!important;border-color:rgba(218,190,126,.68)!important;
-  background:linear-gradient(135deg,rgba(75,83,61,.48),rgba(20,48,43,.96) 58%,rgba(13,29,30,.98))!important;
-  box-shadow:inset 0 1px rgba(255,244,213,.12),inset 0 -1px rgba(0,0,0,.5),
-    0 0 0 1px rgba(218,190,126,.12),0 5px 0 -4px rgba(218,190,126,.9)!important;
+nav.main-tabs button:hover:before,nav.main-tabs button:focus-visible:before{
+  opacity:1!important;
+  animation:ccNavigationThinkingShimmer 6.8s cubic-bezier(.42,0,.28,1) infinite!important;
 }
-nav.main-tabs button.active:before{opacity:.35!important;left:-115%!important;}
-nav.main-tabs button:focus-visible{outline:1px solid #b8f4e5!important;outline-offset:3px!important;}
+nav.main-tabs button:hover:after,nav.main-tabs button:focus-visible:after{
+  opacity:1!important;border-color:rgba(126,231,214,.32)!important;
+  animation:ccNavigationThinkingGlow 5.6s ease-in-out infinite!important;
+}
+nav.main-tabs button.active:before{opacity:0!important;animation:none!important}
+nav.main-tabs button.active:hover:before,nav.main-tabs button.active:focus-visible:before{
+  opacity:1!important;animation:ccNavigationThinkingShimmer 6.8s cubic-bezier(.42,0,.28,1) infinite!important;
+}
+nav.main-tabs button:focus-visible{outline:1px solid #b8f4e5!important;outline-offset:3px!important}
 @media(max-width:1180px){nav.main-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}nav.main-tabs button,nav.main-tabs button:nth-last-child(-n+3){grid-column:span 1!important}}
 @media(max-width:760px){nav.main-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:10px!important;gap:7px!important}nav.main-tabs button{min-height:58px!important;font-size:.73rem!important;padding:10px 7px!important}}
 @media(max-width:480px){nav.main-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}nav.main-tabs button{min-height:56px!important}}
-@media(prefers-reduced-motion:reduce){nav.main-tabs button,nav.main-tabs button:before,nav.main-tabs button:after{transition:none!important;animation:none!important}nav.main-tabs button:hover:before,nav.main-tabs button:focus-visible:before{left:0!important}}
-</style><style id="cc-central-member-header-layout">
+@media(prefers-reduced-motion:reduce){
+  nav.main-tabs button,nav.main-tabs button:before,nav.main-tabs button:after{transition:none!important;animation:none!important}
+}
+</style>
+<style id="cc-tab-thinking-shimmer-overlay">
+/* A one-pass glare sweeps over a tab only while it is hovered or keyboard-focused. */
+nav.main-tabs button>.cc-tab-thinking-shimmer{
+  position:absolute!important;z-index:1!important;inset:0!important;display:block!important;
+  width:auto!important;height:auto!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:inherit!important;pointer-events:none!important;
+  opacity:0;transform:none!important;filter:none!important;box-shadow:none!important;
+  background:linear-gradient(108deg,transparent 0%,rgba(116,231,213,.08) 36%,rgba(255,248,224,.62) 50%,rgba(116,231,213,.08) 64%,transparent 76%);
+  background-size:240% 100%!important;background-position:135% 0;
+  animation:none!important;
+}
+nav.main-tabs button>.cc-tab-label,nav.main-tabs button>svg{position:relative!important;z-index:2!important}
+nav.main-tabs button:hover>.cc-tab-thinking-shimmer,
+nav.main-tabs button:focus-visible>.cc-tab-thinking-shimmer{
+  animation:ccTabHoverGlare 1.5s cubic-bezier(.42,0,.28,1) 1 both!important;
+}
+/* Keep each index badge fixed, even when a selected tab is hovered. */
+.cc-atlas-navigation nav.main-tabs>button:hover:before,
+.cc-atlas-navigation nav.main-tabs>button:focus-visible:before,
+.cc-atlas-navigation nav.main-tabs>button.active:hover:before,
+.cc-atlas-navigation nav.main-tabs>button.active:focus-visible:before{
+  opacity:.75!important;animation:none!important;transform:none!important;background:none!important;
+}
+@keyframes ccTabHoverGlare{
+  0%{background-position:135% 0;opacity:0}
+  18%{opacity:.92}
+  100%{background-position:-135% 0;opacity:0}
+}
+/* Remove generated index badges; hover glare uses its own child overlay. */
+.cc-atlas-navigation nav.main-tabs>button[data-atlas-index]::before{
+  content:none!important;display:none!important;animation:none!important;transform:none!important;
+}nav.main-tabs button.cc-tab-glare-playing>.cc-tab-thinking-shimmer{
+  animation:ccTabHoverGlare 1.5s cubic-bezier(.42,0,.28,1) 1 both!important;
+}</style>
+<style id="cc-central-member-header-layout">
 /* Keep the edition label in its original header position for signed-out visitors.
    Once authenticated, place it in its own centered line below the glowing member badge. */
 .cc-obsidian-hero:not(.member-authenticated) .cc-hero-edition {
@@ -11141,7 +11198,7 @@ nav.main-tabs > button::after {
 }
 </style><script id="cc-central-reliable-tab-navigation">
 (() => {
-  const nav = document.querySelector('nav.main-tabs[aria-label="Arcade sections"]');
+  const nav = document.querySelector('.cc-atlas-navigation nav.main-tabs');
   if (!nav || nav.dataset.ccReliableNavigation === 'enabled') return;
   nav.dataset.ccReliableNavigation = 'enabled';
 
@@ -11484,7 +11541,7 @@ nav.main-tabs > button::after {
     const input = document.getElementById('ccTabSearch');
     const results = document.getElementById('ccTabSearchResults');
     const clear = document.getElementById('ccTabSearchClear');
-    const nav = document.querySelector('nav.main-tabs[aria-label="Arcade sections"]');
+    const nav = document.querySelector('.cc-atlas-navigation nav.main-tabs');
     if (!input || !results || !nav || input.dataset.ccFinderReady) return;
     input.dataset.ccFinderReady = '1';
 
@@ -17316,4 +17373,20 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 }
 </style>
 
+<script id="cc-mobile-tab-glare">
+(()=>{
+  const tabs=document.querySelectorAll('.cc-atlas-navigation nav.main-tabs>button');
+  tabs.forEach(tab=>{
+    tab.addEventListener('pointerdown',event=>{
+      if(event.pointerType!=='touch'&&event.pointerType!=='pen')return;
+      tab.classList.remove('cc-tab-glare-playing');
+      void tab.offsetWidth;
+      tab.classList.add('cc-tab-glare-playing');
+    },{passive:true});
+    tab.addEventListener('animationend',event=>{
+      if(event.animationName==='ccTabHoverGlare')tab.classList.remove('cc-tab-glare-playing');
+    });
+  });
+})();
+</script>
 </body></html>
