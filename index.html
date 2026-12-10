@@ -7101,7 +7101,7 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
     <div class="cc-atlas-coordinate" aria-hidden="true">
       <span>DESIGN COORDINATES</span>
       <b>40.7530° N / 73.9785° W<br>40.7644° N / 73.9772° W</b>
-      <i>CONCEPT → SYSTEM → EXPERIENCE</i>
+      <i>CONCEPT <span aria-hidden="true" style="color:inherit;font-size:.58em;display:inline-block;vertical-align:0.12em;line-height:1;padding:0 .48em">●</span> SYSTEM <span aria-hidden="true" style="color:inherit;font-size:.58em;display:inline-block;vertical-align:0.12em;line-height:1;padding:0 .48em">●</span> EXPERIENCE</i>
     </div>
   </div>
   <div class="cc-atlas-blueprint-rule"><span>DESTINATION INDEX</span><span>SELECT A NODE TO ENTER</span><span>CC—2027</span></div>
@@ -16154,7 +16154,47 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    .summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 14px;color:#d8c79f;font-size:11px;letter-spacing:.1em}.list{display:grid;gap:10px}.place{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1px solid #bda36d66;background:linear-gradient(145deg,#1b241d,#0e1510);box-shadow:inset 0 0 28px #0004}.rank{width:36px;height:36px;border:1px solid #bda36d99;border-radius:50%;display:grid;place-items:center;color:#e2cb94;font:16px Georgia,serif}.name{font:normal 19px Georgia,serif;color:#f5eddf;line-height:1.3}.address{margin-top:5px;color:#aead9f;font-size:11px;line-height:1.5}.distance{white-space:nowrap;text-align:right;color:#e0c88f;font:13px Georgia,serif}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px}.actions a{color:#e6d5ad;text-decoration:none;border-bottom:1px solid #bda36d88;font-size:10px;letter-spacing:.1em;padding-bottom:3px}
    .state{margin:18px 0;padding:26px 22px;text-align:center;border:1px solid #bda36d66;background:#111a14;color:#c9c4b5;line-height:1.7}.cinema-loader{width:74px;height:74px;margin:0 auto 16px;position:relative;border:1px solid #cbb47755;border-radius:50%;display:grid;place-items:center}.cinema-loader:before,.cinema-loader:after{content:"";position:absolute;inset:7px;border:1px solid transparent;border-top-color:#e2cb94;border-right-color:#bda36d;border-radius:50%;animation:cinemaSpin 1.7s linear infinite}.cinema-loader:after{inset:15px;border-top-color:#f2e4c3;border-right-color:#8d7548;animation-duration:1.15s;animation-direction:reverse}.cinema-loader span{font:20px Georgia,serif;color:#e2cb94;letter-spacing:.04em}.loading-brand{display:block;margin-bottom:7px;color:#dfc98f;font:10px Georgia,serif;letter-spacing:.2em}@keyframes cinemaSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.cinema-loader:before,.cinema-loader:after{animation:none}}.footer{text-align:center;color:#898c7e;font-size:9px;letter-spacing:.16em;line-height:1.8;margin:30px 0 8px}
    @media(max-width:560px){body{padding:16px 12px}.place{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:13px}.rank{width:29px;height:29px;font-size:13px}.distance{grid-column:2;text-align:left;font-size:12px}.name{font-size:17px}.summary{font-size:10px}}
-   </style></head><body><main class="shell"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">DISCOVER NEAR YOU</div><h1>Nearby cinemas &amp; drive-ins</h1><p class="sub" id="intro">Searching for theaters and drive-ins within 50 miles, nearest first.</p><div class="summary" id="summary"><span>50-MILE SEARCH RADIUS</span><span>NEAREST FIRST</span></div><div class="state" id="state" role="status" aria-live="polite"><div class="cinema-loader" aria-hidden="true"><span>C&amp;C</span></div><span class="loading-brand">CALVIN &amp; CO. PICTURES</span><span id="stateMessage">Preparing your nearby cinema list…</span></div><div class="list" id="list"></div><div class="footer">CALVIN &amp; CO. · YOUR ENTIRE WORLD | ALL WITHIN REACH</div></main></body></html>`);
+   </style>
+<style id="cc-ai-minimized-plus-centered">
+/* Center the restore (+) control in the minimized floating capsule on every viewport. */
+#cc-unified-floating-tools.cc-tools-minimized{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:48px!important;
+  min-width:48px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0!important;
+  gap:0!important;
+}
+#cc-unified-floating-tools.cc-tools-minimized #cc-floating-tools-hide{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:29px!important;
+  min-width:29px!important;
+  height:29px!important;
+  min-height:29px!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:29px!important;
+  text-align:center!important;
+}
+@media(max-width:600px){
+  #cc-unified-floating-tools.cc-tools-minimized{
+    width:48px!important;min-width:48px!important;
+    height:40px!important;min-height:40px!important;
+    padding:0!important;
+  }
+  #cc-unified-floating-tools.cc-tools-minimized #cc-floating-tools-hide{
+    margin:0!important;
+  }
+}
+</style>
+</head><body><main class="shell"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">DISCOVER NEAR YOU</div><h1>Nearby cinemas &amp; drive-ins</h1><p class="sub" id="intro">Searching for theaters and drive-ins within 50 miles, nearest first.</p><div class="summary" id="summary"><span>50-MILE SEARCH RADIUS</span><span>NEAREST FIRST</span></div><div class="state" id="state" role="status" aria-live="polite"><div class="cinema-loader" aria-hidden="true"><span>C&amp;C</span></div><span class="loading-brand">CALVIN &amp; CO. PICTURES</span><span id="stateMessage">Preparing your nearby cinema list…</span></div><div class="list" id="list"></div><div class="footer">CALVIN &amp; CO. · YOUR ENTIRE WORLD | ALL WITHIN REACH</div></main></body></html>`);
    w.document.close();
    try{w.focus();}catch(_){}
    return w;
@@ -17997,6 +18037,25 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 }
 @media(max-width:380px){
   #movieTheaterTab .ccmt-heritage-footer{width:92%!important; margin-top:17px!important;}
+}
+</style>
+
+<style id="cc-ai-minimize-no-circle-fix">
+/* Remove the circular chrome from the AI minimize/restore control only. */
+#cc-floating-tools-hide{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#cc-floating-tools-hide:hover,
+#cc-floating-tools-hide:focus-visible{
+  outline:none!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#91efd7!important;
 }
 </style>
 </body></html>
