@@ -18690,6 +18690,43 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 }
 </style>
 <style id="cc-ai-launcher-startup-guard">.cc-ai-float.cc-ai-pending{visibility:hidden!important}</style>
+
+<script id="cc-enter-to-search-controller">
+(function(){
+  if(window.__ccEnterToSearchReady)return;
+  window.__ccEnterToSearchReady=true;
+
+  document.addEventListener('keydown',function(event){
+    if(event.key!=='Enter'||event.isComposing||event.shiftKey||event.ctrlKey||event.altKey||event.metaKey)return;
+    const field=event.target;
+    if(!(field instanceof HTMLInputElement))return;
+
+    // These fields already have their own Enter behavior; do not double-submit.
+    if(['ccTabSearch','ccShoppingQuery','eaterySearch'].includes(field.id))return;
+
+    // Search forms submit through their existing submit handlers, exactly like the button.
+    if(field.type==='search'&&field.form){
+      event.preventDefault();
+      if(typeof field.form.requestSubmit==='function')field.form.requestSubmit();
+      else field.form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+      return;
+    }
+
+    // Standalone search/action rows without a form.
+    if(field.id==='saTicketQuery'){
+      event.preventDefault();
+      document.getElementById('saFindTickets')?.click();
+      return;
+    }
+    if(field.id==='musicLink'){
+      event.preventDefault();
+      document.querySelector('.music-link-row .music-load')?.click();
+      return;
+    }
+  },true);
+})();
+</script>
+
 </body></html>
 
 <style id="ccmt-footer-exact-mobile-composition">
