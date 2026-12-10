@@ -17633,7 +17633,16 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   }
 
   castButton.addEventListener('click', function(){
+    var type = deviceType();
     var target = chooseMedia();
+
+    // Windows protects system-level shortcuts from webpages. A page cannot
+    // synthesize Win+K or open the Connect flyout, so route Windows users
+    // straight to the exact OS shortcut instead of showing the Chromecast picker.
+    if (type === 'windows') {
+      setStatus('Windows wireless display: press Windows + K on your keyboard, then select your TV or wireless display. Windows does not allow websites to launch this system panel automatically.');
+      return;
+    }
 
     // Prefer the Google Cast sender SDK when it is initialized. requestSession()
     // is deliberately invoked immediately in this click handler (not after a timer).
