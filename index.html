@@ -17492,7 +17492,10 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 }
 #musicDock button.music-load:hover,
 #musicDock button.music-load:focus-visible{
-  background:linear-gradient(135deg,#fff8df 0%,#f3d58e 36%,#c49a4d 100%)!important;
+  background:
+    radial-gradient(ellipse 34% 72% at 0% 0%,rgba(255,255,238,.98) 0%,rgba(255,248,220,.82) 34%,rgba(255,248,220,0) 100%),
+    radial-gradient(ellipse 34% 72% at 100% 0%,rgba(255,255,238,.98) 0%,rgba(255,248,220,.82) 34%,rgba(255,248,220,0) 100%),
+    linear-gradient(180deg,#f3d58e 0%,#c49a4d 100%)!important;
   color:#101810!important;
   border-color:#fff7dc!important;
   outline:2px solid #f3d58e!important;
@@ -18632,6 +18635,127 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 @media(prefers-reduced-motion:reduce){
   #musicDock .cc-radio-kicker .cc-radio-live,
   #musicDock .cc-radio-kicker .cc-radio-live::after{animation:none!important}
+}
+</style>
+
+
+<style id="cc-radio-load-soundtrack-heritage-serif">
+/* Load Soundtrack: refined heritage-luxury serif typography. */
+#musicDock button.music-load{
+  font-family:"Bodoni 72","Didot","Bodoni MT","Times New Roman",serif!important;
+  font-size:.82rem!important;
+  font-weight:600!important;
+  letter-spacing:.19em!important;
+  line-height:1.25!important;
+  text-transform:uppercase!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+#musicDock button.music-load span{
+  font-family:"Bodoni 72","Didot","Bodoni MT","Times New Roman",serif!important;
+  font-weight:600!important;
+}
+</style>
+
+
+<style id="cc-radio-load-button-corner-shine">
+/* Keep the button's gold finish; confine the shine to its two upper corners. */
+#musicDock button.music-load{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  text-shadow:none!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.16)!important;
+}
+#musicDock button.music-load span{
+  display:none!important; /* remove the external-link arrow */
+}
+#musicDock button.music-load::before,
+#musicDock button.music-load::after{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  width:42px!important;
+  height:28px!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  border-radius:inherit!important;
+  opacity:.9!important;
+  filter:blur(1px)!important;
+  animation:ccRadioCornerGleam 3.2s ease-in-out infinite!important;
+}
+#musicDock button.music-load::before{
+  left:0!important;
+  background:radial-gradient(ellipse at top left,rgba(255,255,235,.9) 0%,rgba(255,246,194,.46) 32%,rgba(255,255,255,0) 76%)!important;
+}
+#musicDock button.music-load::after{
+  right:0!important;
+  background:radial-gradient(ellipse at top right,rgba(255,255,235,.9) 0%,rgba(255,246,194,.46) 32%,rgba(255,255,255,0) 76%)!important;
+  animation-delay:1.6s!important;
+}
+#musicDock button.music-load{
+  color:#172923!important;
+}
+@keyframes ccRadioCornerGleam{
+  0%,100%{opacity:.55;transform:scale(.92)}
+  50%{opacity:1;transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  #musicDock button.music-load::before,
+  #musicDock button.music-load::after{animation:none!important;opacity:.8!important}
+}
+</style>
+
+
+<style id="cc-radio-mirrored-top-corner-hover">
+#musicDock button.music-load:hover::before,
+#musicDock button.music-load:hover::after,
+#musicDock button.music-load:focus-visible::before,
+#musicDock button.music-load:focus-visible::after{
+  opacity:0!important;
+  animation:none!important;
+}
+</style>
+\n
+<style id="cc-radio-full-button-hover-normal-rest">
+/* Resting state: restore the normal gold button with no white corner accents. */
+#musicDock button.music-load{
+  background:linear-gradient(135deg,#d9bd7d 0%,#b89450 52%,#8f6d35 100%)!important;
+  box-shadow:0 2px 12px rgba(216,189,125,.22),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  filter:none!important;
+  transform:none!important;
+}
+#musicDock button.music-load::before,
+#musicDock button.music-load::after{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+  opacity:0!important;
+}
+/* Hover/focus: illuminate the entire button face evenly, not just its corners. */
+#musicDock button.music-load:hover,
+#musicDock button.music-load:focus-visible{
+  background:linear-gradient(110deg,#fff7dc 0%,#f8e7b7 24%,#f2d58f 50%,#f8e7b7 76%,#fff7dc 100%)!important;
+  border-color:#fff8df!important;
+  color:#101810!important;
+  outline:2px solid rgba(243,213,142,.9)!important;
+  outline-offset:4px!important;
+  box-shadow:
+    0 0 0 2px rgba(255,247,220,.72),
+    0 0 16px 5px rgba(255,244,210,.88),
+    0 0 34px 12px rgba(255,220,145,.66),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(142,104,43,.18)!important;
+  filter:brightness(1.06) saturate(1.08)!important;
+  transform:translateY(-2px)!important;
+}
+#musicDock button.music-load:active{
+  background:linear-gradient(110deg,#f5e5bb 0%,#e8cb8a 50%,#f5e5bb 100%)!important;
+  box-shadow:0 0 0 2px rgba(243,213,142,.8),0 0 18px 7px rgba(255,235,190,.7)!important;
+  transform:translateY(0) scale(.99)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #musicDock button.music-load{transition:none!important}
 }
 </style>
 
