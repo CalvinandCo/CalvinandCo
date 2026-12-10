@@ -16093,386 +16093,129 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 (function(){
  'use strict';
  const root=document.getElementById('movieTheaterTab');
- if(!root || root.dataset.ccmtNearbySearchReady==='1')return;
+ if(!root || root.dataset.ccmtNearbySearchReady==='1') return;
  root.dataset.ccmtNearbySearchReady='1';
-
  const $=id=>document.getElementById(id);
- const form=$('ccmt-nearby-form');
- const input=$('ccmt-nearby-query');
- const gps=$('ccmt-nearby-gps');
- const status=$('ccmt-nearby-status');
- if(!form||!input||!gps||!status)return;
-
- let pendingWindow=null, animationTimer=null, active=false;
+ const form=$('ccmt-nearby-form'), input=$('ccmt-nearby-area'), gps=$('ccmt-nearby-gps'), status=$('ccmt-nearby-status');
+ if(!form||!input||!gps||!status) return;
+ let active=false;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const isMobile=()=>window.matchMedia('(max-width:768px), (pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
+ const mobile=()=>window.matchMedia('(max-width:768px), (pointer:coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+ function setStatus(message){status.textContent=message;status.classList.add('show');}
  function setBusy(on,button){
   [form.querySelector('button[type="submit"]'),gps].filter(Boolean).forEach(b=>{
-   const busy=!!on&&(!button||b===button);
-   b.classList.toggle('is-searching',busy);
-   b.disabled=busy;
-   b.setAttribute('aria-busy',String(busy));
+   b.disabled=!!on && b===button;
+   b.classList.toggle('is-searching',!!on && b===button);
+   b.setAttribute('aria-busy',String(!!on && b===button));
   });
  }
- function setStatus(message){status.textContent=message;status.classList.add('show');}
+ function start(button){if(active)return false;active=true;setBusy(true,button);return true;}
+ function finish(){active=false;setBusy(false);}
  function openResultsWindow(){
+  // Open synchronously inside the click/submit event. Mobile browsers may render
+  // this browsing context as a tab; desktop browsers receive a compact popup.
+  let w=null;
   try{
-   // Must happen synchronously in the user's tap to satisfy mobile popup blockers.
-   const w=isMobile()
-    ?window.open('about:blank','CalvinCoCinemaFinder')
-    :window.open('about:blank','CalvinCoCinemaFinder','popup=yes,width=1180,height=850,resizable=yes,scrollbars=yes');
+   w=mobile()
+    ?window.open('about:blank','_blank')
+    :window.open('about:blank','_blank','popup=yes,width=1120,height=820,resizable=yes,scrollbars=yes');
    if(!w)return null;
-   pendingWindow=w;
    w.document.open();
    w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e0b"><title>Calvin &amp; Co. | Nearby Cinemas</title><style>
-   *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090e0b;color:#f4eddf;font-family:Arial,Helvetica,sans-serif}
-   body{padding:clamp(18px,4vw,42px);background:radial-gradient(ellipse at 50% 0%,#303a2c 0%,#151e18 38%,#090e0b 78%)}
-   .shell{width:min(100%,900px);margin:0 auto}.brand{text-align:center;color:#dfc98f;font:12px Georgia,serif;letter-spacing:.34em}
-   .eyebrow{text-align:center;margin:30px 0 10px;color:#cbb477;font-size:10px;font-weight:800;letter-spacing:.24em}
-   h1{text-align:center;font:normal clamp(30px,6vw,48px) Georgia,serif;margin:0 0 12px;color:#f5eddf}
-   .sub{text-align:center;color:#b9b7aa;font:14px/1.7 Georgia,serif;margin:0 auto 24px;max-width:620px}
-   .summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 14px;color:#d8c79f;font-size:11px;letter-spacing:.1em}
-   .list{display:grid;gap:10px}.place{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1px solid #bda36d66;background:linear-gradient(145deg,#1b241d,#0e1510);box-shadow:inset 0 0 28px #0004}
-   .rank{width:36px;height:36px;border:1px solid #bda36d99;border-radius:50%;display:grid;place-items:center;color:#e2cb94;font:16px Georgia,serif}
-   .name{font:normal 19px Georgia,serif;color:#f5eddf;line-height:1.3}.address{margin-top:5px;color:#aead9f;font-size:11px;line-height:1.5}
-   .distance{white-space:nowrap;text-align:right;color:#e0c88f;font:13px Georgia,serif}
-   .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:9px}.actions a{color:#e6d5ad;text-decoration:none;border-bottom:1px solid #bda36d88;font-size:10px;letter-spacing:.1em;padding-bottom:3px}
-   .state{margin:18px 0;padding:22px;text-align:center;border:1px solid #bda36d66;background:#111a14;color:#c9c4b5;line-height:1.7}
-   .footer{text-align:center;color:#898c7e;font-size:9px;letter-spacing:.16em;line-height:1.8;margin:30px 0 8px}
-   @media(max-width:520px){body{padding:18px 13px}.place{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:13px}.rank{width:30px;height:30px;font-size:14px}.distance{grid-column:2;text-align:left;font-size:12px}.name{font-size:17px}.summary{font-size:10px}}
-   </style></head><body><main class="shell"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">DISCOVER NEAR YOU</div><h1>Nearby cinemas &amp; drive-ins</h1><p class="sub" id="intro">Finding movie theaters within 50 miles of your location, ordered by distance.</p><div class="summary" id="summary"><span>50-MILE SEARCH RADIUS</span><span>NEAREST FIRST</span></div><div class="state" id="state" role="status" aria-live="polite">Preparing your nearby cinema list…</div><div class="list" id="list"></div><div class="footer">CALVIN &amp; CO. · YOUR ENTIRE WORLD | ALL WITHIN REACH</div></main>
-<style id="cc-radio-artwork-centered-rgb-rings">
-/* Artwork is the centerpiece: contained by the orbital arcs on desktop and mobile. */
-#musicDock .cc-radio-visual{
-  width:100%!important;
-  max-width:430px!important;
-  min-width:0!important;
-  height:252px!important;
-  min-height:252px!important;
-  margin:0 auto!important;
-  overflow:hidden!important;
-  position:relative!important;
-  isolation:isolate!important;
-}
-#musicDock .cc-radio-visual .cc-radio-orbit,
-#musicDock .cc-radio-visual .cc-radio-orbit-two{
-  display:block!important;
-  visibility:visible!important;
-  left:50%!important;
-  top:44%!important;
-  width:min(78%,290px)!important;
-  height:126px!important;
-  border-radius:50%!important;
-  background:transparent!important;
-  z-index:1!important;
-  opacity:.92!important;
-  pointer-events:none!important;
-}
-#musicDock .cc-radio-visual .cc-radio-orbit{
-  border:1.5px solid rgba(42,222,235,.78)!important;
-  box-shadow:0 0 9px rgba(0,220,255,.38),0 0 22px rgba(0,220,255,.22),inset 0 0 15px rgba(0,220,255,.08)!important;
-  animation:ccArtworkOrbitA 12s linear infinite!important;
-}
-#musicDock .cc-radio-visual .cc-radio-orbit-two{
-  border:1.5px solid rgba(255,190,35,.82)!important;
-  box-shadow:0 0 9px rgba(255,176,0,.4),0 0 23px rgba(255,176,0,.22),inset 0 0 15px rgba(255,176,0,.08)!important;
-  animation:ccArtworkOrbitB 15s linear infinite!important;
-}
-#musicDock .cc-radio-visual .cc-radio-holo{
-  display:block!important;
-  visibility:visible!important;
-  position:absolute!important;
-  left:50%!important;
-  top:44%!important;
-  width:clamp(118px,34%,154px)!important;
-  height:auto!important;
-  aspect-ratio:1/1!important;
-  border-radius:50%!important;
-  overflow:hidden!important;
-  opacity:1!important;
-  z-index:3!important;
-  transform:translate(-50%,-50%)!important;
-  filter:saturate(1.2) contrast(1.08)!important;
-  box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 14px rgba(50,235,255,.35),0 0 30px rgba(255,190,35,.25)!important;
-}
-#musicDock .cc-radio-visual .cc-radio-holo img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:cover!important;object-position:center!important;opacity:1!important;
-  filter:none!important;transform:none!important;
-}
-#musicDock .cc-radio-visual .cc-radio-core{z-index:2!important}
-#musicDock .cc-radio-visual .cc-radio-wave{
-  z-index:5!important;top:84%!important;gap:4px!important;
-  filter:drop-shadow(0 0 7px rgba(0,230,255,.7)) drop-shadow(0 0 12px rgba(255,0,180,.45))!important;
-}
-#musicDock .cc-radio-visual .cc-radio-wave i{
-  width:3px!important;min-height:5px!important;
-  background:linear-gradient(180deg,#ff4bd8 0%,#8d5bff 28%,#20e7ff 58%,#62ff9c 78%,#ffd34e 100%)!important;
-  box-shadow:0 0 7px #22eaff,0 0 14px rgba(255,50,210,.62)!important;
-  animation:ccArtworkRgbBars .62s ease-in-out infinite alternate!important;
-  transform-origin:center!important;
-}
-#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(3n){animation-duration:.43s!important}
-#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(4n){animation-duration:.78s!important}
-#musicDock .cc-radio-visual .cc-radio-wave i:nth-child(5n){animation-duration:.54s!important}
-#musicDock .cc-radio-visual.is-playing .cc-radio-holo{
-  opacity:1!important;transform:translate(-50%,-50%) scale(1.02)!important;
-  box-shadow:0 0 0 2px rgba(255,255,255,.3),0 0 18px rgba(0,235,255,.55),0 0 38px rgba(255,0,190,.3),0 0 54px rgba(255,195,40,.22)!important;
-}
-#musicDock .cc-radio-visual.is-playing .cc-radio-wave i{
-  animation-play-state:running!important;filter:brightness(1.45) saturate(1.45)!important;
-}
-#musicDock .cc-radio-visual.is-paused .cc-radio-wave i{
-  animation-play-state:paused!important;opacity:.48!important;
-}
-#musicDock .cc-radio-visual.is-paused .cc-radio-holo{opacity:.72!important}
-#musicDock .cc-radio-visual .cc-radio-visual-caption{
-  top:96%!important;left:50%!important;transform:translateX(-50%)!important;
-  width:100%!important;white-space:normal!important;text-align:center!important;
-  font-size:clamp(7px,1.2vw,9px)!important;letter-spacing:.16em!important;
-}
-@keyframes ccArtworkOrbitA{to{transform:translate(-50%,-50%) rotate(335deg)}}
-@keyframes ccArtworkOrbitB{to{transform:translate(-50%,-50%) rotate(-335deg)}}
-@keyframes ccArtworkRgbBars{
-  0%{transform:scaleY(.22);opacity:.68}
-  45%{transform:scaleY(1);opacity:1}
-  100%{transform:scaleY(.42);opacity:.82}
-}
-@media(max-width:760px){
-  #musicDock .cc-radio-visual{
-    width:100%!important;max-width:350px!important;
-    height:218px!important;min-height:218px!important;
-    margin:0 auto!important;overflow:hidden!important;
-  }
-  #musicDock .cc-radio-visual .cc-radio-orbit,
-  #musicDock .cc-radio-visual .cc-radio-orbit-two{
-    display:block!important;visibility:visible!important;opacity:.96!important;
-    width:min(82%,278px)!important;height:112px!important;top:45%!important;
-  }
-  #musicDock .cc-radio-visual .cc-radio-holo{
-    width:clamp(112px,38vw,138px)!important;
-    top:45%!important;z-index:3!important;
-  }
-  #musicDock .cc-radio-visual .cc-radio-wave{top:84%!important}
-  #musicDock .cc-radio-visual .cc-radio-visual-caption{top:96%!important}
-}
-@media(max-width:390px){
-  #musicDock .cc-radio-visual{height:204px!important;min-height:204px!important}
-  #musicDock .cc-radio-visual .cc-radio-orbit,
-  #musicDock .cc-radio-visual .cc-radio-orbit-two{width:84%!important;height:102px!important}
-  #musicDock .cc-radio-visual .cc-radio-holo{width:116px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  #musicDock .cc-radio-visual .cc-radio-orbit,
-  #musicDock .cc-radio-visual .cc-radio-orbit-two,
-  #musicDock .cc-radio-visual .cc-radio-wave i{animation:none!important}
-}
-</style>
-
-
-<style id="cc-radio-youtube-video-only">
-/* YouTube's own video is the artwork: do not stack duplicate artwork or metadata above it. */
-#musicDock.youtube-active .cc-radio-visual,
-#musicDock.youtube-active .cc-radio-visual-caption,
-#musicDock.youtube-active #musicHelp,
-#musicDock.youtube-active .cc-radio-player-stage,
-#musicDock.youtube-active .music-player-title{
-  display:none!important;
-}
-#musicDock.youtube-active .cc-radio-header{
-  display:none!important;
-}
-#musicDock.youtube-active #musicPlayerWrap{
-  margin-top:0!important;padding-top:0!important;
-}
-#musicDock.youtube-active #musicFrame{
-  display:block!important;width:100%!important;max-width:100%!important;
-  margin:0!important;border:0!important;border-radius:12px!important;
-}
-</style>
-
-
-<style id="cc-ai-floating-dock-compact-fix">
-/* Keep the AI/display control as a compact floating capsule in its original corner. */
-#cc-unified-floating-tools{
-  position:fixed!important;
-  left:auto!important;right:18px!important;
-  top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
-  width:max-content!important;max-width:calc(100vw - 36px)!important;
-  min-width:0!important;height:auto!important;
-  display:inline-flex!important;flex:0 0 auto!important;
-  align-items:center!important;justify-content:flex-start!important;
-  padding:4px!important;gap:0!important;
-  transform:none!important;
-}
-#cc-unified-floating-tools .cc-ai-float{
-  width:auto!important;min-width:0!important;max-width:none!important;
-  flex:0 0 auto!important;
-}
-#cc-ai-tools-menu{
-  width:max-content!important;min-width:218px!important;
-  max-width:min(260px,calc(100vw - 28px))!important;
-  left:auto!important;right:0!important;
-}
-@media(max-width:600px){
-  #cc-unified-floating-tools{
-    left:auto!important;right:10px!important;
-    bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
-    width:max-content!important;max-width:calc(100vw - 20px)!important;
-    padding:3px!important;
-  }
-  #cc-ai-tools-menu{min-width:205px!important;max-width:calc(100vw - 24px)!important}
-}
-@media(max-width:360px){
-  #cc-unified-floating-tools{right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 16px)!important}
-}
-</style>
-</body></html>`);
+   *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090e0b;color:#f4eddf;font-family:Arial,Helvetica,sans-serif}body{padding:clamp(16px,4vw,40px);background:radial-gradient(ellipse at 50% 0%,#303a2c 0%,#151e18 38%,#090e0b 78%)}
+   .shell{width:min(100%,900px);margin:0 auto}.brand{text-align:center;color:#dfc98f;font:12px Georgia,serif;letter-spacing:.34em}.eyebrow{text-align:center;margin:28px 0 10px;color:#cbb477;font-size:10px;font-weight:800;letter-spacing:.24em}h1{text-align:center;font:normal clamp(28px,6vw,46px) Georgia,serif;margin:0 0 12px;color:#f5eddf}.sub{text-align:center;color:#b9b7aa;font:14px/1.7 Georgia,serif;margin:0 auto 24px;max-width:650px}
+   .summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 14px;color:#d8c79f;font-size:11px;letter-spacing:.1em}.list{display:grid;gap:10px}.place{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1px solid #bda36d66;background:linear-gradient(145deg,#1b241d,#0e1510);box-shadow:inset 0 0 28px #0004}.rank{width:36px;height:36px;border:1px solid #bda36d99;border-radius:50%;display:grid;place-items:center;color:#e2cb94;font:16px Georgia,serif}.name{font:normal 19px Georgia,serif;color:#f5eddf;line-height:1.3}.address{margin-top:5px;color:#aead9f;font-size:11px;line-height:1.5}.distance{white-space:nowrap;text-align:right;color:#e0c88f;font:13px Georgia,serif}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px}.actions a{color:#e6d5ad;text-decoration:none;border-bottom:1px solid #bda36d88;font-size:10px;letter-spacing:.1em;padding-bottom:3px}
+   .state{margin:18px 0;padding:26px 22px;text-align:center;border:1px solid #bda36d66;background:#111a14;color:#c9c4b5;line-height:1.7}.cinema-loader{width:74px;height:74px;margin:0 auto 16px;position:relative;border:1px solid #cbb47755;border-radius:50%;display:grid;place-items:center}.cinema-loader:before,.cinema-loader:after{content:"";position:absolute;inset:7px;border:1px solid transparent;border-top-color:#e2cb94;border-right-color:#bda36d;border-radius:50%;animation:cinemaSpin 1.7s linear infinite}.cinema-loader:after{inset:15px;border-top-color:#f2e4c3;border-right-color:#8d7548;animation-duration:1.15s;animation-direction:reverse}.cinema-loader span{font:20px Georgia,serif;color:#e2cb94;letter-spacing:.04em}.loading-brand{display:block;margin-bottom:7px;color:#dfc98f;font:10px Georgia,serif;letter-spacing:.2em}@keyframes cinemaSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.cinema-loader:before,.cinema-loader:after{animation:none}}.footer{text-align:center;color:#898c7e;font-size:9px;letter-spacing:.16em;line-height:1.8;margin:30px 0 8px}
+   @media(max-width:560px){body{padding:16px 12px}.place{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:13px}.rank{width:29px;height:29px;font-size:13px}.distance{grid-column:2;text-align:left;font-size:12px}.name{font-size:17px}.summary{font-size:10px}}
+   </style></head><body><main class="shell"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">DISCOVER NEAR YOU</div><h1>Nearby cinemas &amp; drive-ins</h1><p class="sub" id="intro">Searching for theaters and drive-ins within 50 miles, nearest first.</p><div class="summary" id="summary"><span>50-MILE SEARCH RADIUS</span><span>NEAREST FIRST</span></div><div class="state" id="state" role="status" aria-live="polite"><div class="cinema-loader" aria-hidden="true"><span>C&amp;C</span></div><span class="loading-brand">CALVIN &amp; CO. PICTURES</span><span id="stateMessage">Preparing your nearby cinema list…</span></div><div class="list" id="list"></div><div class="footer">CALVIN &amp; CO. · YOUR ENTIRE WORLD | ALL WITHIN REACH</div></main></body></html>`);
    w.document.close();
+   try{w.focus();}catch(_){}
    return w;
-  }catch(e){pendingWindow=null;return null;}
+  }catch(e){try{if(w&&!w.closed)w.close();}catch(_){}return null;}
  }
- function haversineMiles(lat1,lon1,lat2,lon2){
-  const rad=x=>x*Math.PI/180,R=3958.7613;
-  const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);
-  const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
-  return 2*R*Math.asin(Math.sqrt(a));
+ function setPopupMessage(w,message){if(!w||w.closed)return;try{const el=w.document.getElementById('stateMessage')||w.document.getElementById('state');if(el)el.textContent=message;}catch(_){}}
+ function haversineMiles(a,b,c,d){const rad=x=>x*Math.PI/180,R=3958.7613,dl=rad(c-a),dn=rad(d-b),x=Math.sin(dl/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+ async function fetchJson(url,options={},timeout=18000){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+  try{const response=await fetch(url,{...options,signal:controller.signal,mode:'cors'});if(!response.ok)throw new Error('Service returned '+response.status);return await response.json();}
+  finally{clearTimeout(timer);}
  }
- function elementCenter(el){
-  if(el.type==='node')return [el.lat,el.lon];
-  const c=el.center;
-  if(c&&Number.isFinite(c.lat)&&Number.isFinite(c.lon))return [c.lat,c.lon];
-  return null;
+ async function geocodeArea(area){
+  // Photon is the first lookup; Nominatim is a fallback if Photon is unavailable.
+  try{
+   const data=await fetchJson('https://photon.komoot.io/api/?limit=1&q='+encodeURIComponent(area),{headers:{'Accept':'application/json'}});
+   const f=data&&data.features&&data.features[0],coords=f&&f.geometry&&f.geometry.coordinates;
+   if(coords&&Number.isFinite(Number(coords[0]))&&Number.isFinite(Number(coords[1]))){const p=f.properties||{};return {lat:Number(coords[1]),lon:Number(coords[0]),label:[p.name,p.city,p.state,p.country].filter(Boolean).join(', ')||area};}
+  }catch(_){}
+  const data=await fetchJson('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(area),{headers:{'Accept':'application/json'}});
+  if(!Array.isArray(data)||!data.length)throw new Error('We could not identify that ZIP/postal code, city, or area. Try a more specific location.');
+  return {lat:Number(data[0].lat),lon:Number(data[0].lon),label:data[0].display_name||area};
  }
- function buildOverpassQuery(lat,lon){
-  const radius=80467;
-  return '[out:json][timeout:35];(node["amenity"="cinema"](around:'+radius+','+lat+','+lon+');way["amenity"="cinema"](around:'+radius+','+lat+','+lon+');relation["amenity"="cinema"](around:'+radius+','+lat+','+lon+');node["cinema"="drive-in"](around:'+radius+','+lat+','+lon+');way["cinema"="drive-in"](around:'+radius+','+lat+','+lon+'););out center tags;';
+ function overpassQuery(lat,lon){
+  const r=80467;
+  return '[out:json][timeout:25];(node["amenity"="cinema"](around:'+r+','+lat+','+lon+');way["amenity"="cinema"](around:'+r+','+lat+','+lon+');relation["amenity"="cinema"](around:'+r+','+lat+','+lon+');node["cinema"="drive-in"](around:'+r+','+lat+','+lon+');way["cinema"="drive-in"](around:'+r+','+lat+','+lon+');relation["cinema"="drive-in"](around:'+r+','+lat+','+lon+');node["drive_in"="yes"](around:'+r+','+lat+','+lon+');way["drive_in"="yes"](around:'+r+','+lat+','+lon+'););out center tags;';
  }
  async function getNearbyCinemas(lat,lon){
-  const query=buildOverpassQuery(lat,lon);
-  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  const query=overpassQuery(lat,lon), endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
   let lastError=null;
   for(const endpoint of endpoints){
    try{
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),38000);
-    let response;
-    try{response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},body:'data='+encodeURIComponent(query),signal:controller.signal,mode:'cors'});}
-    finally{clearTimeout(timer);}
-    if(!response.ok)throw new Error('Cinema directory temporarily unavailable ('+response.status+').');
-    const data=await response.json();
+    const data=await fetchJson(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},body:'data='+encodeURIComponent(query)},28000);
     const unique=new Map();
     (data.elements||[]).forEach(el=>{
-     const tags=el.tags||{},center=elementCenter(el);
+     const tags=el.tags||{};let center=null;
+     if(el.type==='node'&&Number.isFinite(el.lat)&&Number.isFinite(el.lon))center=[el.lat,el.lon];
+     else if(el.center&&Number.isFinite(el.center.lat)&&Number.isFinite(el.center.lon))center=[el.center.lat,el.center.lon];
      if(!center||!tags.name)return;
-     const distance=haversineMiles(lat,lon,center[0],center[1]);
-     if(distance>50)return;
-     const key=String(tags.name).toLowerCase()+'|'+center[0].toFixed(4)+'|'+center[1].toFixed(4);
-     if(unique.has(key))return;
+     const distance=haversineMiles(lat,lon,center[0],center[1]);if(distance>50)return;
+     const key=String(tags.name).toLowerCase()+'|'+center[0].toFixed(4)+'|'+center[1].toFixed(4);if(unique.has(key))return;
      const address=[tags['addr:housenumber'],tags['addr:street'],tags['addr:city']||tags['addr:town']||tags['addr:village'],tags['addr:state'],tags['addr:postcode']].filter(Boolean).join(' ');
      unique.set(key,{name:tags.name,address,lat:center[0],lon:center[1],distance,website:tags.website||tags['contact:website']||'',phone:tags.phone||tags['contact:phone']||''});
     });
     return Array.from(unique.values()).sort((a,b)=>a.distance-b.distance);
    }catch(e){lastError=e;}
   }
-  throw lastError||new Error('Could not retrieve nearby cinema listings.');
+  throw lastError||new Error('The cinema directory could not be reached.');
  }
- function showResults(w,lat,lon,places){
+ function showResults(w,lat,lon,places,label){
   if(!w||w.closed)return;
-  const doc=w.document;
-  const state=doc.getElementById('state'),list=doc.getElementById('list'),summary=doc.getElementById('summary'),intro=doc.getElementById('intro');
+  const doc=w.document,state=doc.getElementById('state'),list=doc.getElementById('list'),summary=doc.getElementById('summary'),intro=doc.getElementById('intro');
   if(!state||!list)return;
-  const maps=(p)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.lat+','+p.lon);
-  if(intro)intro.textContent='Movie theaters and drive-ins within 50 miles of your current location. Sorted nearest to farthest.';
+  if(intro)intro.textContent='Movie theaters and drive-ins near '+(label||'your location')+'. Sorted nearest to farthest within 50 miles.';
   if(summary)summary.innerHTML='<span>'+places.length+' CINEMA'+(places.length===1?'':'S')+' FOUND</span><span>NEAREST FIRST · 50 MILES</span>';
-  if(!places.length){state.textContent='No cinema listings were found within 50 miles in the available directory. Try your ZIP code or city search for a broader set of listings.';return;}
-  state.textContent='Your nearby cinema list is ready. The closest locations appear first.';
+  if(!places.length){state.textContent='No theaters or drive-ins were found within 50 miles in the available directory. Try a nearby city or a more specific ZIP/postal code.';return;}
+  state.textContent='Your list is ready. No location has been selected; results are ordered from closest to farthest.';
+  const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.lat+','+p.lon);
   list.innerHTML=places.map((p,i)=>'<article class="place"><div class="rank">'+(i+1)+'</div><div><div class="name">'+esc(p.name)+'</div><div class="address">'+esc(p.address||'Address not listed in the directory')+'</div><div class="actions"><a href="'+esc(maps(p))+'" target="_self" rel="noopener">VIEW ON MAP</a>'+(p.website?'<a href="'+esc(p.website)+'" target="_self" rel="noopener">OFFICIAL WEBSITE</a>':'')+(p.phone?'<a href="tel:'+esc(p.phone)+'">CALL</a>':'')+'</div></div><div class="distance">'+p.distance.toFixed(1)+' mi</div></article>').join('');
  }
- function failResults(w,message){
-  if(w&&!w.closed){
-   const state=w.document.getElementById('state');
-   if(state)state.textContent=message;
-  }
- }
- function animateThenShow(w,lat,lon){
-  if(!w||w.closed)return;
-  const state=w.document.getElementById('state');
-  if(state)state.textContent='Confirming your location and preparing the nearest theaters first…';
-  if(animationTimer)clearTimeout(animationTimer);
-  animationTimer=setTimeout(async()=>{
-   try{
-    const places=await getNearbyCinemas(lat,lon);
-    showResults(w,lat,lon,places);
-   }catch(e){
-    failResults(w,'We received your location, but the live cinema directory could not be reached. Please try again in a moment or search by ZIP code/city. ('+(e&&e.message?e.message:'Network error')+')');
-   }
-  },450);
- }
- function startSearch(button){
-  if(active)return false;
-  active=true;setBusy(true,button);return true;
- }
- function finishSearch(){active=false;setBusy(false);}
- async function geocodeArea(area){
-  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(area);
-  const response=await fetch(url,{headers:{'Accept':'application/json'},mode:'cors'});
-  if(!response.ok)throw new Error('Area lookup is temporarily unavailable.');
-  const matches=await response.json();
-  if(!matches.length)throw new Error('We could not identify that ZIP code, city, or area. Try a more specific location.');
-  return {lat:Number(matches[0].lat),lon:Number(matches[0].lon),label:matches[0].display_name||area};
+ async function runSearch(w,coords,label){
+  try{setPopupMessage(w,'Searching the cinema directory and sorting every result from closest to farthest…');const places=await getNearbyCinemas(coords.lat,coords.lon);showResults(w,coords.lat,coords.lon,places,label);setStatus('Theater list ready — closest to farthest. No theater was preselected.');}
+  catch(e){const msg=(e&&e.name==='AbortError')?'The cinema directory took too long to respond. Please try again.':(e&&e.message)||'The theater directory could not be reached. Please try again.';setPopupMessage(w,msg);setStatus(msg);}
+  finally{finish();}
  }
  function searchTypedArea(area){
-  if(!startSearch(form.querySelector('button[type="submit"]')))return;
-  const w=openResultsWindow();
-  if(!w){setStatus('Your browser blocked the cinema results window. Allow pop-ups for Calvin & Co. and tap again.');finishSearch();return;}
-  setStatus('Locating '+area+' and sorting nearby theaters from closest to farthest…');
-  const state=w.document.getElementById('state');
-  if(state)state.textContent='Locating your search area and retrieving nearby cinema listings…';
-  (async()=>{
-   try{
-    const place=await geocodeArea(area);
-    const places=await getNearbyCinemas(place.lat,place.lon);
-    const intro=w.document.getElementById('intro');
-    if(intro)intro.textContent='Movie theaters and drive-ins near '+area+'. Sorted nearest to farthest within 50 miles.';
-    showResults(w,place.lat,place.lon,places);
-    setStatus('Your theater list is ready, sorted nearest first.');
-   }catch(e){
-    failResults(w,e&&e.message?e.message:'The theater directory could not be reached. Please try again.');
-    setStatus(e&&e.message?e.message:'The theater directory could not be reached. Please try again.');
-   }finally{finishSearch();}
-  })();
+  if(!start(form.querySelector('button[type="submit"]')))return;
+  const w=openResultsWindow();if(!w){setStatus('Your browser blocked the Calvin & Co. search window. Allow pop-ups for this website, then try again.');finish();return;}
+  setStatus('Searching near '+area+'…');
+  (async()=>{try{setPopupMessage(w,'Finding the location you entered…');const place=await geocodeArea(area);await runSearch(w,place,place.label||area);}catch(e){const msg=(e&&e.message)||'We could not locate that area. Try a ZIP/postal code or city.';setPopupMessage(w,msg);setStatus(msg);finish();}})();
  }
  function searchCurrentLocation(){
-  if(!startSearch(gps))return;
-  const w=openResultsWindow();
-  if(!w){setStatus('Your browser blocked the cinema results window. Allow pop-ups for Calvin & Co. and tap again.');finishSearch();return;}
-  if(!navigator.geolocation){
-   failResults(w,'Location services are not supported by this browser. Enter a ZIP code or city instead.');
-   setStatus('Location services are not supported by this browser. Enter an area manually.');
-   finishSearch();return;
-  }
-  setStatus('Requesting your location. Your nearby cinema list will appear automatically.');
-  const options={enableHighAccuracy:false,timeout:60000,maximumAge:600000};
+  if(!start(gps))return;
+  // The branded loading window opens immediately, before the permission prompt.
+  const w=openResultsWindow();if(!w){setStatus('Your browser blocked the Calvin & Co. search window. Allow pop-ups for this website, then try again.');finish();return;}
+  if(!window.isSecureContext||!navigator.geolocation){const msg=!window.isSecureContext?'Current location requires the published HTTPS website.':'This browser does not provide location services.';setPopupMessage(w,msg);setStatus(msg);finish();return;}
+  setStatus('Requesting permission to use your current location…');setPopupMessage(w,'Waiting for your location permission…');
   navigator.geolocation.getCurrentPosition(pos=>{
-   const lat=pos.coords.latitude,lon=pos.coords.longitude;
-   setStatus('Location received. Finding theaters from closest to farthest…');
-   animateThenShow(w,lat,lon);
-   // Do not hold the main page button disabled while the external results window loads.
-   finishSearch();
+   const coords={lat:Number(pos.coords.latitude),lon:Number(pos.coords.longitude)};
+   if(!Number.isFinite(coords.lat)||!Number.isFinite(coords.lon)){const msg='Your device returned an invalid location. Please try again.';setPopupMessage(w,msg);setStatus(msg);finish();return;}
+   setStatus('Location received. Finding the closest theaters and drive-ins…');runSearch(w,coords,'your current location');
   },err=>{
-   const message=err.code===1?'Location permission was denied. Allow location access in Safari settings or enter an area manually.':err.code===2?'Your device could not determine its location. Try again or enter an area manually.':'Your location request timed out. Try again or enter an area manually.';
-   failResults(w,message);setStatus(message);finishSearch();
-  },options);
+   const msg=err&&err.code===1?'Location permission was denied. Allow location access for Calvin & Co. in your browser settings, then try again.':err&&err.code===2?'Your device could not determine its location. Check device location services and try again.':'The location request timed out. Please try again or enter a city/ZIP code.';
+   setPopupMessage(w,msg);setStatus(msg);finish();
+  },{enableHighAccuracy:false,timeout:30000,maximumAge:0});
  }
- form.addEventListener('submit',e=>{
-  e.preventDefault();e.stopPropagation();
-  const area=String(input.value||'').trim();
-  if(!area){setStatus('Enter a ZIP code, city, or area to find theaters nearby.');input.focus();return;}
-  searchTypedArea(area);
- });
- gps.type='button';
- gps.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();searchCurrentLocation();});
+ form.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();const area=String(input.value||'').trim();if(!area){setStatus('Enter a ZIP/postal code, city, or area to find theaters nearby.');input.focus();return;}searchTypedArea(area);});
+ gps.type='button';gps.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();searchCurrentLocation();});
 })();
 </script>
 <script id="cc247-live-newsroom-feed">
