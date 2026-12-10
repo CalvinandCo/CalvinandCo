@@ -9946,9 +9946,12 @@ renderBadges();
    {name:'CNBC',url:google('site:cnbc.com technology artificial intelligence')}
   ],
   forbes:[
-   {name:'Forbes · Business',url:google('site:forbes.com business')},
-   {name:'Forbes · Technology',url:google('site:forbes.com technology OR AI')},
-   {name:'Forbes · Leadership',url:google('site:forbes.com leadership OR entrepreneurs')}
+   {name:'Forbes · Latest',url:google('when:1d site:forbes.com')},
+   {name:'Forbes · Business',url:google('when:1d site:forbes.com/business')},
+   {name:'Forbes · Markets & Investing',url:google('when:1d site:forbes.com/investing OR site:forbes.com/markets')},
+   {name:'Forbes · Technology & AI',url:google('when:1d site:forbes.com/technology OR site:forbes.com/ai')},
+   {name:'Forbes · Leadership',url:google('when:1d site:forbes.com/leadership OR site:forbes.com/entrepreneurs')},
+   {name:'Forbes · Billionaires',url:google('when:1d site:forbes.com/billionaires')}
   ],
   markets:[
    {name:'The Wall Street Journal',url:'https://feeds.content.dowjones.io/public/rss/RSSMarketsMain'},
@@ -9986,12 +9989,38 @@ renderBadges();
   });
  }
  async function fetchPublisher(feed){
-  const endpoint='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);
-  const response=await fetch(endpoint,{cache:'no-store'});
-  if(!response.ok)throw new Error(feed.name+' returned HTTP '+response.status);
-  const data=await response.json();
-  if(data.status!=='ok'||!Array.isArray(data.items))throw new Error(data.message||feed.name+' feed could not be read');
-  return data.items.map(item=>({...item,feedTitle:data.feed?.title||feed.name,_publisher:feed}));
+  const rss2json='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);
+  const routes=[
+   async()=>{const r=await fetch(rss2json,{cache:'no-store'});if(!r.ok)throw Error('RSS2JSON HTTP '+r.status);const d=await r.json();if(d.status!=='ok'||!Array.isArray(d.items))throw Error(d.message||'RSS2JSON could not read feed');return d.items.map(x=>({...x,feedTitle:d.feed?.title||feed.name,_publisher:feed}));},
+   async()=>{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed.url),{cache:'no-store'});if(!r.ok)throw Error('AllOrigins HTTP '+r.status);return parsePublisherXML(await r.text(),feed);},
+   async()=>{const r=await fetch('https://corsproxy.io/?url='+encodeURIComponent(feed.url),{cache:'no-store'});if(!r.ok)throw Error('CORS proxy HTTP '+r.status);return parsePublisherXML(await r.text(),feed);}
+  ];
+  const attempts=routes.map(async route=>{
+   const timer=new Promise((_,reject)=>setTimeout(()=>reject(Error('Feed route timed out')),12000));
+   return await Promise.race([route(),timer]);
+  });
+  try{return await Promise.any(attempts);}
+  catch(e){throw new Error(feed.name+' unavailable through all live-feed routes');}
+ }
+ function parsePublisherXML(xmlText,feed){
+  const doc=new DOMParser().parseFromString(xmlText,'text/xml');
+  if(doc.querySelector('parsererror'))throw Error('Invalid RSS/Atom XML');
+  const nodes=[...doc.querySelectorAll('item'),...doc.querySelectorAll('entry')];
+  if(!nodes.length)throw Error('No RSS/Atom entries returned');
+  const value=(node,selector)=>node.querySelector(selector)?.textContent?.trim()||'';
+  return nodes.map(node=>{
+   const linkNode=node.querySelector('link');
+   const link=linkNode?.getAttribute('href')||linkNode?.textContent?.trim()||value(node,'guid');
+   return {
+    title:value(node,'title'),
+    link,
+    pubDate:value(node,'pubDate')||value(node,'published')||value(node,'updated'),
+    description:value(node,'description')||value(node,'summary')||value(node,'content'),
+    author:value(node,'author name')||value(node,'author')||value(node,'source')||feed.name,
+    feedTitle:feed.name,
+    _publisher:feed
+   };
+  }).filter(x=>x.title&&x.link);
  }
  async function load(category,force=false){
   active=category;
@@ -10001,7 +10030,7 @@ renderBadges();
   $('newsGrid').innerHTML='';
   $('newsUpdated').textContent='Retrieving current headlines from publisher feeds';
   document.querySelectorAll('[data-news-category]').forEach(b=>b.classList.toggle('active',b.dataset.newsCategory===category));
-  if(cache[category]&&!force){render(cache[category].items,category==='world'?100:24);$('newsStatus').textContent=cache[category].items.length+' current headlines · '+cache[category].sources.join(' · ');$('newsUpdated').textContent='Last retrieved '+new Date(cache[category].at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});return;}
+  if(cache[category]&&!force){render(cache[category].items,category==='world'||category==='forbes'?100:24);$('newsStatus').textContent=cache[category].items.length+' current headlines · '+cache[category].sources.join(' · ');$('newsUpdated').textContent='Last retrieved '+new Date(cache[category].at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});return;}
   const results=await Promise.allSettled(feeds[category].map(fetchPublisher));
   if(token!==requestToken)return;
   const fulfilled=results.filter(x=>x.status==='fulfilled');
@@ -10022,15 +10051,19 @@ renderBadges();
    return;
   }
   cache[category]={items:unique,sources:publishers,at:Date.now()};
-  render(unique,category==='world'?100:24);
-  $('newsStatus').textContent=unique.length+' live headlines · '+publishers.length+' publisher feeds connected'+(failed.length?' · '+failed.length+' feed(s) unavailable':'');
+  render(unique,category==='world'||category==='forbes'?100:24);
+  $('newsStatus').textContent=unique.length+' live headlines · '+publishers.length+' publisher feeds connected'+(failed.length?' · '+failed.length+' feed(s) unavailable; backup routes were used where available':'');
   $('newsUpdated').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · Live publisher RSS';
  }
  document.querySelectorAll('[data-news-category]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.newsCategory)));
  $('newsRefresh').addEventListener('click',()=>load(active,true));
  window.CalvinNews={refresh:()=>load(active,true),load:category=>load(category||active,true)};
  document.addEventListener('click',e=>{const t=e.target.closest('#tabNews');if(t)load(active);});
- // Initial request starts only when the tab is opened, avoiding unnecessary background calls.
+ // Initial request starts only when the tab is opened. Keep the active desk fresh every 3 minutes while visible.
+ setInterval(()=>{
+  const visible=root.getClientRects().length>0&&!document.hidden;
+  if(visible)load(active,true);
+ },180000);
 })();
 </script><script src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js" type="module"></script><script src="https://widgets.tradingview-widget.com/w/en/tv-market-summary.js" type="module"></script><script src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js" type="module"></script><script src="https://widgets.tradingview-widget.com/w/en/tv-heatmap.js" type="module"></script><script src="https://widgets.tradingview-widget.com/w/en/tv-screener.js" type="module"></script><script src="https://widgets.tradingview-widget.com/w/en/tv-economic-calendar.js" type="module"></script><script>
 /* CALVIN & CO. EXECUTIVE BRIEF — live RSS headline aggregation; no invented summaries. */
