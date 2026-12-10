@@ -7051,20 +7051,7 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 <style id="cc-sitewide-display-controls">
 
 /* Calvin & Co. discreet site-wide Cast / AirPlay access */
-#cc-display-connect, #cc-display-panel, #cc-display-backdrop { box-sizing:border-box; }
-#cc-display-connect{
-  position:fixed!important;right:18px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
-  z-index:2147483000!important;display:flex!important;align-items:center!important;gap:9px!important;
-  padding:10px 14px!important;border:1px solid rgba(207,180,121,.62)!important;border-radius:999px!important;
-  color:#f4ead4!important;background:linear-gradient(145deg,rgba(22,29,24,.97),rgba(8,13,11,.98))!important;
-  box-shadow:0 8px 28px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08)!important;
-  font:600 11px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.11em!important;text-transform:uppercase!important;
-  cursor:pointer!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
-}
-#cc-display-connect:hover,#cc-display-connect:focus-visible{
-  border-color:rgba(236,211,157,.95)!important;box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 18px rgba(207,180,121,.15)!important;outline:none!important;
-}
-#cc-display-connect svg{width:17px;height:17px;display:block;flex:none}
+#cc-display-panel, #cc-display-backdrop { box-sizing:border-box; }
 #cc-display-backdrop{
   position:fixed!important;inset:0!important;z-index:2147483001!important;background:rgba(0,0,0,.48)!important;
   backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important;
@@ -7095,7 +7082,6 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 }
 #cc-display-status{margin:12px 1px 0!important;padding-top:10px!important;border-top:1px solid rgba(255,255,255,.1)!important;color:#c7c2b5!important;font-size:10px!important;line-height:1.55!important}
 @media(max-width:600px){
-  #cc-display-connect{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;padding:10px 12px!important;font-size:10px!important}
   #cc-display-panel{right:12px!important;bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}
 }
 
@@ -8393,9 +8379,9 @@ function ccRadioCreateYT(){
  try{
   if(ccRadioYT&&ccRadioYT.destroy)ccRadioYT.destroy();
   ccRadioYT=new YT.Player("musicFrame",{events:{onReady:()=>{ccRadioSetState("standby","PLAYER READY • PRESS PLAY");},onStateChange:(event)=>{
-   if(event.data===YT.PlayerState.PLAYING){const d=event.target.getVideoData?.()||{};const title=d.title||"Your soundtrack";const id=d.video_id||ccRadioCurrent.videoId;if(id&&ccRadioCurrent)ccRadioResolveArtwork({...ccRadioCurrent,videoId:id});$("musicPlayerName").textContent=title+" · YouTube";ccRadioSetState("playing","NOW PLAYING • "+title.toUpperCase());}
-   else if(event.data===YT.PlayerState.PAUSED)ccRadioSetState("paused","PLAYBACK PAUSED");
-   else if(event.data===YT.PlayerState.ENDED||event.data===YT.PlayerState.CUED)ccRadioSetState("standby","PERSONAL AUDIO • STANDBY");
+   if(event.data===YT.PlayerState.PLAYING){const d=event.target.getVideoData?.()||{};const title=d.title||"Your soundtrack";const id=d.video_id||ccRadioCurrent.videoId;if(id&&ccRadioCurrent)ccRadioResolveArtwork({...ccRadioCurrent,videoId:id});$("musicPlayerName").textContent=title+" · YouTube";ccRadioSetState("playing","NOW PLAYING • "+title.toUpperCase());if(window.ccUpdateMediaSessionForYouTube)window.ccUpdateMediaSessionForYouTube(title);}
+   else if(event.data===YT.PlayerState.PAUSED){ccRadioSetState("paused","PLAYBACK PAUSED");if(window.ccPauseMediaSessionForYouTube)window.ccPauseMediaSessionForYouTube();}
+   else if(event.data===YT.PlayerState.ENDED||event.data===YT.PlayerState.CUED){ccRadioSetState("standby","PERSONAL AUDIO • STANDBY");if(window.ccPauseMediaSessionForYouTube)window.ccPauseMediaSessionForYouTube();}
   },onError:()=>ccRadioSetState("standby","PLAYER UNAVAILABLE • STANDBY")}});
  }catch(e){ccRadioSetState("standby","PLAYER READY • PRESS PLAY");}
 }
@@ -8629,6 +8615,7 @@ function openCertificate(mode,tierKey){const tier=BADGE_LEVELS.find(t=>t.key===t
 function closeCertificate(){$("certOverlay").classList.remove("open")}
 const AUDIO_LIBRARY=[
  {id:'WyuKwkTAMzc',label:'VYOB · 22 Mindsets That Will Change Your Life Forever',description:'VYOB shares 22 mindsets to help change the way you think and live.'},
+ {id:'QZhjswyoh0k',label:'Sandeep Swadia - 17 Minutes To Understand Money For The Rest Of Your Life',description:'A 17-minute lesson about understanding money.'},
  {id:'X3ZmjjWKs5U',label:'Napoleon Hill · Think and Grow Rich',description:'A classic lesson on ambition, mindset and the principles of achievement.'},
  {id:'cnG5AG2f2ns',start:5,label:'Earl Nightingale · As a Man Thinketh',description:'A reflection on thought, character and the direction of your life.'},
  {id:'YF75cLE-6hI',label:'Jim Rohn · The Major Key to Your Better Future Is You',description:'Jim Rohn explains how you are the major key to creating your better future.'},
@@ -10588,7 +10575,7 @@ renderBadges();
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 // Persistent floating access to the existing assistant; no duplicate AI engine is created.
-const launcher=document.createElement('button');launcher.type='button';launcher.className='cc-ai-float';launcher.setAttribute('aria-label','Open Calvin & Co. AI Assistant');launcher.innerHTML='<span class="cc-ai-spark">✦</span><span class="cc-ai-label">Calvin &amp; Co. AI</span>';launcher.addEventListener('click',()=>{if(typeof window.switchMainTab==='function')window.switchMainTab('ai');else{$('tabAI')?.click();}});document.body.appendChild(launcher);
+const launcher=document.createElement('button');launcher.type='button';launcher.className='cc-ai-float';launcher.setAttribute('aria-label','Open Calvin & Co. AI Assistant');launcher.innerHTML='<span class="cc-ai-shimmer" aria-hidden="true"></span><span class="cc-ai-spark">✦</span><span class="cc-ai-label">Calvin &amp; Co. AI</span>';launcher.addEventListener('pointerdown',()=>{const glare=launcher.querySelector('.cc-ai-shimmer');if(glare){glare.style.animation='none';void glare.offsetWidth;glare.style.animation='ccTabHoverGlare 1.5s cubic-bezier(.42,0,.28,1) 1 both';}});launcher.addEventListener('click',()=>{const menu=document.getElementById('cc-ai-tools-menu');if(menu){menu.hidden=!menu.hidden;launcher.setAttribute('aria-expanded',String(!menu.hidden));}});document.body.appendChild(launcher);
 let selectedSound=0;
 const soundTracks=[
  ["Light Rain","Soft, steady rainfall over leaves and grass; gentle and even for sleep.","🌦","https://sheetsound.com/media/audio/nature/light-rain.mp3?v=2f658327fbd1"],
@@ -10604,7 +10591,7 @@ const soundTracks=[
  ["Dawn Chorus","Many small birds sing at first light, both near and far.","🐦","https://sheetsound.com/media/audio/nature/dawn-chorus.mp3?v=9be353b83e3d"],
  ["Forest Ambience","A warm woodland afternoon with birds, a light breeze and insects.","🌲","https://sheetsound.com/media/audio/nature/forest-day.mp3?v=37380c499d2c"]
 ];
-const soundPlayers=soundTracks.map(()=>{const a=new Audio();a.preload="none";a.loop=true;a.volume=.25;a.addEventListener("error",()=>{const status=$("ccNoiseStatus");if(status)status.textContent="A selected track could not load. Check your connection and try again.";});return a;});
+const soundPlayers=soundTracks.map((track)=>{const a=new Audio();a.addEventListener("play",()=>window.ccRegisterAmbientAudio&&window.ccRegisterAmbientAudio(a,track[0]));a.addEventListener("pause",()=>window.ccAmbientAudioState&&window.ccAmbientAudioState());a.addEventListener("ended",()=>window.ccAmbientAudioState&&window.ccAmbientAudioState());a.preload="none";a.loop=true;a.volume=.25;a.addEventListener("error",()=>{const status=$("ccNoiseStatus");if(status)status.textContent="A selected track could not load. Check your connection and try again.";});return a;});
 const activeSounds=new Set();
 function soundVolume(){return Number($("ccNoiseVolume")?.value??25)/100;}
 function updateSoundLabel(){
@@ -11797,7 +11784,7 @@ nav.main-tabs > button::after {
  async function play(i){const a=players[i];try{if(!a.src)a.src=tracks[i][3];a.loop=true;a.volume=(Number($('ccNoiseVolume')?.value)||25)/100;await a.play();active.add(i);selected=i;update();return true;}catch(e){status('Unable to play '+tracks[i][0]+'. Check your connection and try again.');return false;}}
  function stop(i){const a=players[i];if(a){a.pause();try{a.currentTime=0;}catch(e){}}active.delete(i);update();}
  function stopAll(){players.forEach(a=>{a.pause();try{a.currentTime=0;}catch(e){}});active.clear();update();}
- function build(){const grid=$('ccSoundGrid');if(!grid)return false;players.forEach(a=>{try{a.pause()}catch(e){}});players=tracks.map(()=>{const a=new Audio();a.preload='none';a.loop=true;a.volume=.25;a.addEventListener('error',()=>status('A sound could not load. Check your connection and try again.'));return a;});grid.replaceChildren();tracks.forEach((t,i)=>{const tile=document.createElement('div');tile.className='cc-sound-tile';const select=document.createElement('button');select.type='button';select.className='cc-sound-option';select.setAttribute('aria-pressed',String(i===selected));select.setAttribute('aria-label','Select '+t[0]+' atmosphere');
+ function build(){const grid=$('ccSoundGrid');if(!grid)return false;players.forEach(a=>{try{a.pause()}catch(e){}});players=tracks.map((track)=>{const a=new Audio();a.addEventListener('play',()=>window.ccRegisterAmbientAudio&&window.ccRegisterAmbientAudio(a,track[0]));a.addEventListener('pause',()=>window.ccAmbientAudioState&&window.ccAmbientAudioState());a.addEventListener('ended',()=>window.ccAmbientAudioState&&window.ccAmbientAudioState());a.preload='none';a.loop=true;a.volume=.25;a.addEventListener('error',()=>status('A sound could not load. Check your connection and try again.'));return a;});grid.replaceChildren();tracks.forEach((t,i)=>{const tile=document.createElement('div');tile.className='cc-sound-tile';const select=document.createElement('button');select.type='button';select.className='cc-sound-option';select.setAttribute('aria-pressed',String(i===selected));select.setAttribute('aria-label','Select '+t[0]+' atmosphere');
  const iconSvg=[
 `<img alt="" draggable="false" src="data:image/webp;base64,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" />`,
 `<img alt="" draggable="false" src="data:image/webp;base64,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" />`,
@@ -15157,6 +15144,53 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 }
 </style>
 
+
+<style id="cc-ai-floating-dock-compact-fix">
+/* Keep the AI/display control as a compact floating capsule in its original corner. */
+#cc-unified-floating-tools{
+  position:fixed!important;
+  left:auto!important;right:18px!important;
+  top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  width:max-content!important;max-width:calc(100vw - 36px)!important;
+  min-width:0!important;height:auto!important;
+  display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:flex-start!important;
+  padding:4px!important;gap:0!important;
+  transform:none!important;
+}
+#cc-unified-floating-tools .cc-ai-float{
+  width:auto!important;min-width:0!important;max-width:none!important;
+  flex:0 0 auto!important;
+}
+#cc-ai-tools-menu{
+  width:max-content!important;min-width:218px!important;
+  max-width:min(260px,calc(100vw - 28px))!important;
+  left:auto!important;right:0!important;
+}
+@media(max-width:600px){
+  #cc-unified-floating-tools{
+    left:auto!important;right:10px!important;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+    width:max-content!important;max-width:calc(100vw - 20px)!important;
+    padding:3px!important;
+  }
+  #cc-ai-tools-menu{min-width:205px!important;max-width:calc(100vw - 24px)!important}
+}
+@media(max-width:360px){
+  #cc-unified-floating-tools{right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 16px)!important}
+}
+</style>
+
+<style id="cc-ai-button-weather-matched-shimmer">
+/* Match the Weather tab's one-pass glare on the floating Calvin & Co. AI control. */
+#cc-unified-floating-tools .cc-ai-float{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#cc-unified-floating-tools .cc-ai-float>.cc-ai-shimmer{position:absolute!important;z-index:1!important;inset:0!important;display:block!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:inherit!important;pointer-events:none!important;opacity:0;background:linear-gradient(108deg,transparent 0%,rgba(116,231,213,.08) 36%,rgba(255,248,224,.62) 50%,rgba(116,231,213,.08) 64%,transparent 76%);background-size:240% 100%!important;background-position:135% 0;animation:none!important}
+#cc-unified-floating-tools .cc-ai-float>.cc-ai-spark,#cc-unified-floating-tools .cc-ai-float>.cc-ai-label{position:relative!important;z-index:2!important}
+#cc-unified-floating-tools .cc-ai-float:hover>.cc-ai-shimmer,#cc-unified-floating-tools .cc-ai-float:focus-visible>.cc-ai-shimmer{animation:ccTabHoverGlare 1.5s cubic-bezier(.42,0,.28,1) 1 both!important}
+@media(hover:none),(pointer:coarse){#cc-unified-floating-tools .cc-ai-float:active>.cc-ai-shimmer{animation:ccTabHoverGlare 1.5s cubic-bezier(.42,0,.28,1) 1 both!important}}
+@media(prefers-reduced-motion:reduce){#cc-unified-floating-tools .cc-ai-float:hover>.cc-ai-shimmer,#cc-unified-floating-tools .cc-ai-float:focus-visible>.cc-ai-shimmer{animation:none!important}}
+</style>
+
 </body></html>`);
   w.document.close();w.focus();
  }
@@ -15353,6 +15387,42 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 }
 </style>
 
+
+<style id="cc-ai-floating-dock-compact-fix">
+/* Keep the AI/display control as a compact floating capsule in its original corner. */
+#cc-unified-floating-tools{
+  position:fixed!important;
+  left:auto!important;right:18px!important;
+  top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  width:max-content!important;max-width:calc(100vw - 36px)!important;
+  min-width:0!important;height:auto!important;
+  display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:flex-start!important;
+  padding:4px!important;gap:0!important;
+  transform:none!important;
+}
+#cc-unified-floating-tools .cc-ai-float{
+  width:auto!important;min-width:0!important;max-width:none!important;
+  flex:0 0 auto!important;
+}
+#cc-ai-tools-menu{
+  width:max-content!important;min-width:218px!important;
+  max-width:min(260px,calc(100vw - 28px))!important;
+  left:auto!important;right:0!important;
+}
+@media(max-width:600px){
+  #cc-unified-floating-tools{
+    left:auto!important;right:10px!important;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+    width:max-content!important;max-width:calc(100vw - 20px)!important;
+    padding:3px!important;
+  }
+  #cc-ai-tools-menu{min-width:205px!important;max-width:calc(100vw - 24px)!important}
+}
+@media(max-width:360px){
+  #cc-unified-floating-tools{right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 16px)!important}
+}
+</style>
 </body></html>`);
   w.document.close();w.focus();
  }
@@ -15651,6 +15721,42 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 }
 </style>
 
+
+<style id="cc-ai-floating-dock-compact-fix">
+/* Keep the AI/display control as a compact floating capsule in its original corner. */
+#cc-unified-floating-tools{
+  position:fixed!important;
+  left:auto!important;right:18px!important;
+  top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  width:max-content!important;max-width:calc(100vw - 36px)!important;
+  min-width:0!important;height:auto!important;
+  display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:flex-start!important;
+  padding:4px!important;gap:0!important;
+  transform:none!important;
+}
+#cc-unified-floating-tools .cc-ai-float{
+  width:auto!important;min-width:0!important;max-width:none!important;
+  flex:0 0 auto!important;
+}
+#cc-ai-tools-menu{
+  width:max-content!important;min-width:218px!important;
+  max-width:min(260px,calc(100vw - 28px))!important;
+  left:auto!important;right:0!important;
+}
+@media(max-width:600px){
+  #cc-unified-floating-tools{
+    left:auto!important;right:10px!important;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+    width:max-content!important;max-width:calc(100vw - 20px)!important;
+    padding:3px!important;
+  }
+  #cc-ai-tools-menu{min-width:205px!important;max-width:calc(100vw - 24px)!important}
+}
+@media(max-width:360px){
+  #cc-unified-floating-tools{right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 16px)!important}
+}
+</style>
 </body></html>`);
   w.document.close();w.focus();
  }
@@ -16186,6 +16292,42 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 }
 </style>
 
+
+<style id="cc-ai-floating-dock-compact-fix">
+/* Keep the AI/display control as a compact floating capsule in its original corner. */
+#cc-unified-floating-tools{
+  position:fixed!important;
+  left:auto!important;right:18px!important;
+  top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  width:max-content!important;max-width:calc(100vw - 36px)!important;
+  min-width:0!important;height:auto!important;
+  display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:flex-start!important;
+  padding:4px!important;gap:0!important;
+  transform:none!important;
+}
+#cc-unified-floating-tools .cc-ai-float{
+  width:auto!important;min-width:0!important;max-width:none!important;
+  flex:0 0 auto!important;
+}
+#cc-ai-tools-menu{
+  width:max-content!important;min-width:218px!important;
+  max-width:min(260px,calc(100vw - 28px))!important;
+  left:auto!important;right:0!important;
+}
+@media(max-width:600px){
+  #cc-unified-floating-tools{
+    left:auto!important;right:10px!important;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+    width:max-content!important;max-width:calc(100vw - 20px)!important;
+    padding:3px!important;
+  }
+  #cc-ai-tools-menu{min-width:205px!important;max-width:calc(100vw - 24px)!important}
+}
+@media(max-width:360px){
+  #cc-unified-floating-tools{right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 16px)!important}
+}
+</style>
 </body></html>`);
    w.document.close();
    return w;
@@ -17443,16 +17585,11 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 </script>
 
 <!-- Calvin & Co. site-wide display connection controls. Additive only. -->
-<button id="cc-display-connect" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cc-display-panel" title="Cast, AirPlay, or mirror this website">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4M6 13a4 4 0 0 1 4 4M6 9a8 8 0 0 1 8 8"></path>
-  </svg>
-  <span>Connect to display</span>
-</button>
+
 <div id="cc-display-backdrop" hidden></div>
 <section id="cc-display-panel" role="dialog" aria-modal="true" aria-labelledby="cc-display-title" hidden>
   <button id="cc-display-close" type="button" aria-label="Close">×</button>
-  <h2 id="cc-display-title">Connect to a display</h2>
+  <h2 id="cc-display-title">Connect to a display instructions</h2>
   <p>Choose the connection method supported by your device and the media you’re viewing.</p>
   <div class="cc-display-actions">
     <button class="cc-display-action" id="cc-display-airplay" type="button">
@@ -17460,9 +17597,6 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     </button>
     <button class="cc-display-action" id="cc-display-cast" type="button">
       <span>Google Cast <small>Cast compatible media to Chromecast or Google TV</small></span><span aria-hidden="true">›</span>
-    </button>
-    <button class="cc-display-action" id="cc-display-mirror" type="button">
-      <span>Mirror this website <small>Use your device or browser’s screen-sharing controls</small></span><span aria-hidden="true">›</span>
     </button>
   </div>
   <div id="cc-display-status" role="status" aria-live="polite">Direct casting depends on the media player, browser, and receiving device. Protected or third-party embedded media may need its own player controls.</div>
@@ -17473,15 +17607,14 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   if (window.__ccSitewideDisplayControls) return;
   window.__ccSitewideDisplayControls = true;
 
-  var connectButton = document.getElementById('cc-display-connect');
   var panel = document.getElementById('cc-display-panel');
   var backdrop = document.getElementById('cc-display-backdrop');
   var status = document.getElementById('cc-display-status');
   var airplayButton = document.getElementById('cc-display-airplay');
   var castButton = document.getElementById('cc-display-cast');
-  var mirrorButton = document.getElementById('cc-display-mirror');
   var closeButton = document.getElementById('cc-display-close');
-  if (!connectButton || !panel || !backdrop || !status || !airplayButton || !castButton || !mirrorButton) return;
+  if (!panel || !backdrop || !status || !airplayButton || !castButton) return;
+  function getDisplayMenuItem(){ return document.getElementById('cc-display-menu-item'); }
 
   var castReady = false;
   var castLoadFailed = false;
@@ -17493,16 +17626,17 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   function openPanel(){
     panel.hidden = false;
     backdrop.hidden = false;
-    connectButton.setAttribute('aria-expanded','true');
+    var menuItem = getDisplayMenuItem();
+    if (menuItem) menuItem.setAttribute('aria-expanded','true');
     if (closeButton) closeButton.focus();
   }
   function closePanel(){
     panel.hidden = true;
     backdrop.hidden = true;
-    connectButton.setAttribute('aria-expanded','false');
-    connectButton.focus();
+    var menuItem = getDisplayMenuItem();
+    if (menuItem) menuItem.setAttribute('aria-expanded','false');
   }
-  connectButton.addEventListener('click', openPanel);
+  document.addEventListener('click', function(e){ if(e.target && e.target.closest && e.target.closest('#cc-display-menu-item')) openPanel(); });
   backdrop.addEventListener('click', closePanel);
   if (closeButton) closeButton.addEventListener('click', closePanel);
   document.addEventListener('keydown', function(e){
@@ -17555,7 +17689,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   function showAirPlayFallback(){
     var type = deviceType();
     if (type === 'ios') {
-      setStatus('AirPlay is not available as a webpage player control on this screen. Open Control Center → Screen Mirroring, then choose your Apple TV or AirPlay-compatible display. Keep Calvin & Co. open while mirroring.');
+      setStatus('');
     } else if (type === 'mac') {
       setStatus('No AirPlay-compatible media player is available on this page. On your Mac, open Control Center → Screen Mirroring and select your AirPlay display. For video sites, use the AirPlay control inside their player when available.');
     } else {
@@ -17676,22 +17810,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     showCastFallback();
   });
 
-  mirrorButton.addEventListener('click', function(){
-    var type = deviceType();
-    if (type === 'ios') {
-      setStatus('To mirror the entire website on iPhone or iPad: swipe to open Control Center → Screen Mirroring → choose your Apple TV or AirPlay-compatible display. This is controlled by iOS, not by a webpage.');
-    } else if (type === 'android') {
-      setStatus('To mirror the entire website on Android: swipe down to Quick Settings → Cast, Screen Cast, Smart View, or Wireless Display (the name depends on the manufacturer) → choose your TV. Some phones require the Google Home app.');
-    } else if (type === 'mac') {
-      setStatus('To mirror your Mac: open Control Center in the menu bar → Screen Mirroring → choose your AirPlay display. To cast just this browser tab to Chromecast, use Chrome / Edge’s browser menu → Cast.');
-    } else if (type === 'windows') {
-      setStatus('To mirror Windows: press Windows + K and select a supported wireless display (Miracast). To send this website to Chromecast, open Chrome / Edge → browser menu → Cast → Sources → Cast screen or Cast tab.');
-    } else if (type === 'chromeos') {
-      setStatus('To cast from Chromebook: open Chrome → browser menu → Cast, then choose a Chromecast or Google TV receiver. Choose the tab or screen source when offered.');
-    } else {
-      setStatus('To mirror or cast this website, use your device’s built-in screen-sharing controls. In Chrome or Edge, open the browser menu → Cast and choose a tab or screen source. The available options depend on your operating system and receiver.');
-    }
-  });
+
 
   // Observe Apple's AirPlay availability on page media. This is informational:
   // the site-wide button remains available for device-level mirroring if no player qualifies.
@@ -17742,129 +17861,64 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 
 
 <style id="cc-unified-floating-tools-style">
-#cc-unified-floating-tools{
-  position:fixed!important;right:18px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
-  z-index:2147483000!important;display:flex!important;align-items:center!important;gap:0!important;
-  padding:5px!important;border:1px solid rgba(145,239,215,.58)!important;border-radius:999px!important;
-  background:linear-gradient(135deg,rgba(18,49,42,.97),rgba(5,18,16,.98))!important;
-  box-shadow:0 12px 34px rgba(0,0,0,.42),0 0 22px rgba(98,220,181,.13)!important;
-  backdrop-filter:blur(13px)!important;-webkit-backdrop-filter:blur(13px)!important;
-}
-#cc-unified-floating-tools .cc-ai-float,
-#cc-unified-floating-tools #cc-display-connect{
-  position:static!important;inset:auto!important;transform:none!important;z-index:auto!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
-  min-height:40px!important;padding:8px 12px!important;margin:0!important;
-  border:0!important;border-radius:999px!important;background:transparent!important;
-  color:#eafff7!important;box-shadow:none!important;text-decoration:none!important;
-  font:700 10px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.075em!important;
-  text-transform:uppercase!important;white-space:nowrap!important;cursor:pointer!important;
-}
-#cc-unified-floating-tools .cc-ai-float:hover,
-#cc-unified-floating-tools #cc-display-connect:hover{
-  transform:none!important;background:rgba(185,243,223,.10)!important;box-shadow:none!important;
-}
-#cc-unified-floating-tools .cc-ai-float .cc-ai-spark{
-  width:27px!important;height:27px!important;flex:none!important;
-}
-#cc-unified-floating-tools #cc-display-connect svg{width:17px!important;height:17px!important}
-#cc-unified-floating-tools #cc-display-connect{border-left:1px solid rgba(207,180,121,.4)!important;border-radius:0 999px 999px 0!important;color:#f1e5c9!important}
-#cc-unified-floating-tools .cc-ai-float{border-radius:999px 0 0 999px!important}
-@media(max-width:600px){
-  #cc-unified-floating-tools{right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:4px!important}
-  #cc-unified-floating-tools .cc-ai-float,
-  #cc-unified-floating-tools #cc-display-connect{min-height:38px!important;padding:7px 9px!important;font-size:9px!important;gap:6px!important}
-  #cc-unified-floating-tools .cc-ai-float .cc-ai-label{font-size:9px!important}
-}
+#cc-unified-floating-tools{position:fixed!important;right:18px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;z-index:2147483000!important;display:flex!important;align-items:center!important;gap:0!important;padding:5px!important;border:1px solid rgba(145,239,215,.58)!important;border-radius:999px!important;background:linear-gradient(135deg,rgba(18,49,42,.97),rgba(5,18,16,.98))!important;box-shadow:0 12px 34px rgba(0,0,0,.42),0 0 22px rgba(98,220,181,.13)!important;backdrop-filter:blur(13px)!important;-webkit-backdrop-filter:blur(13px)!important}
+#cc-unified-floating-tools .cc-ai-float{position:static!important;inset:auto!important;transform:none!important;z-index:auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:40px!important;padding:8px 12px!important;margin:0!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#eafff7!important;box-shadow:none!important;text-decoration:none!important;font:700 10px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.075em!important;text-transform:uppercase!important;white-space:nowrap!important;cursor:pointer!important}
+#cc-unified-floating-tools .cc-ai-float:hover{transform:none!important;background:rgba(185,243,223,.10)!important;box-shadow:none!important}
+#cc-unified-floating-tools .cc-ai-float .cc-ai-spark{width:27px!important;height:27px!important;flex:none!important}
+@media(max-width:600px){#cc-unified-floating-tools{right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:4px!important}#cc-unified-floating-tools .cc-ai-float{min-height:38px!important;padding:7px 9px!important;font-size:9px!important;gap:6px!important}#cc-unified-floating-tools .cc-ai-float .cc-ai-label{font-size:9px!important}}
 </style>
 
+<style id="cc-ai-display-dropdown-style">
+#cc-unified-floating-tools{position:relative!important}
+#cc-ai-tools-menu{position:absolute!important;right:0!important;bottom:calc(100% + 10px)!important;min-width:230px!important;padding:7px!important;border:1px solid rgba(145,239,215,.48)!important;border-radius:13px!important;background:linear-gradient(145deg,#173b32,#081a16)!important;box-shadow:0 14px 36px #0009!important;z-index:2147483005!important}
+#cc-ai-tools-menu[hidden]{display:none!important}
+#cc-ai-tools-menu button{display:block!important;width:100%!important;padding:12px 13px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#effff8!important;text-align:left!important;font:600 12px/1.35 Inter,system-ui,sans-serif!important;cursor:pointer!important}
+#cc-ai-tools-menu button:hover,#cc-ai-tools-menu button:focus-visible{background:rgba(145,239,215,.13)!important;outline:none!important}
+</style>
 <script id="cc-unified-floating-tools-script">
 (function(){
   function combine(){
-    if(document.getElementById('cc-unified-floating-tools')) return;
     var ai = document.querySelector('.cc-ai-float');
-    var display = document.getElementById('cc-display-connect');
-    if(!ai || !display) return;
-    var dock = document.createElement('div');
-    dock.id = 'cc-unified-floating-tools';
-    dock.setAttribute('role','group');
-    dock.setAttribute('aria-label','Calvin & Co. quick access');
-    // Keep both original controls and their click handlers; only change their shared placement and presentation.
-    ai.parentNode.insertBefore(dock, ai);
-    dock.appendChild(ai);
-    dock.appendChild(display);
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', combine, {once:true});
-  else combine();
-  // The AI launcher may be created by a deferred script; retry briefly on DOM mutations.
-  var observer = new MutationObserver(function(){
-    if(document.querySelector('.cc-ai-float') && document.getElementById('cc-display-connect')){
-      combine();
-      if(document.getElementById('cc-unified-floating-tools')) observer.disconnect();
+    if(!ai) return false;
+    var dock = document.getElementById('cc-unified-floating-tools');
+    if(!dock){
+      dock = document.createElement('div'); dock.id='cc-unified-floating-tools';
+      dock.setAttribute('role','group'); dock.setAttribute('aria-label','Calvin & Co. quick access');
+      ai.parentNode.insertBefore(dock,ai); dock.appendChild(ai);
     }
-  });
+    ai.setAttribute('aria-haspopup','true');
+    ai.setAttribute('aria-expanded','false');
+    ai.setAttribute('aria-label','Open Calvin & Co. AI Assistant menu');
+    var menu=document.getElementById('cc-ai-tools-menu');
+    if(!menu){
+      menu=document.createElement('div'); menu.id='cc-ai-tools-menu'; menu.hidden=true;
+      menu.setAttribute('role','menu'); menu.setAttribute('aria-label','AI Assistant options');
+      menu.innerHTML='<button type="button" role="menuitem" id="cc-ai-open-assistant">Open AI Assistant</button><button type="button" role="menuitem" id="cc-display-menu-item">Connect to a display instructions</button>';
+      dock.appendChild(menu);
+      menu.querySelector('#cc-ai-open-assistant').addEventListener('click',function(){menu.hidden=true;ai.setAttribute('aria-expanded','false');if(typeof window.switchMainTab==='function')window.switchMainTab('ai');else document.getElementById('tabAI')?.click();});
+      menu.querySelector('#cc-display-menu-item').addEventListener('click',function(){menu.hidden=true;ai.setAttribute('aria-expanded','false');});
+      document.addEventListener('click',function(e){if(!dock.contains(e.target)){menu.hidden=true;ai.setAttribute('aria-expanded','false');}});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.hidden=true;ai.setAttribute('aria-expanded','false');}});
+    }
+    return true;
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',combine,{once:true});else combine();
+  var observer=new MutationObserver(function(){if(combine()&&document.getElementById('cc-ai-tools-menu'))observer.disconnect();});
   observer.observe(document.documentElement,{childList:true,subtree:true});
-  setTimeout(function(){observer.disconnect();combine();},5000);
+  setTimeout(function(){observer.disconnect();combine();},6000);
 })();
 </script>
 
 
 <style id="cc-floating-tools-matched-theme-and-shimmer">
-#cc-unified-floating-tools{
-  border-color:rgba(145,239,215,.70)!important;
-  background:linear-gradient(135deg,rgba(24,62,53,.98),rgba(7,27,24,.99))!important;
-  box-shadow:0 12px 34px rgba(3,17,15,.60),0 0 24px rgba(98,220,181,.20)!important;
-}
-#cc-unified-floating-tools #cc-display-connect{
-  color:#eafff7!important;
-  border-left-color:rgba(145,239,215,.42)!important;
-}
-#cc-unified-floating-tools .cc-ai-float,
-#cc-unified-floating-tools #cc-display-connect{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-}
-#cc-unified-floating-tools .cc-ai-float::before,
-#cc-unified-floating-tools #cc-display-connect::before{
-  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
-  pointer-events:none!important;opacity:0!important;
-  background:linear-gradient(108deg,transparent 24%,rgba(218,255,245,.035) 39%,
-    rgba(177,248,229,.20) 47%,rgba(240,255,249,.31) 50%,
-    rgba(112,229,204,.18) 53%,transparent 76%)!important;
-  background-size:220% 100%!important;background-position:135% 0!important;
-}
-#cc-unified-floating-tools .cc-ai-float::after,
-#cc-unified-floating-tools #cc-display-connect::after{
-  content:""!important;position:absolute!important;inset:1px!important;z-index:-1!important;
-  border-radius:inherit!important;pointer-events:none!important;opacity:0!important;
-  background:radial-gradient(ellipse at 50% 50%,rgba(126,235,211,.10),transparent 72%)!important;
-}
-#cc-unified-floating-tools .cc-ai-float:hover::before,
-#cc-unified-floating-tools #cc-display-connect:hover::before,
-#cc-unified-floating-tools .cc-ai-float:focus-visible::before,
-#cc-unified-floating-tools #cc-display-connect:focus-visible::before{
-  opacity:1!important;animation:ccThinkingShimmer 7.2s cubic-bezier(.42,0,.28,1) infinite!important;
-}
-#cc-unified-floating-tools .cc-ai-float:hover::after,
-#cc-unified-floating-tools #cc-display-connect:hover::after,
-#cc-unified-floating-tools .cc-ai-float:focus-visible::after,
-#cc-unified-floating-tools #cc-display-connect:focus-visible::after{
-  opacity:1!important;animation:ccThinkingInnerGlow 5.8s ease-in-out infinite!important;
-}
-#cc-unified-floating-tools .cc-ai-float:hover,
-#cc-unified-floating-tools #cc-display-connect:hover,
-#cc-unified-floating-tools .cc-ai-float:focus-visible,
-#cc-unified-floating-tools #cc-display-connect:focus-visible{
-  background:linear-gradient(145deg,rgba(22,49,49,.98),rgba(10,27,31,.99))!important;
-  border-color:rgba(111,218,207,.62)!important;
-  box-shadow:inset 0 0 0 1px rgba(121,228,213,.09),inset 0 0 22px rgba(83,204,190,.055),
-    0 0 15px rgba(66,207,197,.085),0 6px 18px rgba(0,0,0,.18)!important;
-}
-@media(prefers-reduced-motion:reduce){
-  #cc-unified-floating-tools .cc-ai-float:hover::before,
-  #cc-unified-floating-tools #cc-display-connect:hover::before,
-  #cc-unified-floating-tools .cc-ai-float:hover::after,
-  #cc-unified-floating-tools #cc-display-connect:hover::after{animation:none!important}
-}
+#cc-unified-floating-tools{border-color:rgba(145,239,215,.70)!important;background:linear-gradient(135deg,rgba(24,62,53,.98),rgba(7,27,24,.99))!important;box-shadow:0 12px 34px rgba(3,17,15,.60),0 0 24px rgba(98,220,181,.20)!important}
+#cc-unified-floating-tools .cc-ai-float{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#cc-unified-floating-tools .cc-ai-float::before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;opacity:0!important;background:linear-gradient(108deg,transparent 24%,rgba(218,255,245,.035) 39%,rgba(177,248,229,.20) 47%,rgba(240,255,249,.31) 50%,rgba(112,229,204,.18) 53%,transparent 76%)!important;background-size:220% 100%!important;background-position:135% 0!important}
+#cc-unified-floating-tools .cc-ai-float::after{content:""!important;position:absolute!important;inset:1px!important;z-index:-1!important;border-radius:inherit!important;pointer-events:none!important;opacity:0!important;background:radial-gradient(ellipse at 50% 50%,rgba(126,235,211,.10),transparent 72%)!important}
+#cc-unified-floating-tools .cc-ai-float:hover::before,#cc-unified-floating-tools .cc-ai-float:focus-visible::before{opacity:1!important;animation:ccThinkingShimmer 7.2s cubic-bezier(.42,0,.28,1) infinite!important}
+#cc-unified-floating-tools .cc-ai-float:hover::after,#cc-unified-floating-tools .cc-ai-float:focus-visible::after{opacity:1!important;animation:ccThinkingInnerGlow 5.8s ease-in-out infinite!important}
+#cc-unified-floating-tools .cc-ai-float:hover,#cc-unified-floating-tools .cc-ai-float:focus-visible{background:linear-gradient(145deg,rgba(22,49,49,.98),rgba(10,27,31,.99))!important;box-shadow:inset 0 0 0 1px rgba(121,228,213,.09),inset 0 0 22px rgba(83,204,190,.055),0 0 15px rgba(66,207,197,.085),0 6px 18px rgba(0,0,0,.18)!important}
+@media(prefers-reduced-motion:reduce){#cc-unified-floating-tools .cc-ai-float:hover::before,#cc-unified-floating-tools .cc-ai-float:hover::after{animation:none!important}}
 </style>
 
 
@@ -17889,7 +17943,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     padding:3px!important;
   }
   #cc-unified-floating-tools .cc-ai-float,
-  #cc-unified-floating-tools #cc-display-connect{
+  
     min-width:0!important;
     min-height:42px!important;
     padding:7px 9px!important;
@@ -17903,7 +17957,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   #cc-unified-floating-tools .cc-ai-float .cc-ai-spark{
     width:25px!important;height:25px!important;
   }
-  #cc-unified-floating-tools #cc-display-connect svg{
+  
     width:15px!important;height:15px!important;
   }
   #cc-display-panel{
@@ -17930,7 +17984,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     padding:2px!important;
   }
   #cc-unified-floating-tools .cc-ai-float,
-  #cc-unified-floating-tools #cc-display-connect{
+  
     min-height:40px!important;
     padding:6px 7px!important;
     gap:5px!important;
@@ -18007,15 +18061,14 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     var dock=document.getElementById('cc-unified-floating-tools');
     if(!dock){
       var ai=document.querySelector('.cc-ai-float');
-      var display=document.getElementById('cc-display-connect');
-      if(ai && display){
+      if(ai){
         dock=document.createElement('div');
         dock.id='cc-unified-floating-tools';
         dock.setAttribute('role','group');
         dock.setAttribute('aria-label','Calvin & Co. quick access');
         ai.parentNode.insertBefore(dock,ai);
         dock.appendChild(ai);
-        dock.appendChild(display);
+
       }
     }
     if(!dock)return false;
@@ -18066,6 +18119,156 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   });
   observer.observe(document.documentElement,{childList:true,subtree:true});
   setTimeout(function(){observer.disconnect();setup();},6000);
+})();
+</script>
+
+
+<style id="cc-ai-floating-dock-compact-fix">
+/* Keep the AI/display control as a compact floating capsule in its original corner. */
+#cc-unified-floating-tools{
+  position:fixed!important;
+  left:auto!important;right:18px!important;
+  top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  width:max-content!important;max-width:calc(100vw - 36px)!important;
+  min-width:0!important;height:auto!important;
+  display:inline-flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:flex-start!important;
+  padding:4px!important;gap:0!important;
+  transform:none!important;
+}
+#cc-unified-floating-tools .cc-ai-float{
+  width:auto!important;min-width:0!important;max-width:none!important;
+  flex:0 0 auto!important;
+}
+#cc-ai-tools-menu{
+  width:max-content!important;min-width:218px!important;
+  max-width:min(260px,calc(100vw - 28px))!important;
+  left:auto!important;right:0!important;
+}
+@media(max-width:600px){
+  #cc-unified-floating-tools{
+    left:auto!important;right:10px!important;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+    width:max-content!important;max-width:calc(100vw - 20px)!important;
+    padding:3px!important;
+  }
+  #cc-ai-tools-menu{min-width:205px!important;max-width:calc(100vw - 24px)!important}
+}
+@media(max-width:360px){
+  #cc-unified-floating-tools{right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 16px)!important}
+}
+</style>
+
+<script id="cc-background-media-session">
+/* Calvin & Co. background audio controls.
+   Media Session exposes lock-screen/OS controls where supported; the browser/OS
+   still decides whether a page may continue playing after it is backgrounded. */
+(()=> {
+  if (!('mediaSession' in navigator)) return;
+  const session = navigator.mediaSession;
+  const ambientPlayers = new Set();
+  let lastAmbientPlayer = null;
+  let currentTitle = 'Calvin & Co. Audio';
+  let currentArtist = 'Calvin & Co.';
+  const setMetadata = (title, artist='Calvin & Co.') => {
+    currentTitle = title || currentTitle;
+    currentArtist = artist || 'Calvin & Co.';
+    try {
+      if ('MediaMetadata' in window) {
+        session.metadata = new MediaMetadata({
+          title: currentTitle,
+          artist: currentArtist,
+          album: 'Calvin & Co. Soundscape'
+        });
+      }
+      session.playbackState = 'playing';
+    } catch (_) {}
+  };
+  const setState = state => { try { session.playbackState = state; } catch (_) {} };
+  const getYouTubePlayer = () => {
+    try { return typeof ccRadioYT !== 'undefined' ? ccRadioYT : null; }
+    catch (_) { return null; }
+  };
+  const isYouTubeActive = () => {
+    const p=getYouTubePlayer();
+    try { return !!(p && p.getPlayerState && p.getPlayerState()===1); }
+    catch (_) { return false; }
+  };
+  const pauseAll = () => {
+    ambientPlayers.forEach(a=>{try{a.pause();}catch(_){}});
+    const p=getYouTubePlayer();
+    try { if(p && p.pauseVideo && p.getPlayerState && p.getPlayerState()===1) p.pauseVideo(); } catch (_) {}
+    setState('paused');
+  };
+  const resumeLast = () => {
+    const p=getYouTubePlayer();
+    try {
+      if(p && p.playVideo && p.getPlayerState && (p.getPlayerState()===2 || p.getPlayerState()===5)) {
+        p.playVideo(); return;
+      }
+    } catch (_) {}
+    if(lastAmbientPlayer) {
+      try { const result=lastAmbientPlayer.play(); if(result && result.catch) result.catch(()=>{}); } catch (_) {}
+    }
+  };
+  const actions = {
+    play: () => resumeLast(),
+    pause: () => pauseAll(),
+    stop: () => { pauseAll(); ambientPlayers.forEach(a=>{try{a.currentTime=0;}catch(_){}}); setState('none'); },
+    seekbackward: details => {
+      const p=getYouTubePlayer();
+      try { if(p && p.seekTo && isYouTubeActive()) p.seekTo(Math.max(0,p.getCurrentTime()-(details.seekOffset||10)),true); } catch (_) {}
+      if(lastAmbientPlayer) try { lastAmbientPlayer.currentTime=Math.max(0,lastAmbientPlayer.currentTime-(details.seekOffset||10)); } catch (_) {}
+    },
+    seekforward: details => {
+      const p=getYouTubePlayer();
+      try { if(p && p.seekTo && isYouTubeActive()) p.seekTo(p.getCurrentTime()+(details.seekOffset||10),true); } catch (_) {}
+      if(lastAmbientPlayer) try { lastAmbientPlayer.currentTime += (details.seekOffset||10); } catch (_) {}
+    },
+    seekto: details => {
+      const p=getYouTubePlayer();
+      try { if(p && p.seekTo && isYouTubeActive() && Number.isFinite(details.seekTime)) p.seekTo(details.seekTime,true); } catch (_) {}
+      if(lastAmbientPlayer && Number.isFinite(details.seekTime)) try { lastAmbientPlayer.currentTime=details.seekTime; } catch (_) {}
+    }
+  };
+  Object.entries(actions).forEach(([name,handler])=>{
+    try { session.setActionHandler(name,handler); } catch (_) {}
+  });
+  const ambientName = audio => {
+    const src=audio.currentSrc || audio.src || '';
+    const match=src.match(/\/([^/?#]+)\.mp3(?:[?#]|$)/i);
+    if(!match) return 'Calvin & Co. Soundscape';
+    return match[1].replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  };
+  window.ccRegisterAmbientAudio = (audio,title) => {
+    if(!audio) return;
+    ambientPlayers.add(audio); lastAmbientPlayer=audio;
+    setMetadata(title || ambientName(audio),'Calvin & Co. Soundscape');
+    setState('playing');
+  };
+  window.ccAmbientAudioState = () => {
+    if(![...ambientPlayers].some(a=>!a.paused && !a.ended) && !isYouTubeActive()) setState('paused');
+  };
+  document.addEventListener('play',event=>{
+    const audio=event.target;
+    if(!(audio instanceof HTMLAudioElement)) return;
+    const src=audio.currentSrc || audio.src || '';
+    if(!/sheetsound\.com|sfxmint\.com/i.test(src)) return;
+    window.ccRegisterAmbientAudio(audio,ambientName(audio));
+  },true);
+  ['pause','ended','error'].forEach(type=>document.addEventListener(type,event=>{
+    const audio=event.target;
+    if(!(audio instanceof HTMLAudioElement) || !ambientPlayers.has(audio)) return;
+    if(type==='ended' || type==='error') ambientPlayers.delete(audio);
+    if(![...ambientPlayers].some(a=>!a.paused && !a.ended) && !isYouTubeActive()) setState('paused');
+  },true));
+  window.ccUpdateMediaSessionForYouTube = title => {
+    setMetadata(title || 'YouTube soundtrack','YouTube · Calvin & Co.');
+    setState('playing');
+  };
+  window.ccPauseMediaSessionForYouTube = () => {
+    if(![...ambientPlayers].some(a=>!a.paused && !a.ended)) setState('paused');
+  };
 })();
 </script>
 
