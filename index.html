@@ -884,6 +884,13 @@ nav.main-tabs #tabAccount{display:inline-flex!important;visibility:visible!impor
 #newsTab .news-toolbar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:24px 2px 16px}
 #newsTab .news-live-label{font-size:.7rem;font-weight:900;letter-spacing:.18em;color:#c4f4f5}
 #newsTab .news-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#57e3b2;margin-right:9px;box-shadow:0 0 0 4px rgba(87,227,178,.12),0 0 16px rgba(87,227,178,.7)}
+#newsTab .news-live-dot.is-live{animation:ccNewsLivePulse 1.5s ease-out infinite}
+#newsTab .news-live-dot.is-connecting{background:#e6c47a;box-shadow:0 0 0 4px rgba(230,196,122,.12),0 0 14px rgba(230,196,122,.7);animation:ccNewsConnecting 1s ease-in-out infinite}
+#newsTab .news-live-dot.is-offline{background:#ff8c83;box-shadow:0 0 0 4px rgba(255,140,131,.1),0 0 12px rgba(255,140,131,.55);animation:none}
+@keyframes ccNewsLivePulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(87,227,178,.55),0 0 14px rgba(87,227,178,.8)}70%{transform:scale(1.14);box-shadow:0 0 0 9px rgba(87,227,178,0),0 0 18px rgba(87,227,178,.9)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(87,227,178,0),0 0 14px rgba(87,227,178,.8)}}
+@keyframes ccNewsConnecting{50%{opacity:.45;transform:scale(.82)}}
+@media(prefers-reduced-motion:reduce){#newsTab .news-live-dot{animation:none!important}}
+
 #newsTab .news-updated{font-size:.75rem;color:#829ba6;margin-top:6px}
 #newsTab .news-refresh{border:1px solid rgba(104,217,232,.45);background:linear-gradient(135deg,rgba(31,116,136,.26),rgba(12,33,44,.8));color:#d9faff;border-radius:8px;padding:11px 16px;font-weight:800;letter-spacing:.03em;transition:.2s;box-shadow:inset 0 1px rgba(255,255,255,.06)}
 #newsTab .news-refresh:hover{border-color:#8deaf1;background:rgba(35,135,154,.35);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.22)}
@@ -9904,6 +9911,7 @@ renderBadges();
 (function(){
  const root=document.getElementById('newsTab'); if(!root)return;
  const google=(q)=>'https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en-US&gl=US&ceid=US:en';
+ const NEWS_WORKER='https://calvin-co-foursquare.tcfemail.workers.dev/news?url=';
  const feeds={
   top:[
    {name:'BBC News',url:'https://feeds.bbci.co.uk/news/rss.xml'},
@@ -9965,6 +9973,13 @@ renderBadges();
  const $=id=>document.getElementById(id);
  const clean=s=>{const d=document.createElement('div');d.innerHTML=s||'';return (d.textContent||'').replace(/\s+/g,' ').trim()};
  const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function setNewsSignal(state){
+  const dot=root.querySelector('.news-live-dot');
+  if(!dot)return;
+  dot.classList.remove('is-live','is-connecting','is-offline');
+  dot.classList.add(state==='live'?'is-live':state==='connecting'?'is-connecting':'is-offline');
+  dot.setAttribute('aria-label',state==='live'?'Live news connection confirmed':state==='connecting'?'Connecting to live news feeds':'News feed connection offline');
+ }
  function sourceName(item,feed){
   const author=clean(item.author||'');
   if(author && author.length<65)return author;
@@ -9989,18 +10004,27 @@ renderBadges();
   });
  }
  async function fetchPublisher(feed){
+  const workerUrl=NEWS_WORKER+encodeURIComponent(feed.url);
   const rss2json='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);
   const routes=[
-   async()=>{const r=await fetch(rss2json,{cache:'no-store'});if(!r.ok)throw Error('RSS2JSON HTTP '+r.status);const d=await r.json();if(d.status!=='ok'||!Array.isArray(d.items))throw Error(d.message||'RSS2JSON could not read feed');return d.items.map(x=>({...x,feedTitle:d.feed?.title||feed.name,_publisher:feed}));},
+   async()=>{const r=await fetch(workerUrl,{cache:'no-store'});if(!r.ok)throw Error('Calvin News Worker HTTP '+r.status);return parsePublisherXML(await r.text(),feed);},
+   async()=>{const r=await fetch(rss2json,{cache:'no-store'});if(!r.ok)throw Error('RSS2JSON HTTP '+r.status);const d=await r.json();if(d.status!=='ok'||!Array.isArray(d.items)||!d.items.length)throw Error(d.message||'RSS2JSON returned no stories');return d.items.map(x=>({...x,feedTitle:d.feed?.title||feed.name,_publisher:feed}));},
    async()=>{const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed.url),{cache:'no-store'});if(!r.ok)throw Error('AllOrigins HTTP '+r.status);return parsePublisherXML(await r.text(),feed);},
+   async()=>{const r=await fetch('https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(feed.url),{cache:'no-store'});if(!r.ok)throw Error('CodeTabs HTTP '+r.status);return parsePublisherXML(await r.text(),feed);},
    async()=>{const r=await fetch('https://corsproxy.io/?url='+encodeURIComponent(feed.url),{cache:'no-store'});if(!r.ok)throw Error('CORS proxy HTTP '+r.status);return parsePublisherXML(await r.text(),feed);}
   ];
-  const attempts=routes.map(async route=>{
-   const timer=new Promise((_,reject)=>setTimeout(()=>reject(Error('Feed route timed out')),12000));
-   return await Promise.race([route(),timer]);
-  });
-  try{return await Promise.any(attempts);}
-  catch(e){throw new Error(feed.name+' unavailable through all live-feed routes');}
+  const errors=[];
+  for(const route of routes){
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),9000);
+   try{
+    const items=await route();
+    if(Array.isArray(items)&&items.length)return items;
+    errors.push('Empty response');
+   }catch(error){errors.push(error?.message||'Feed route failed');}
+   finally{clearTimeout(timer);}
+  }
+  throw new Error(feed.name+' failed: '+errors.join(' | '));
  }
  function parsePublisherXML(xmlText,feed){
   const doc=new DOMParser().parseFromString(xmlText,'text/xml');
@@ -10025,12 +10049,13 @@ renderBadges();
  async function load(category,force=false){
   active=category;
   const token=++requestToken;
+  setNewsSignal('connecting');
   $('newsStatus').textContent='Connecting to '+feeds[category].length+' live publisher feeds…';
   $('newsStatus').classList.remove('error');
   $('newsGrid').innerHTML='';
   $('newsUpdated').textContent='Retrieving current headlines from publisher feeds';
   document.querySelectorAll('[data-news-category]').forEach(b=>b.classList.toggle('active',b.dataset.newsCategory===category));
-  if(cache[category]&&!force){render(cache[category].items,category==='world'||category==='forbes'?100:24);$('newsStatus').textContent=cache[category].items.length+' current headlines · '+cache[category].sources.join(' · ');$('newsUpdated').textContent='Last retrieved '+new Date(cache[category].at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});return;}
+  if(cache[category]&&!force){setNewsSignal('live');render(cache[category].items,category==='world'||category==='forbes'?100:24);$('newsStatus').textContent=cache[category].items.length+' current headlines · '+cache[category].sources.join(' · ');$('newsUpdated').textContent='Last retrieved '+new Date(cache[category].at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});return;}
   const results=await Promise.allSettled(feeds[category].map(fetchPublisher));
   if(token!==requestToken)return;
   const fulfilled=results.filter(x=>x.status==='fulfilled');
@@ -10044,12 +10069,14 @@ renderBadges();
    seen.add(key);return true;
   }).sort((a,b)=>new Date(b.pubDate||0)-new Date(a.pubDate||0));
   if(!unique.length){
+   setNewsSignal('offline');
    $('newsStatus').textContent='Live publisher feeds are temporarily unavailable. Please refresh shortly.';
    $('newsStatus').classList.add('error');
    $('newsGrid').innerHTML='<div class="news-empty"><strong>Newswire connection unavailable.</strong><br>No headlines have been fabricated or substituted. Try again in a moment.</div>';
    $('newsUpdated').textContent='No live feed response received';
    return;
   }
+  setNewsSignal('live');
   cache[category]={items:unique,sources:publishers,at:Date.now()};
   render(unique,category==='world'||category==='forbes'?100:24);
   $('newsStatus').textContent=unique.length+' live headlines · '+publishers.length+' publisher feeds connected'+(failed.length?' · '+failed.length+' feed(s) unavailable; backup routes were used where available':'');
