@@ -19071,84 +19071,45 @@ html body #musicDock button.music-load:focus-visible{
 <script id="cc-global-mobile-popout-policy">
 (function(){
  'use strict';
- if(window.__ccGlobalMobilePopoutInstalled)return;
- window.__ccGlobalMobilePopoutInstalled=true;
+ if(window.__ccMobileDirectNavigationInstalled)return;
+ window.__ccMobileDirectNavigationInstalled=true;
  const nativeOpen=window.open.bind(window);
  const isMobile=()=>window.matchMedia('(max-width: 768px), (pointer: coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
- let shell=null,frame=null,heading=null,sourceUrl='about:blank',writeBuffer='',currentTitle='CALVIN & CO. · DESTINATION';
- function ensureShell(){
-  if(shell)return;
-  const style=document.createElement('style');
-  style.id='cc-global-mobile-popout-style';
-  style.textContent='#ccGlobalMobilePopout{position:fixed;inset:0;z-index:2147483647;display:none;flex-direction:column;background:#090e0b;color:#f4efe6}#ccGlobalMobilePopout.is-open{display:flex}#ccGlobalMobilePopout .cc-gmp-head{flex:0 0 auto;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#111b16;border-bottom:1px solid rgba(205,178,119,.75)}#ccGlobalMobilePopout .cc-gmp-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e6d3a6;font:600 11px/1.4 Georgia,serif;letter-spacing:.14em}#ccGlobalMobilePopout .cc-gmp-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}#ccGlobalMobilePopout button{border:1px solid #c5a66a;border-radius:3px;padding:9px 11px;background:#c5a66a;color:#10150f;font:700 11px system-ui;letter-spacing:.04em}#ccGlobalMobilePopout .cc-gmp-same-tab{background:transparent;color:#e9dfc9}#ccGlobalMobilePopout iframe{display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;border:0;background:#fff}#ccGlobalMobilePopout .cc-gmp-note{flex:0 0 auto;padding:7px 10px;background:#111b16;color:#bdb7a8;text-align:center;font:10px/1.4 system-ui}body.cc-global-mobile-popout-open{overflow:hidden!important}';
-  document.head.appendChild(style);
-  shell=document.createElement('section');shell.id='ccGlobalMobilePopout';shell.setAttribute('role','dialog');shell.setAttribute('aria-modal','true');shell.setAttribute('aria-hidden','true');shell.setAttribute('aria-label','Calvin & Co. destination pop-out');
-  shell.innerHTML='<div class="cc-gmp-head"><span class="cc-gmp-title" id="ccGlobalMobilePopoutTitle">CALVIN &amp; CO. · DESTINATION</span><div class="cc-gmp-actions"><button class="cc-gmp-same-tab" id="ccGlobalMobileSameTab" type="button">OPEN SAME TAB ↗</button><button id="ccGlobalMobileClose" type="button">CLOSE ✕</button></div></div><iframe id="ccGlobalMobilePopoutFrame" title="Destination displayed inside Calvin & Co." referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write; payment; fullscreen"></iframe><div class="cc-gmp-note">This destination is open inside Calvin &amp; Co. If the provider blocks embedded viewing, use OPEN SAME TAB.</div>';
-  document.body.appendChild(shell);frame=shell.querySelector('iframe');heading=shell.querySelector('#ccGlobalMobilePopoutTitle');
-  shell.querySelector('#ccGlobalMobileClose').addEventListener('click',closeShell);
-  shell.querySelector('#ccGlobalMobileSameTab').addEventListener('click',()=>{const u=sourceUrl;if(/^https?:\/\//i.test(u)){closeShell();window.location.assign(u);}});
-  shell.addEventListener('click',e=>{if(e.target===shell)closeShell();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('is-open'))closeShell();});
- }
- function titleFor(url,name){
-  if(name&&name!=='_blank'&&name!=='_self'&&name!=='_parent'&&name!=='_top')return 'CALVIN & CO. · '+String(name).replace(/[_-]+/g,' ').toUpperCase();
-  try{return 'CALVIN & CO. · '+(new URL(url,location.href).hostname||'DESTINATION').replace(/^www\./,'').toUpperCase();}catch(_){return 'CALVIN & CO. · DESTINATION';}
- }
- function show(url,name){
-  ensureShell();sourceUrl=String(url||'about:blank');currentTitle=titleFor(sourceUrl,name);heading.textContent=currentTitle;
-  shell.classList.add('is-open');shell.setAttribute('aria-hidden','false');document.body.classList.add('cc-global-mobile-popout-open');
-  if(sourceUrl==='about:blank'||sourceUrl==='')frame.src='about:blank';else frame.src=sourceUrl;
- }
- function closeShell(){if(!shell)return;shell.classList.remove('is-open');shell.setAttribute('aria-hidden','true');frame.src='about:blank';document.body.classList.remove('cc-global-mobile-popout-open');sourceUrl='about:blank';writeBuffer='';}
- function mobileWindowProxy(name){
-  let closed=false,docBuffer='';
-  const loc={
-   get href(){return sourceUrl;},
-   set href(value){sourceUrl=String(value);show(sourceUrl,name);},
-   assign(value){sourceUrl=String(value);show(sourceUrl,name);},
-   replace(value){sourceUrl=String(value);show(sourceUrl,name);},
-   toString(){return sourceUrl;}
-  };
-  const doc={
-   open(){docBuffer='';show('about:blank',name);return doc;},
-   write(...parts){docBuffer+=parts.join('');return undefined;},
-   writeln(...parts){docBuffer+=parts.join('')+'\n';return undefined;},
-   close(){if(docBuffer){ensureShell();sourceUrl='about:blank';heading.textContent=currentTitle;frame.srcdoc=docBuffer;shell.classList.add('is-open');shell.setAttribute('aria-hidden','false');document.body.classList.add('cc-global-mobile-popout-open');}return undefined;},
-   get title(){try{return frame.contentDocument?.title||currentTitle;}catch(_){return currentTitle;}},
-   set title(v){currentTitle=String(v);if(heading)heading.textContent=currentTitle;}
-  };
-  return {get closed(){return closed;},get document(){return doc;},get location(){return loc;},set location(v){loc.href=v;},name:name||'',opener:window,focus(){if(shell)shell.querySelector('#ccGlobalMobileClose')?.focus();},close(){closed=true;closeShell();},blur(){},postMessage(){},addEventListener(){},removeEventListener(){}};
- }
+ const isExternalHttp=(value)=>{
+  try{const u=new URL(String(value||''),location.href);return /^https?:$/.test(u.protocol)&&u.origin!==location.origin?u.href:null;}catch(_){return null;}
+ };
+ // On mobile, external destinations replace the current page directly.
+ // No branded iframe/interstitial and no extra tab.
  window.open=function(url,name,features){
   if(!isMobile())return nativeOpen(url,name,features);
-  const target=String(url||'about:blank');
-  if(target==='about:blank'||target==='')show('about:blank',name);
-  else show(target,name);
-  return mobileWindowProxy(name||'CalvinCoDestination');
+  const destination=isExternalHttp(url);
+  if(destination){
+   location.assign(destination);
+   return {closed:false,focus(){},blur(){},close(){},location:{href:destination}};
+  }
+  // Preserve intentional blank-document popups used by internal site features.
+  return nativeOpen(url,name,features);
  };
- // Intercept every ordinary external link, including links that explicitly name a
- // browsing context or use _blank. Leave in-page anchors and intentionally named
- // embedded frames alone.
+ // External links always navigate the current mobile page directly.
  document.addEventListener('click',function(event){
   if(!isMobile()||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  const a=event.target&&event.target.closest?event.target.closest('a[href]'):null;if(!a)return;
-  if(a.hasAttribute('download'))return;
-  const raw=a.getAttribute('href')||'';if(!raw||raw[0]==='#'||/^(javascript:|mailto:|tel:|sms:|blob:|data:)/i.test(raw))return;
-  let u;try{u=new URL(a.href,location.href);}catch(_){return;}
-  if(!/^https?:$/.test(u.protocol)||u.origin===location.origin)return;
-  const target=a.getAttribute('target')||'';
-  if(target&&!/^_(blank|self|top|parent)$/i.test(target)){
-   const namedFrame=[...document.querySelectorAll('iframe[name],frame[name]')].some(node=>node.name===target);
-   if(namedFrame)return;
-  }
-  event.preventDefault();event.stopImmediatePropagation();show(u.href,target||u.hostname);
+  const a=event.target&&event.target.closest?event.target.closest('a[href]'):null;
+  if(!a||a.hasAttribute('download'))return;
+  const raw=a.getAttribute('href')||'';
+  if(!raw||raw[0]==='#'||/^(javascript:|mailto:|tel:|sms:|blob:|data:)/i.test(raw))return;
+  const destination=isExternalHttp(a.href);
+  if(!destination)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  location.assign(destination);
  },true);
- // Prevent external form targets from creating tabs. Preserve normal same-page forms.
+ // Keep external form submissions in the current mobile page without changing
+ // their method, fields, or query handling.
  document.addEventListener('submit',function(event){
-  if(!isMobile())return;const form=event.target;if(!(form instanceof HTMLFormElement))return;
-  const target=form.getAttribute('target')||'';if(!/^_(blank|self|top|parent)$/i.test(target))return;
-  const action=form.getAttribute('action')||location.href;let u;try{u=new URL(action,location.href);}catch(_){return;}
-  if(u.origin!==location.origin&&/^https?:$/.test(u.protocol)){event.preventDefault();event.stopImmediatePropagation();show(u.href,target);}
+  if(!isMobile()||!(event.target instanceof HTMLFormElement))return;
+  const form=event.target;
+  const action=isExternalHttp(form.action||location.href);
+  if(action)form.target='_self';
  },true);
 })();
 </script>
