@@ -11716,145 +11716,81 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  }
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!newsDialog.hidden&&newsInput.value.trim())searchSportsNews({silent:true});});
  async function searchSportsNews(options={}){
-  const silent=!!options.silent;
-  const query=newsInput.value.trim();
-  if(query.length<1){newsStatus.textContent='Start typing a team or athlete name to search worldwide sports coverage.';newsResults.innerHTML='';return;}
-  if(ccNewsRefreshInFlight&&!silent)return;
-  if(window.ccSportsNewsController)window.ccSportsNewsController.abort();
-  window.ccSportsNewsController=new AbortController();
-  ccNewsRefreshInFlight=true;ccNewsLastQuery=query;
-  const signal=window.ccSportsNewsController.signal;
-  const cached=ccNewsResultCache.get(normalizeName(query));
-  if(cached&&Date.now()-cached.time<60000){
-   renderSportsNews(cached.items);
-   newsStatus.textContent=`GLOBAL LIVE SEARCH · ${cached.items.length} relevant articles · Last 7 days · Updated ${new Date(cached.time).toLocaleTimeString()} · Cached briefly to respect source limits`;
-   ccNewsRefreshInFlight=false;return;
-  }
-  if(!silent){newsStatus.textContent='Searching global publishers and sports news sources…';newsResults.innerHTML='<div class="cc-ls-news-empty">Searching worldwide news coverage. Gathering publisher images and publication details…</div>';}
-  try{
-   let entity=window.ccSelectedNewsEntity||null;
-   if(!entity||normalizeName(entity.name)!==normalizeName(query)){
-    try{
-     const directory=await fetchNewsFeed('https://site.web.api.espn.com/apis/search/v2?query='+encodeURIComponent(query)+'&limit=50',signal);
-     const candidates=ccSearchGroups(directory);
-     entity=candidates.find(x=>normalizeName(x.name)===normalizeName(query))||
-       candidates.find(x=>normalizeName(x.name).startsWith(normalizeName(query)))||
-       candidates.find(x=>normalizeName(x.name).includes(normalizeName(query)))||null;
-    }catch(e){if(e.name==='AbortError')throw e;}
+   const silent=!!options.silent;
+   const query=newsInput.value.trim();
+   const WORKER_URL='https://calvin-sports-newsroom.tcfeemail.workers.dev/search';
+   if(!query){
+    newsStatus.textContent='Enter a team, athlete, league or sport to search the connected sports publishers.';
+    newsResults.innerHTML='';
+    return;
    }
-   if(signal.aborted)return;
-   // GDELT DOC searches the full text of monitored online news worldwide, not just ESPN.
-   // The rolling GDELT index spans at least the requested 49-day window.
-   const exactName=entity?.name||query;
-   const queryTerms=[exactName,...(entity?.aliases||[])].map(x=>String(x||'').trim()).filter(x=>x.length>2);
-   const uniqueTerms=[...new Set(queryTerms)].slice(0,5);
-   const gdeltQuery=uniqueTerms.length>1?'('+uniqueTerms.map(x=>'"'+x.replace(/"/g,'')+'"').join(' OR ')+')':'"'+exactName.replace(/"/g,'')+'"';
-   const gdeltUrl='https://api.gdeltproject.org/api/v2/doc/doc?'+new URLSearchParams({
-    query:gdeltQuery,
-    mode:'artlist',
-    format:'json',
-    timespan:'7d',
-    maxrecords:'250',
-    sort:'datedesc'
-   }).toString();
-   const gdeltPromise=(async()=>{
-    // GDELT documents wildcard CORS support for its DOC API. Use JSON fetch,
-    // not JSONP, so HTTP errors (including rate limits) can be inspected.
-    const request=async()=>{
-     const response=await fetch(gdeltUrl,{signal,cache:'no-store',headers:{Accept:'application/json'}});
-     const body=await response.text();
-     if(!response.ok)throw new Error(response.status===429?'The global news index is rate-limiting requests. Please wait a few seconds and try again.':'Global news index HTTP '+response.status);
-     let data;
-     try{data=JSON.parse(body);}catch(e){throw new Error('The global news index returned an unreadable response: '+body.slice(0,120));}
-     if(!Array.isArray(data.articles))throw new Error('The global news index did not return an article list.');
-     return data.articles.map(a=>({
-      title:a.title||'',
-      date:newsDate({seendate:a.seendate}),
-      url:a.url||'',
-      image:a.socialimage||'',
-      summary:a.description||'',
-      source:a.domain||a.sourcecountry||'Global publisher',
-      raw:a,
+   if(ccNewsRefreshInFlight&&!silent)return;
+   if(window.ccSportsNewsController)window.ccSportsNewsController.abort();
+   window.ccSportsNewsController=new AbortController();
+   const signal=window.ccSportsNewsController.signal;
+   ccNewsRefreshInFlight=true;
+   ccNewsLastQuery=query;
+   if(!silent){
+    newsStatus.textContent='Searching 9 connected sports publishers…';
+    newsResults.innerHTML='<div class="cc-ls-news-empty">Searching publisher feeds for recent stories that match your exact search…</div>';
+   }
+   try{
+    const endpoint=WORKER_URL+'?q='+encodeURIComponent(query)+'&limit=100';
+    const response=await fetch(endpoint,{method:'GET',signal,cache:'no-store',headers:{Accept:'application/json'}});
+    let payload;
+    try{payload=await response.json();}catch(e){throw new Error('The Sports Newsroom returned an unreadable response.');}
+    if(!response.ok||!payload||payload.state==='provider_failure'){
+     throw new Error(payload?.message||'The Sports Newsroom is temporarily unavailable.');
+    }
+    const terms=normalizeName(query).split(/[^a-z0-9]+/).filter(Boolean);
+    const articles=(Array.isArray(payload.articles)?payload.articles:[]).map(article=>{
+     const published=article.publishedAt?new Date(article.publishedAt):null;
+     return {
+      title:String(article.title||''),
+      date:published&&Number.isFinite(published.getTime())?published:null,
+      url:String(article.url||''),
+      image:String(article.imageUrl||''),
+      summary:String(article.description||''),
+      source:String(article.source||article.provider||'Sports publisher'),
+      searchText:'',
       globalSource:true
-     })).filter(a=>a.title&&a.url&&a.date);
-    };
-    try{return await request();}
-    catch(error){
-     if(signal.aborted||!/rate-limiting/.test(error.message))throw error;
-     await new Promise((resolve,reject)=>{
-      const timer=setTimeout(resolve,6500);
-      signal.addEventListener('abort',()=>{clearTimeout(timer);reject(new DOMException('Search cancelled','AbortError'));},{once:true});
-     });
-     return await request();
-    }
-   })();
-   // ESPN feeds remain a supplemental source only; they no longer define global coverage.
-   const supplementalUrls=[];
-   const league=newsLeagueFor(query,entity);
-   if(league){
-    supplementalUrls.push(`https://site.api.espn.com/apis/site/v2/sports/${encodeURIComponent(league.sport)}/${encodeURIComponent(league.league)}/news?limit=50`);
-    supplementalUrls.push(`https://now.core.api.espn.com/v1/sports/news?limit=50&sport=${encodeURIComponent(league.sport)}&leagues=${encodeURIComponent(league.league)}`);
-   }
-   const supplementPromise=Promise.allSettled(supplementalUrls.map(url=>fetchNewsFeed(url,signal)));
-   const [globalResult,supplements]=await Promise.allSettled([gdeltPromise,supplementPromise]);
-   if(signal.aborted)return;
-   let articles=globalResult.status==='fulfilled'?globalResult.value:[];
-   if(supplements.status==='fulfilled'){
-    for(let i=0;i<supplements.value.length;i++){
-     const r=supplements.value[i];
-     if(r.status==='fulfilled')articles.push(...collectNewsObjects(r.value).map(a=>({...a,source:a.source||'ESPN'})));
-    }
-   }
-   const cutoff=Date.now()-7*24*60*60*1000,now=Date.now();
-   const entityWords=normalizeName(exactName).split(/[^a-z0-9]+/).filter(x=>x.length>1);
-   const entityPhrase=normalizeName(exactName);
-   const filtered=articles.filter(a=>{
-    if(!a.date||a.date.getTime()<cutoff||a.date.getTime()>now+5*60*1000)return false;
-    const hay=normalizeName([a.title,a.summary,a.searchText].filter(Boolean).join(' '));
-    // Require the selected entity phrase or all meaningful name words. This
-    // prevents generic league/team stories from being presented as athlete news.
-    return hay.includes(entityPhrase)||entityWords.length>0&&entityWords.every(word=>hay.includes(word));
-   });
-   const uniqueByUrl=new Map();
-   for(const article of filtered){
-    const canonicalUrl=String(article.url||'').replace(/[?#].*$/,'').replace(/\/$/,'').toLowerCase();
-    const key=canonicalUrl||normalizeName(article.title);
-    const previous=uniqueByUrl.get(key);
-    if(!previous||(!previous.image&&article.image)||(!previous.summary&&article.summary)||article.date>previous.date)uniqueByUrl.set(key,article);
-   }
-   const ranked=[...uniqueByUrl.values()].sort((a,b)=>b.date-a.date);
-   const uniqueHeadlines=[];
-   const headlineTokens=value=>normalizeName(value).replace(/\b(the|a|an|and|or|for|to|of|in|on|with|from|latest|update|updates|news)\b/g,' ').split(/[^a-z0-9]+/).filter(x=>x.length>2);
-   for(const article of ranked){
-    const tokens=new Set(headlineTokens(article.title));
-    if(!tokens.size)continue;
-    const duplicate=uniqueHeadlines.some(existing=>{
-     const other=new Set(headlineTokens(existing.title));
-     const intersection=[...tokens].filter(x=>other.has(x)).length;
-     const similarity=intersection/Math.max(1,Math.min(tokens.size,other.size));
-     return normalizeName(article.title)===normalizeName(existing.title)||similarity>=0.88;
+     };
+    }).filter(article=>{
+     if(!article.title||!article.url||!article.date)return false;
+     const age=Date.now()-article.date.getTime();
+     if(age < -5*60*1000 || age > 7*24*60*60*1000)return false;
+     const hay=normalizeName(article.title+' '+article.summary);
+     return terms.length>0&&terms.every(term=>hay.includes(term));
     });
-    if(!duplicate)uniqueHeadlines.push(article);
+    const seen=new Set();
+    const results=articles.filter(article=>{
+     let key=article.url.split('#')[0].replace(/[?].*$/,'').replace(/\/$/,'').toLowerCase();
+     if(!key)key=normalizeName(article.title);
+     if(seen.has(key))return false;
+     seen.add(key);
+     return true;
+    }).sort((a,b)=>b.date-a.date);
+    if(signal.aborted)return;
+    renderSportsNews(results);
+    ccNewsResultCache.set(normalizeName(query),{time:Date.now(),items:results});
+    ccNewsLastRefresh=Date.now();
+    const refreshed=new Date(ccNewsLastRefresh).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+    const publisherCount=Number(payload.publisherCount)||9;
+    const returnedPublishers=new Set(results.map(a=>a.source)).size;
+    if(results.length){
+     newsStatus.textContent=`PUBLISHER NEWSROOM · ${results.length} exact-match articles · ${returnedPublishers} publishers · ${publisherCount} checked · Last 7 days · Updated ${refreshed} · Auto-refresh 60 sec`;
+    }else{
+     newsStatus.textContent=`PUBLISHER NEWSROOM · No exact-match articles for “${query}” in the last 7 days · ${publisherCount} publishers checked · Updated ${refreshed}`;
+    }
+   }catch(error){
+    if(error.name==='AbortError')return;
+    newsStatus.textContent='SPORTS NEWSROOM UNAVAILABLE · '+(error.message||'Please try again shortly.');
+    newsResults.innerHTML='<div class="cc-ls-news-empty">The connected publisher newsroom could not complete this search. No unrelated ESPN or GDELT headlines have been substituted.</div>';
+   }finally{
+    ccNewsRefreshInFlight=false;
    }
-   const results=uniqueHeadlines.slice(0,250);
-   if(signal.aborted)return;
-   renderSportsNews(results);
-   ccNewsResultCache.set(normalizeName(query),{time:Date.now(),items:results});
-   ccNewsLastRefresh=Date.now();
-   const imageCount=results.filter(a=>a.image).length;
-   const refreshed=new Date(ccNewsLastRefresh).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',second:'2-digit'});
-   const globalCount=results.filter(a=>a.globalSource).length;
-   if(results.length)newsStatus.textContent=`GLOBAL LIVE SEARCH · ${results.length} relevant articles (${globalCount} from worldwide publishers, ${imageCount} with article imagery) · Last 7 days · Updated ${refreshed} · Auto-refresh 60 sec`;
-   else if(globalResult.status==='rejected')newsStatus.textContent='GLOBAL NEWS INDEX UNAVAILABLE · The worldwide news index could not be reached. Please wait briefly and retry.';
-   else newsStatus.textContent=`GLOBAL LIVE SEARCH · No matching coverage found for ${exactName} in the last 7 days. The global index responded successfully · Checked ${refreshed}`;
-  }catch(error){
-   if(error.name==='AbortError')return;
-   newsStatus.textContent='GLOBAL NEWS SEARCH INTERRUPTED · The worldwide news index is temporarily unavailable. Please retry shortly.';
-   newsResults.innerHTML='<div class="cc-ls-news-empty">Global news coverage could not be retrieved right now. No unrelated ESPN headlines have been substituted.</div>';
-  }finally{ccNewsRefreshInFlight=false;}
- }
-
- const alertDialog=$('ccLsAlertDialog');
+  }
+  const alertDialog=$('ccLsAlertDialog');
  $('ccLsAlertsOpen').addEventListener('click',()=>{renderFavoriteList();renderAlertOptions();renderNotificationHistory();updateAlertPermission();alertDialog.hidden=false;document.body.style.overflow='hidden';});
  $('ccLsNewsOpen').addEventListener('click',()=>{newsDialog.hidden=false;document.body.style.overflow='hidden';newsInput.focus();if(newsInput.value.trim())searchSportsNews();startSportsNewsLiveRefresh();});
  $('ccLsNewsSearchButton').addEventListener('click',searchSportsNews);
