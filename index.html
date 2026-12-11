@@ -8306,6 +8306,32 @@ window.CalvinSocial={open:function(provider){const appUrl='https://apps.apple.co
 @media(max-width:560px){.cc-ls-alert-dialog{padding:7px}.cc-ls-alert-panel{width:100%;max-height:97vh;padding:20px 14px;border-radius:16px}.cc-ls-search-results{grid-template-columns:1fr}.cc-ls-global-search{padding:13px}.cc-ls-search-input-wrap{flex-direction:column;align-items:stretch}.cc-ls-search-input-wrap button{width:100%}.cc-ls-search-result img,.cc-ls-search-avatar{width:52px;height:52px;flex-basis:52px}}
 .cc-ls-alert-panel h3 em{color:#83dfc2}.cc-ls-alert-panel p{color:#a9c0b8;font-size:.9rem;line-height:1.55}.cc-ls-alert-close{position:absolute;right:16px;top:13px;border:0;background:transparent;color:#d9eee6;font-size:30px;cursor:pointer}.cc-ls-alert-permission{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px;margin:20px 0;border:1px solid #79d8bd35;border-radius:14px;background:#122622}.cc-ls-alert-permission strong,.cc-ls-alert-permission small{display:block}.cc-ls-alert-permission small{color:#9bb3ad;margin-top:4px;font-size:.75rem}.cc-ls-alert-permission button{border:1px solid #8fe5d0;background:linear-gradient(135deg,#a4efda,#58c6ad);color:#08221c;border-radius:9px;padding:10px 13px;font-weight:850;cursor:pointer;white-space:nowrap}.cc-ls-alert-favorites-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}.cc-ls-alert-favorites-head span{font-size:.75rem;color:#8eafa5}.cc-ls-favorite-list{display:grid;gap:8px}.cc-ls-favorite-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid #79d8bd25;border-radius:10px;background:#10201e}.cc-ls-favorite-item small{display:block;color:#91aaa1;margin-top:3px}.cc-ls-favorite-item button{border:0;background:transparent;color:#f2c978;cursor:pointer}.cc-ls-alert-note{margin-top:18px;color:#819b92;font-size:.72rem;line-height:1.5}.cc-ls-alert-toast{position:fixed;z-index:100006;right:18px;bottom:18px;width:min(360px,calc(100vw - 36px));padding:14px 16px;border:1px solid #7ed8bd66;border-radius:13px;background:#10241f;color:#eafff5;box-shadow:0 14px 45px #0009;font-size:.86rem}
 @media(max-width:560px){.cc-ls-alert-panel{padding:25px 18px}.cc-ls-alert-permission{align-items:flex-start;flex-direction:column}.cc-ls-fav{width:27px;height:27px;margin-left:4px}}
+/* Desktop newsroom layout: full-width editorial workspace, independent of mobile rules. */
+@media(min-width:901px){
+ .cc-ls-news-dialog{padding:18px}
+ .cc-ls-news-panel{width:min(1840px,97vw);height:min(94vh,1280px);padding:clamp(28px,2.4vw,48px);overflow-x:hidden}
+ .cc-ls-news-title{font-size:clamp(3rem,3.7vw,4.6rem)}
+ .cc-ls-news-intro{max-width:980px;font-size:.96rem}
+ .cc-ls-news-search-wrap{margin:28px 0 14px}
+ .cc-ls-news-search{gap:12px;padding:13px}
+ .cc-ls-news-search input{height:64px;font-size:1.08rem;padding-inline:22px}
+ .cc-ls-news-search button{min-width:190px;font-size:.9rem}
+ .cc-ls-news-suggestions{max-height:min(62vh,680px)}
+ .cc-ls-news-suggestion{gap:16px;padding:14px 16px}
+ .cc-ls-news-suggestion img,.cc-ls-news-suggestion-mark{width:60px;height:60px;flex-basis:60px}
+ .cc-ls-news-suggestion-copy strong{font-size:1rem}
+ .cc-ls-news-suggestion-copy small{font-size:.75rem}
+ .cc-ls-news-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+ .cc-ls-news-image{aspect-ratio:16/9;max-height:340px}
+ .cc-ls-news-card-body{padding:20px 21px 22px}
+ .cc-ls-news-card h4{font-size:1.28rem;line-height:1.38}
+ .cc-ls-news-card p{font-size:.88rem;line-height:1.6}
+ .cc-ls-news-card-foot{font-size:.74rem}
+}
+@media(min-width:1500px){
+ .cc-ls-news-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+ .cc-ls-news-image{max-height:390px}
+}
 </style><section aria-label="Calvin and Company live sports scoreboard" class="cc-live-scoreboard" id="ccLiveScoreboard"><div class="cc-ls-topline"><span>CALVIN &amp; CO. · SPORTS INTELLIGENCE</span><span class="cc-ls-live-indicator"><i></i> LIVE SCOREBOARD</span></div><div class="cc-ls-heading"><div><div class="cc-ls-eyebrow">EVERY GAME. ONE DESTINATION.</div><h2>Today's <em>Scoreboard.</em></h2><p id="ccLsDate">Loading today's sports schedule…</p></div><div class="cc-ls-controls"><span id="ccLsUpdated">Connecting to live scores</span><button class="cc-ls-alerts-open" id="ccLsAlertsOpen" type="button">☆ My Alerts</button><button class="cc-ls-news-open" id="ccLsNewsOpen" type="button">▤ News</button><button id="ccLsRefresh" type="button">↻ Refresh scores</button></div></div><div aria-label="Scoreboard summaries" class="cc-ls-stats">
 <button aria-controls="ccLsStatDialog" aria-haspopup="dialog" class="cc-ls-stat" data-stat="live" type="button"><strong id="ccLsLiveCount">—</strong><span>LIVE NOW</span></button>
 <button aria-controls="ccLsStatDialog" aria-haspopup="dialog" class="cc-ls-stat" data-stat="upcoming" type="button"><strong id="ccLsUpcomingCount">—</strong><span>UPCOMING</span></button>
@@ -11357,10 +11383,12 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
   const direct=item.image?.href||item.headshot?.href||item.logo?.href||item.thumbnail?.href||item.images?.[0]?.href||item.images?.[0]?.url||'';
   if(direct)return direct;
   const uid=String(item.uid||item.id||item.url||item.href||''),athlete=uid.match(/~a:(\d+)/)||uid.match(/(?:athletes|players)\/(\d+)/i)||uid.match(/(?:^|\D)(\d{5,})(?:\D|$)/);
-  const sport=String(item.sport?.slug||item.sport?.name||item.sport||'').toLowerCase().replace(/[^a-z]/g,'');
-  if(kind==='player'&&athlete)return `https://a.espncdn.com/i/headshots/${sport||'nba'}/players/full/${athlete[1]}.png`;
+  const rawSport=String(item.sport?.slug||item.sport?.name||item.sport||item.league?.slug||item.league?.name||'').toLowerCase();
+  const sportMap=[['basketball','nba'],['nba','nba'],['football','nfl'],['nfl','nfl'],['baseball','mlb'],['mlb','mlb'],['hockey','nhl'],['nhl','nhl'],['soccer','soccer'],['tennis','tennis'],['golf','golf']];
+  const sport=(sportMap.find(([key])=>rawSport.includes(key))||[])[1]||rawSport.replace(/[^a-z]/g,'')||'nba';
+  if(kind==='player'&&athlete)return `https://a.espncdn.com/i/headshots/${sport}/players/full/${athlete[1]}.png`;
   const abbrev=String(item.abbreviation||item.abbrev||item.shortName||'').toLowerCase();
-  if(kind==='team'&&abbrev)return `https://a.espncdn.com/i/teamlogos/${sport||'nba'}/500/${abbrev}.png`;
+  if(kind==='team'&&abbrev)return `https://a.espncdn.com/i/teamlogos/${sport}/500/${abbrev}.png`;
   return '';
  }
  function ccSearchGroups(data){
@@ -11522,7 +11550,13 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  function newsText(v){return String(v||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
  function newsDate(item){
   const raw=item.seendate||item.published||item.originallyPosted||item.originally_posted||item.publishedDate||item.datePublished||item.pubDate||item.lastModified||item.last_modified||item.date||item.timestamp;
-  if(!raw)return null;const d=typeof raw==='number'?new Date(raw>1e12?raw:raw*1000):new Date(raw);
+  if(!raw)return null;
+  let normalized=raw;
+  if(typeof raw==='string'){
+   const compact=raw.trim().match(/^(\\d{4})(\\d{2})(\\d{2})T(\\d{2})(\\d{2})(\\d{2})(?:\\.(\\d+))?Z?$/);
+   if(compact)normalized=`${compact[1]}-${compact[2]}-${compact[3]}T${compact[4]}:${compact[5]}:${compact[6]}${compact[7]?'.'+compact[7]:''}Z`;
+  }
+  const d=typeof normalized==='number'?new Date(normalized>1e12?normalized:normalized*1000):new Date(normalized);
   return Number.isNaN(d.getTime())?null:d;
  }
  function newsImage(item){
@@ -11592,7 +11626,7 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
   return Math.floor(seconds/604800)+' wk ago';
  }
  function renderSportsNews(items){
-  if(!items.length){newsResults.innerHTML='<div class="cc-ls-news-empty">No articles published in the last seven weeks were found for that search. Try a team nickname, full athlete name or another spelling.</div>';return;}
+  if(!items.length){newsResults.innerHTML='<div class="cc-ls-news-empty">No matching articles from the last seven weeks were returned by the connected worldwide news index. Try a team nickname, full athlete name or another spelling.</div>';return;}
   newsResults.innerHTML=items.map(item=>`<article class="cc-ls-news-card">${item.image?`<img class="cc-ls-news-image" src="${safe(item.image)}" alt="${safe(item.title)}" loading="lazy" referrerpolicy="no-referrer">`:'<div class="cc-ls-news-image" role="img" aria-label="Article image unavailable"></div>'}<div class="cc-ls-news-card-body"><div class="cc-ls-news-source">${safe(item.source||'Sports News')}</div><h4>${safe(item.title)}</h4><p>${safe(item.summary||'Open the original report for full coverage and details.')}</p><div class="cc-ls-news-card-foot"><time datetime="${item.date.toISOString()}" title="${item.date.toLocaleString()}">${newsRelativeTime(item.date)} · ${item.date.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</time><a href="${safe(item.url)}" onclick="return window.ccOpenPopupLink(event,this.href)">READ ARTICLE ↗</a></div></div></article>`).join('');
  }
 
@@ -11642,7 +11676,7 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  async function searchSportsNews(options={}){
   const silent=!!options.silent;
   const query=newsInput.value.trim();
-  if(query.length<1){newsStatus.textContent='Start typing a team or athlete name to search global sports news.';newsResults.innerHTML='';return;}
+  if(query.length<1){newsStatus.textContent='Start typing a team or athlete name to search worldwide sports coverage.';newsResults.innerHTML='';return;}
   if(ccNewsRefreshInFlight&&!silent)return;
   if(window.ccSportsNewsController)window.ccSportsNewsController.abort();
   window.ccSportsNewsController=new AbortController();
