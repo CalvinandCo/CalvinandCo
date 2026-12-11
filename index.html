@@ -9119,13 +9119,17 @@ function switchMainTab(tab){
   const build=deliveryTargets[provider];if(!build)return;
   selectedDeliveryRestaurant=(name||selectedDeliveryRestaurant||"").trim();
   selectedDeliveryAddress=(address||selectedDeliveryAddress||"").trim();
-  if(!selectedDeliveryRestaurant){
-   const status=$("eateryStatus");
-   if(status)status.textContent="Choose a restaurant first, then select a delivery partner.";
-   return;
-  }
+  // The featured delivery-partner cards appear before a restaurant is selected.
+  // In that case, open the partner's own discovery page instead of silently returning.
+  const partnerHomepages={
+   "Uber Eats":"https://www.ubereats.com/",
+   "DoorDash":"https://www.doordash.com/",
+   "Grubhub":"https://www.grubhub.com/",
+   "Postmates":"https://www.ubereats.com/"
+  };
+  const hasRestaurant=!!selectedDeliveryRestaurant;
   const exactSearch=[selectedDeliveryRestaurant,selectedDeliveryAddress].filter(Boolean).join(", ");
-  const target=build(exactSearch);
+  const target=hasRestaurant?build(exactSearch):(partnerHomepages[provider]||build(""));
   const popupName="CalvinCoDeliveryPartner";
   const width=Math.min(1180,Math.max(900,window.screen?.availWidth?window.screen.availWidth-100:1100));
   const height=Math.min(900,Math.max(650,window.screen?.availHeight?window.screen.availHeight-120:780));
@@ -9148,7 +9152,7 @@ function switchMainTab(tab){
    return;
   }
   const status=$("eateryStatus");
-  if(status)status.textContent=`Searching ${provider} for ${selectedDeliveryRestaurant}${selectedDeliveryAddress? " · "+selectedDeliveryAddress:""}. Calvin & Co. remains open on this screen.`;
+  if(status)status.textContent=hasRestaurant?`Searching ${provider} for ${selectedDeliveryRestaurant}${selectedDeliveryAddress? " · "+selectedDeliveryAddress:""}. Calvin & Co. remains open on this screen.`:`Opening ${provider} in a separate pop-out window. Calvin & Co. remains open on this screen.`;
  }
  function openEateryOrderFor(name,address){
   selectedDeliveryRestaurant=name;
