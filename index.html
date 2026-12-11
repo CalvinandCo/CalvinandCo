@@ -11294,7 +11294,9 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  }
 
 
- const phoenixDate=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return p.find(x=>x.type==='year').value+p.find(x=>x.type==='month').value+p.find(x=>x.type==='day').value;};
+ const phoenixDateOffset=(offset=0)=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const y=Number(p.find(x=>x.type==='year').value),m=Number(p.find(x=>x.type==='month').value),d=Number(p.find(x=>x.type==='day').value);const shifted=new Date(Date.UTC(y,m-1,d+offset));return shifted.getUTCFullYear()+String(shifted.getUTCMonth()+1).padStart(2,'0')+String(shifted.getUTCDate()).padStart(2,'0');};
+ const phoenixDate=()=>phoenixDateOffset(0);
+ const phoenixDateLabel=(dateKey)=>{const d=new Date(Date.UTC(Number(dateKey.slice(0,4)),Number(dateKey.slice(4,6))-1,Number(dateKey.slice(6,8))));return new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'long',month:'short',day:'numeric'}).format(d);};
  const dateLabel=()=>new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date());
  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const statusOf=e=>{const t=e.status?.type||{};if(t.state)return t.state;if(t.completed||/final|completed|retired|walkover|defaulted|cancelled|canceled/i.test(t.description||t.name||''))return'post';if(/in progress|live|playing|in-progress/i.test(t.description||t.name||''))return'in';return'pre';};
@@ -11318,33 +11320,54 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  }
  function gameCard(g){
   const c=g.competitions?.[0]||{},teams=c.competitors||[],away=teams.find(t=>t.homeAway==='away')||teams[0]||{},home=teams.find(t=>t.homeAway==='home')||teams[1]||{},state=statusOf(g),type=g.status?.type||{},live=state==='in',final=state==='post';
-  const status=live?(type.shortDetail||type.description||'LIVE'):final?(type.shortDetail||type.description||'FINAL'):(type.shortDetail||type.description||type.detail||'UPCOMING');
+  const status=live?(type.shortDetail||type.description||'LIVE'):final?(g._isYesterday?'FINAL · YESTERDAY':(type.shortDetail||type.description||'FINAL')):(type.shortDetail||type.description||type.detail||'UPCOMING');
   const broadcast=(c.broadcasts||[]).flatMap(b=>b.names||[]).slice(0,2).join(' · '),venue=c.venue?.fullName||'',link=(g.links||[]).find(x=>x.rel?.includes('summary')||x.rel?.includes('event'))?.href||'https://www.espn.com/';
   const competitor=t=>{const entity=t.team||t.athlete||t.roster||t;const photo=entity.logo||entity.headshot?.href||entity.image||'';const name=entity.shortDisplayName||entity.displayName||entity.fullName||entity.name||'Competitor';const fav=isFavorite(name);return `<div class="cc-ls-team">${photo?`<img src="${safe(photo)}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}<span class="cc-ls-team-name">${safe(name)}</span><button type="button" class="cc-ls-fav ${fav?'is-favorite':''}" data-favorite="${safe(name)}" data-favorite-type="${t.athlete||entity.headshot?'Player':'Team'}" aria-label="${fav?'Remove':'Add'} ${safe(name)} ${fav?'from':'to'} favorites" title="${fav?'Following':'Follow'} ${safe(name)}">${fav?'★':'☆'}</button></div>`;};
   const when= g.date?new Date(g.date).toLocaleTimeString('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit'}):'';
   return `<article class="cc-ls-game"><div class="cc-ls-game-top"><span class="cc-ls-state ${live?'live':final?'final':'upcoming'}">${live?'● LIVE':safe(status)}</span><span class="cc-ls-competition">${safe(g.name||g.shortName||'Game')}</span></div><div class="cc-ls-teamrow">${competitor(away)}<strong class="cc-ls-score">${safe(away.score??'—')}</strong></div><div class="cc-ls-teamrow">${competitor(home)}<strong class="cc-ls-score">${safe(home.score??'—')}</strong></div><div class="cc-ls-game-bottom"><span>${safe(broadcast||venue||when)}</span><a href="${safe(link)}" class="cc-ls-game-details" onclick="return window.ccOpenPopupLink(event,this.href)">Match details ↗</a></div></article>`;
  }
- const statMeta={live:{title:'Live Now',description:'Matches and games currently marked as in progress by the live scoreboard feeds.',filter:'live'},upcoming:{title:'Upcoming',description:'Scheduled matches and games that have not started yet today, according to the available scoreboard feeds.',filter:'upcoming'},final:{title:'Final',description:'Matches and games marked completed, including their final scores where supplied by the feed.',filter:'final'},total:{title:'Games Today',description:'All matches and games returned by the leagues connected to this scoreboard for today in Phoenix time, including live, upcoming and completed events.',filter:'all'}};
+ const statMeta={live:{title:'Live Now',description:'Matches and games currently marked as in progress by the live scoreboard feeds.',filter:'live'},upcoming:{title:'Upcoming',description:'Scheduled matches and games that have not started yet today, according to the available scoreboard feeds.',filter:'upcoming'},final:{title:'Final',description:'Completed games from today and yesterday, including final scores where supplied by the league feed.',filter:'final'},total:{title:'Games Today',description:'All events returned for today plus yesterday’s completed results, using Phoenix calendar dates.',filter:'all'}};
  const statDialog=$('ccLsStatDialog');let statViewFilter='all';
  function statGames(key){return allGames.filter(g=>key==='live'?statusOf(g)==='in':key==='upcoming'?statusOf(g)==='pre':key==='final'?statusOf(g)==='post':true);}
- function openStat(key){const meta=statMeta[key];if(!meta)return;statViewFilter=meta.filter;$('ccLsStatTitle').textContent=meta.title;$('ccLsStatDescription').textContent=meta.description;const matches=statGames(key);$('ccLsStatList').innerHTML=matches.length?matches.map(g=>{const c=g.competitions?.[0]||{},competitors=c.competitors||[],isFieldEvent=competitors.length>2||/golf|pga|lpga|liv golf/i.test([g._sport,g._category,g._leagueName,g.name,g.shortName].join(' '));const matchup=isFieldEvent?(g.name||g.shortName||g._leagueName||'Tournament'):(competitors.map(x=>{const q=x.team||x.athlete||x.roster||x;return q.shortDisplayName||q.displayName||q.fullName||q.name||'Competitor';}).join(' vs ')||g.name||g.shortName||'Scheduled event');const state=statusOf(g),status=state==='in'?'LIVE':state==='post'?'FINAL':'UPCOMING';const scores=!isFieldEvent&&competitors.length===2?competitors.map(x=>x.score).filter(x=>x!=null&&x!=='').join(' – '):'';const time=g.date?new Date(g.date).toLocaleTimeString('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit'}):'';return `<div class="cc-ls-stat-row"><strong>${safe(matchup)}</strong><small>${safe(g._leagueName||'Sports event')} · ${status}${scores?' · '+safe(scores):''}${time?' · '+safe(time):''}</small></div>`;}).join(''):'<div class="cc-ls-stat-empty">No events currently appear in this category. The list will update when the scoreboard refreshes.</div>';statDialog.hidden=false;document.body.style.overflow='hidden';$('ccLsStatClose')?.focus();}
+ function openStat(key){const meta=statMeta[key];if(!meta)return;statViewFilter=meta.filter;$('ccLsStatTitle').textContent=meta.title;$('ccLsStatDescription').textContent=meta.description;const matches=statGames(key);$('ccLsStatList').innerHTML=matches.length?matches.map(g=>{const c=g.competitions?.[0]||{},competitors=c.competitors||[],isFieldEvent=competitors.length>2||/golf|pga|lpga|liv golf/i.test([g._sport,g._category,g._leagueName,g.name,g.shortName].join(' '));const matchup=isFieldEvent?(g.name||g.shortName||g._leagueName||'Tournament'):(competitors.map(x=>{const q=x.team||x.athlete||x.roster||x;return q.shortDisplayName||q.displayName||q.fullName||q.name||'Competitor';}).join(' vs ')||g.name||g.shortName||'Scheduled event');const state=statusOf(g),status=state==='in'?'LIVE':state==='post'?'FINAL':'UPCOMING';const scores=!isFieldEvent&&competitors.length===2?competitors.map(x=>x.score).filter(x=>x!=null&&x!=='').join(' – '):'';const time=g.date?new Date(g.date).toLocaleTimeString('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit'}):'';return `<div class="cc-ls-stat-row"><strong>${safe(matchup)}</strong><small>${safe(g._leagueName||'Sports event')} · ${status}${g._isYesterday?' · YESTERDAY':''}${scores?' · '+safe(scores):''}${time?' · '+safe(time):''}</small></div>`;}).join(''):'<div class="cc-ls-stat-empty">No events currently appear in this category. The list will update when the scoreboard refreshes.</div>';statDialog.hidden=false;document.body.style.overflow='hidden';$('ccLsStatClose')?.focus();}
  function closeStat(){statDialog.hidden=true;document.body.style.overflow='';}
  function render(){
   const games=allGames.filter(g=>active==='all'||(active==='live'?statusOf(g)==='in':active==='upcoming'?statusOf(g)==='pre':active==='final'?statusOf(g)==='post':g._category===active));
   const live=allGames.filter(g=>statusOf(g)==='in').length,upcoming=allGames.filter(g=>statusOf(g)==='pre').length,final=allGames.filter(g=>statusOf(g)==='post').length;
   $('ccLsLiveCount').textContent=live;$('ccLsUpcomingCount').textContent=upcoming;$('ccLsFinalCount').textContent=final;$('ccLsTotalCount').textContent=allGames.length;
   const grouped=new Map();for(const g of games){const k=g._leagueName;if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(g);}
-  if(!games.length){$('ccLsContent').innerHTML=`<div class="cc-ls-empty"><strong>${allGames.length?(active==='final'?'No completed matches yet today':'No matches match this filter'):'No games listed yet'}</strong><small>${allGames.length?'Try another sport filter.':'The selected leagues have no events available in the current feed.'}</small></div>`;return;}
+  if(!games.length){$('ccLsContent').innerHTML=`<div class="cc-ls-empty"><strong>${allGames.length?(active==='final'?'No completed matches found for today or yesterday':'No matches match this filter'):'No games listed yet'}</strong><small>${allGames.length?'Try another sport filter.':'The selected leagues have no events available in the current feed.'}</small></div>`;return;}
   $('ccLsContent').innerHTML=[...grouped].map(([name,items])=>`<section class="cc-ls-league"><div class="cc-ls-league-head"><strong>${safe(items[0]._icon)} ${safe(name)}</strong><span>${items.length} ${items.length===1?'EVENT':'EVENTS'}</span></div><div class="cc-ls-games">${items.map(gameCard).join('')}</div></section>`).join('');
   renderFavoriteList();
  }
  async function refresh(){
-  const button=$('ccLsRefresh');button.disabled=true;button.textContent='↻ Updating…';$('ccLsDate').textContent=dateLabel()+' · Phoenix, Arizona';const date=phoenixDate();
-  const results=await Promise.allSettled(leagues.map(async l=>{const url=`https://site.api.espn.com/apis/site/v2/sports/${l.sport}/${l.league}/scoreboard?dates=${date}`;const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(`${l.label}: ${r.status}`);const j=await r.json();return l.sport==='tennis'?tennisMatches(j,l,date):(j.events||[]).map(e=>({...e,_leagueName:l.name,_category:l.category,_icon:l.icon}));}));
-  allGames=results.flatMap(r=>r.status==='fulfilled'?r.value:[]).sort((a,b)=>sortRank(a)-sortRank(b)||new Date(a.date)-new Date(b.date));
+  const button=$('ccLsRefresh');button.disabled=true;button.textContent='↻ Updating…';
+  const today=phoenixDate(),yesterday=phoenixDateOffset(-1),dateKeys=[yesterday,today];
+  $('ccLsDate').textContent=dateLabel()+' · Phoenix, Arizona · Yesterday’s finals included';
+  // Request each league independently for both Phoenix calendar dates. ESPN's
+  // single-day endpoint does not reliably include the prior day's completed events.
+  const requests=leagues.flatMap(l=>dateKeys.map(day=>({league:l,day})));
+  const results=await Promise.allSettled(requests.map(async ({league:l,day})=>{
+   const url=`https://site.api.espn.com/apis/site/v2/sports/${l.sport}/${l.league}/scoreboard?dates=${day}`;
+   const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(`${l.label} ${day}: ${r.status}`);
+   const j=await r.json();
+   const events=l.sport==='tennis'
+    ?tennisMatches(j,l,day)
+    :(j.events||[]).map(e=>({...e,_leagueName:l.name,_category:l.category,_icon:l.icon}));
+   return events.map(e=>({...e,_gameDate:day,_isYesterday:day===yesterday}))
+    // Yesterday's feed is included specifically for completed results, not stale
+    // postponed/upcoming fixtures.
+    .filter(e=>day===today||statusOf(e)==='post');
+  }));
+  const combined=results.flatMap(r=>r.status==='fulfilled'?r.value:[]);
+  const seen=new Set();
+  allGames=combined.filter(g=>{const key=String(g.id||g.uid||[g._leagueName,g.date,g.name,g.shortName].join('|'));if(seen.has(key))return false;seen.add(key);return true;})
+   .sort((a,b)=>sortRank(a)-sortRank(b)||new Date(b.date)-new Date(a.date));
   checkFavoriteUpdates(allGames);
   $('ccLsUpdated').textContent='Updated '+new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date());
-  if(!allGames.length){$('ccLsContent').innerHTML='<div class="cc-ls-error"><strong>Score feed temporarily unavailable</strong><small>ESPN feeds did not return today’s events. Try refreshing in a moment.</small></div>';}else render();
+  const failed=results.filter(r=>r.status==='rejected').length;
+  if(!allGames.length){$('ccLsContent').innerHTML='<div class="cc-ls-error"><strong>Score feeds temporarily unavailable</strong><small>ESPN did not return events for the selected leagues. Try refreshing in a moment.</small></div>';}
+  else{render();if(failed)$('ccLsUpdated').textContent+=' · Some league feeds unavailable';}
   button.disabled=false;button.textContent='↻ Refresh scores';
  }
  document.querySelectorAll('#ccLsFilters button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('#ccLsFilters button').forEach(x=>x.classList.toggle('active',x===b));render();}));
