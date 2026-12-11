@@ -16769,12 +16769,12 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   if(intro)intro.textContent='Movie theaters and drive-ins near '+(label||'your location')+'. Sorted nearest to farthest within 20 miles.';
   if(summary)summary.innerHTML='<span>'+places.length+' CINEMA'+(places.length===1?'':'S')+' FOUND</span><span>NEAREST FIRST · 20 MILES</span>';
   if(!places.length){state.textContent='No theaters or drive-ins were found within 20 miles in the available directory. Try a nearby city or a more specific ZIP/postal code.';return;}
-  state.textContent='Your list is ready. No location has been selected; results are ordered from closest to farthest.';
+  state.textContent='Theater list ready - Have fun and drive safe!';
   const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.lat+','+p.lon);
   list.innerHTML=places.map((p,i)=>'<article class="place"><div class="rank">'+(i+1)+'</div><div><div class="name">'+esc(p.name)+'</div><div class="address">'+esc(p.address||'Address not listed in the directory')+'</div><div class="actions"><a href="'+esc(maps(p))+'" target="_self" rel="noopener">VIEW ON MAP</a>'+(p.website?'<a href="'+esc(p.website)+'" target="_self" rel="noopener">OFFICIAL WEBSITE</a>':'')+(p.phone?'<a href="tel:'+esc(p.phone)+'">CALL</a>':'')+'</div></div><div class="distance">'+p.distance.toFixed(1)+' mi</div></article>').join('');
  }
  async function runSearch(w,coords,label){
-  try{setPopupMessage(w,'Searching the cinema directory and sorting every result from closest to farthest…');const places=await getNearbyCinemas(coords.lat,coords.lon);showResults(w,coords.lat,coords.lon,places,label);setStatus('Theater list ready — closest to farthest. No theater was preselected.');}
+  try{setPopupMessage(w,'Searching the cinema directory and sorting every result from closest to farthest…');const places=await getNearbyCinemas(coords.lat,coords.lon);showResults(w,coords.lat,coords.lon,places,label);setStatus('Theater list ready - Have fun and drive safe!');}
   catch(e){
    finish();
    // If the public directory times out (for example HTTP 504), go straight
