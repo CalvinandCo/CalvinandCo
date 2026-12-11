@@ -16608,6 +16608,17 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 })();</script>
 
 
+
+<style id="ccmt-inline-cinema-results-style">
+#movieTheaterTab #ccmt-inline-cinema-results .place{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1px solid #bda36d66;background:linear-gradient(145deg,#1b241d,#0e1510)}
+#movieTheaterTab #ccmt-inline-cinema-results .rank{width:36px;height:36px;border:1px solid #bda36d99;border-radius:50%;display:grid;place-items:center;color:#e2cb94;font:16px Georgia,serif}
+#movieTheaterTab #ccmt-inline-cinema-results .name{font:normal 19px Georgia,serif;color:#f5eddf;line-height:1.3}
+#movieTheaterTab #ccmt-inline-cinema-results .address{margin-top:5px;color:#aead9f;font-size:11px;line-height:1.5}
+#movieTheaterTab #ccmt-inline-cinema-results .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px}
+#movieTheaterTab #ccmt-inline-cinema-results .actions a{color:#e6d5ad;text-decoration:none;border-bottom:1px solid #bda36d88;font-size:10px;letter-spacing:.1em;padding-bottom:3px}
+#movieTheaterTab #ccmt-inline-cinema-results .distance{white-space:nowrap;text-align:right;color:#e0c88f;font:13px Georgia,serif}
+@media(max-width:560px){#movieTheaterTab #ccmt-inline-cinema-results{padding:14px!important}#movieTheaterTab #ccmt-inline-cinema-results .place{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px}#movieTheaterTab #ccmt-inline-cinema-results .rank{width:28px;height:28px;font-size:13px}#movieTheaterTab #ccmt-inline-cinema-results .distance{grid-column:2;text-align:left;font-size:12px}}
+</style>
 <script id="ccmt-nearby-cinema-search">
 (function(){
  'use strict';
@@ -16631,152 +16642,20 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  function start(button){if(active)return false;active=true;setBusy(true,button);return true;}
  function finish(){active=false;setBusy(false);}
  function openResultsWindow(options={}){
-  const showAnimation=options.showAnimation!==false;
-  // Open synchronously inside the click/submit event. Mobile browsers may render
-  // this browsing context as a tab; desktop browsers receive a compact popup.
-  let w=null;
-  try{
-   w=mobile()
-    ?window.open('about:blank','_blank')
-    :window.open('about:blank','_blank','popup=yes,width=1120,height=820,resizable=yes,scrollbars=yes');
-   if(!w)return null;
-   w.document.open();
-   w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090e0b"><title>Calvin &amp; Co. | Nearby Cinemas</title><style>
-   *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#090e0b;color:#f4eddf;font-family:Arial,Helvetica,sans-serif}body{padding:clamp(16px,4vw,40px);background:radial-gradient(ellipse at 50% 0%,#303a2c 0%,#151e18 38%,#090e0b 78%)}
-   .shell{width:min(100%,900px);margin:0 auto}.brand{text-align:center;color:#dfc98f;font:12px Georgia,serif;letter-spacing:.34em}.eyebrow{text-align:center;margin:28px 0 10px;color:#cbb477;font-size:10px;font-weight:800;letter-spacing:.24em}h1{text-align:center;font:normal clamp(28px,6vw,46px) Georgia,serif;margin:0 0 12px;color:#f5eddf}.sub{text-align:center;color:#b9b7aa;font:14px/1.7 Georgia,serif;margin:0 auto 24px;max-width:650px}
-   .summary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 14px;color:#d8c79f;font-size:11px;letter-spacing:.1em}.list{display:grid;gap:10px}.place{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border:1px solid #bda36d66;background:linear-gradient(145deg,#1b241d,#0e1510);box-shadow:inset 0 0 28px #0004}.rank{width:36px;height:36px;border:1px solid #bda36d99;border-radius:50%;display:grid;place-items:center;color:#e2cb94;font:16px Georgia,serif}.name{font:normal 19px Georgia,serif;color:#f5eddf;line-height:1.3}.address{margin-top:5px;color:#aead9f;font-size:11px;line-height:1.5}.distance{white-space:nowrap;text-align:right;color:#e0c88f;font:13px Georgia,serif}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px}.actions a{color:#e6d5ad;text-decoration:none;border-bottom:1px solid #bda36d88;font-size:10px;letter-spacing:.1em;padding-bottom:3px}
-   .state{margin:18px 0;padding:26px 22px;text-align:center;border:1px solid #bda36d66;background:#111a14;color:#c9c4b5;line-height:1.7}.cinema-loader{width:74px;height:74px;margin:0 auto 16px;position:relative;border:1px solid #cbb47755;border-radius:50%;display:grid;place-items:center}.cinema-loader:before,.cinema-loader:after{content:"";position:absolute;inset:7px;border:1px solid transparent;border-top-color:#e2cb94;border-right-color:#bda36d;border-radius:50%;animation:cinemaSpin 1.7s linear infinite}.cinema-loader:after{inset:15px;border-top-color:#f2e4c3;border-right-color:#8d7548;animation-duration:1.15s;animation-direction:reverse}.cinema-loader span{font:20px Georgia,serif;color:#e2cb94;letter-spacing:.04em}.loading-brand{display:block;margin-bottom:7px;color:#dfc98f;font:10px Georgia,serif;letter-spacing:.2em}@keyframes cinemaSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.cinema-loader:before,.cinema-loader:after{animation:none}}.footer{text-align:center;color:#898c7e;font-size:9px;letter-spacing:.16em;line-height:1.8;margin:30px 0 8px}
-   @media(max-width:560px){body{padding:16px 12px}.place{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:13px}.rank{width:29px;height:29px;font-size:13px}.distance{grid-column:2;text-align:left;font-size:12px}.name{font-size:17px}.summary{font-size:10px}}
-   </style>
-<style id="cc-ai-minimized-plus-centered">
-/* Center the restore (+) control in the minimized floating capsule on every viewport. */
-#cc-unified-floating-tools.cc-tools-minimized{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  width:48px!important;
-  min-width:48px!important;
-  height:40px!important;
-  min-height:40px!important;
-  padding:0!important;
-  gap:0!important;
-}
-#cc-unified-floating-tools.cc-tools-minimized #cc-floating-tools-hide{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  width:29px!important;
-  min-width:29px!important;
-  height:29px!important;
-  min-height:29px!important;
-  margin:0!important;
-  padding:0!important;
-  line-height:29px!important;
-  text-align:center!important;
-}
-@media(max-width:600px){
-  #cc-unified-floating-tools.cc-tools-minimized{
-    width:48px!important;min-width:48px!important;
-    height:40px!important;min-height:40px!important;
-    padding:0!important;
+  // Results render directly inside the Movie Theater section—no branded popup,
+  // animation window, new tab, or intermediate screen.
+  let panel=root.querySelector('#ccmt-inline-cinema-results');
+  if(!panel){
+   panel=document.createElement('section');
+   panel.id='ccmt-inline-cinema-results';
+   panel.setAttribute('aria-live','polite');
+   panel.style.cssText='margin:24px auto 0;max-width:1100px;padding:20px;border:1px solid rgba(189,163,109,.42);background:linear-gradient(145deg,#151e18,#090e0b);color:#f4eddf';
+   panel.innerHTML='<div style="color:#dfc98f;font:11px Georgia,serif;letter-spacing:.2em">CINEMA SEARCH RESULTS</div><h2 id="intro" style="font:normal 26px Georgia,serif;margin:12px 0;color:#f5eddf">Nearby cinemas &amp; drive-ins</h2><div id="summary" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0;color:#d8c79f;font-size:11px;letter-spacing:.1em"></div><div class="state" id="state" role="status" aria-live="polite" style="margin:14px 0;padding:18px;text-align:center;border:1px solid #bda36d66;background:#111a14;color:#c9c4b5;line-height:1.7"><span id="stateMessage">Searching…</span></div><div class="list" id="list" style="display:grid;gap:10px"></div>';
+   const formSection=form.closest('section')||form.parentElement;
+   formSection.insertAdjacentElement('afterend',panel);
   }
-  #cc-unified-floating-tools.cc-tools-minimized #cc-floating-tools-hide{
-    margin:0!important;
-  }
-}
-</style>
-</head><body><main class="shell"><div class="brand">CALVIN &amp; CO.</div><div class="eyebrow">DISCOVER NEAR YOU</div><h1>Nearby cinemas &amp; drive-ins</h1><p class="sub" id="intro">Searching for theaters and drive-ins within 50 miles, nearest first.</p><div class="summary" id="summary"><span>50-MILE SEARCH RADIUS</span><span>NEAREST FIRST</span></div><div class="state" id="state" role="status" aria-live="polite">${showAnimation?'<div class="cinema-loader" aria-hidden="true"><span>C&amp;C</span></div><span class="loading-brand">CALVIN &amp; CO. PICTURES</span>':''}<span id="stateMessage">${showAnimation?'Preparing your nearby cinema list…':'Waiting for your device location…'}</span></div><div class="list" id="list"></div><div class="footer">CALVIN &amp; CO. · YOUR ENTIRE WORLD | ALL WITHIN REACH</div></main>
-<style id="ccmt-footer-background-only-preserve-type">
-/* Background-only correction: preserve all existing footer typography and sizing rules. */
-#movieTheaterTab .ccmt-heritage-footer,
-#movieTheaterTab .ccmt-heritage-footer-type,
-#movieTheaterTab .ccmt-heritage-footer-name,
-#movieTheaterTab .ccmt-heritage-footer-tagline{
-  background:transparent!important;
-  background-color:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-</style>
-
-<style id="ccmt-footer-transparent-logo-final">
-/* Use the supplied Calvin & Co. signature artwork with its navy panel removed.
-   The gold lettering retains its original artwork proportions and blends into the tab background. */
-#movieTheaterTab .ccmt-heritage-footer{
-  display:block!important; width:min(68%,680px)!important; max-width:680px!important;
-  margin:25px auto 8px!important; padding:0!important; overflow:visible!important;
-  border:0!important; border-radius:0!important; background:transparent!important;
-  box-shadow:none!important; line-height:0!important; text-align:center!important;
-}
-#movieTheaterTab .ccmt-heritage-footer-art{
-  display:block!important; width:100%!important; max-width:100%!important; height:auto!important;
-  aspect-ratio:auto!important; object-fit:contain!important; object-position:center!important;
-  margin:0 auto!important; padding:0!important; border:0!important; border-radius:0!important;
-  background:transparent!important; box-shadow:none!important;
-}
-#movieTheaterTab .ccmt-heritage-footer-type{display:none!important}
-@media(max-width:760px){
-  #movieTheaterTab .ccmt-heritage-footer{width:88%!important;max-width:520px!important;margin:20px auto 7px!important}
-}
-@media(max-width:380px){
-  #movieTheaterTab .ccmt-heritage-footer{width:92%!important;margin-top:17px!important}
-}
-</style>
-
-
-<style id="cc-break-lounge-heritage-editorial-typography">
-/* Break Lounge only: heritage American luxury editorial typography. */
-#breakTab .break-choice strong{
-  display:block!important;
-  color:#171714!important;
-  font-family:"Bodoni MT","Didot","Times New Roman",Georgia,serif!important;
-  font-size:clamp(1rem,1.15vw,1.12rem)!important;
-  font-weight:600!important;
-  font-style:normal!important;
-  letter-spacing:.075em!important;
-  line-height:1.3!important;
-  text-transform:uppercase!important;
-  margin:0 0 8px!important;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-#breakTab .break-choice span{
-  display:block!important;
-  color:#34332e!important;
-  font-family:"Baskerville","Palatino Linotype","Book Antiqua",Georgia,serif!important;
-  font-size:.9rem!important;
-  font-style:italic!important;
-  font-weight:400!important;
-  letter-spacing:.015em!important;
-  line-height:1.55!important;
-}
-</style>
-
-
-<style id="cc-radio-live-dot-pulse-final-fix">
-/* Keep the Radio live indicator visibly animated, including reduced-motion settings. */
-#musicDock .cc-radio-kicker .cc-radio-live{
-  display:inline-block!important;
-  width:8px!important;height:8px!important;flex:0 0 8px!important;
-  border-radius:50%!important;
-  background:#8ce8d2!important;
-  opacity:1!important;
-  animation:ccRadioLiveDotPulseFinal 1.15s ease-in-out infinite!important;
-  animation-play-state:running!important;
-  will-change:transform,box-shadow;
-}
-@keyframes ccRadioLiveDotPulseFinal{
-  0%,100%{transform:scale(.82);box-shadow:0 0 0 0 rgba(140,232,210,.52),0 0 7px 2px rgba(140,232,210,.8)}
-  50%{transform:scale(1.28);box-shadow:0 0 0 7px rgba(140,232,210,0),0 0 17px 5px rgba(140,232,210,1)}
-}
-</style>
-</body></html>`);
-   w.document.close();
-   try{w.focus();}catch(_){}
-   return w;
-  }catch(e){try{if(w&&!w.closed)w.close();}catch(_){}return null;}
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+  return {document:document,closed:false,focus:function(){}};
  }
  function setPopupMessage(w,message){if(!w||w.closed)return;try{const el=w.document.getElementById('stateMessage')||w.document.getElementById('state');if(el)el.textContent=message;}catch(_){}}
  function haversineMiles(a,b,c,d){const rad=x=>x*Math.PI/180,R=3958.7613,dl=rad(c-a),dn=rad(d-b),x=Math.sin(dl/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
