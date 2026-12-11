@@ -16661,8 +16661,16 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  function haversineMiles(a,b,c,d){const rad=x=>x*Math.PI/180,R=3958.7613,dl=rad(c-a),dn=rad(d-b),x=Math.sin(dl/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
  async function fetchJson(url,options={},timeout=18000){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
-  try{const response=await fetch(url,{...options,signal:controller.signal,mode:'cors'});if(!response.ok)throw new Error('Service returned '+response.status);return await response.json();}
-  finally{clearTimeout(timer);}
+  try{
+   const response=await fetch(url,{...options,signal:controller.signal,mode:'cors'});
+   const body=await response.text();
+   if(!response.ok)throw new Error('Directory service returned HTTP '+response.status+'.');
+   try{return JSON.parse(body);}
+   catch(_){
+    const preview=String(body||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,160);
+    throw new Error('Directory service returned an unreadable response instead of JSON'+(preview?': '+preview:'')+'.');
+   }
+  }finally{clearTimeout(timer);}
  }
  async function geocodeArea(area){
   // Photon is the first lookup; Nominatim is a fallback if Photon is unavailable.
@@ -16680,7 +16688,11 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   return '[out:json][timeout:25];(node["amenity"="cinema"](around:'+r+','+lat+','+lon+');way["amenity"="cinema"](around:'+r+','+lat+','+lon+');relation["amenity"="cinema"](around:'+r+','+lat+','+lon+');node["cinema"="drive-in"](around:'+r+','+lat+','+lon+');way["cinema"="drive-in"](around:'+r+','+lat+','+lon+');relation["cinema"="drive-in"](around:'+r+','+lat+','+lon+');node["drive_in"="yes"](around:'+r+','+lat+','+lon+');way["drive_in"="yes"](around:'+r+','+lat+','+lon+'););out center tags;';
  }
  async function getNearbyCinemas(lat,lon){
-  const query=overpassQuery(lat,lon), endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  const query=overpassQuery(lat,lon), endpoints=[
+   'https://overpass.private.coffee/api/interpreter',
+   'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+   'https://overpass-api.de/api/interpreter'
+  ];
   let lastError=null;
   for(const endpoint of endpoints){
    try{
@@ -16699,7 +16711,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     return Array.from(unique.values()).sort((a,b)=>a.distance-b.distance);
    }catch(e){lastError=e;}
   }
-  throw lastError||new Error('The cinema directory could not be reached.');
+  throw new Error('The cinema directory is temporarily unavailable. Please try again in a moment.');
  }
  function showResults(w,lat,lon,places,label){
   if(!w||w.closed)return;
