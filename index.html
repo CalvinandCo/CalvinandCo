@@ -749,6 +749,82 @@ button:hover{filter:brightness(.96);transform:translateY(-1px)}
 #healthWellnessTab .cchw-video-external{background:transparent;border:1px solid #c5a66a;color:#e6cf9e;padding:8px 11px;font-size:.65rem}
 @media(max-width:760px){#healthWellnessTab .cchw-channel-grid{grid-template-columns:1fr}#healthWellnessTab .cchw-video-item{grid-template-columns:104px minmax(0,1fr)}#healthWellnessTab .cchw-video-thumb{width:104px}#healthWellnessTab .cchw-video-modal{padding:9px}#healthWellnessTab .cchw-video-modal-foot{align-items:flex-start;flex-direction:column}}
 
+
+/* ARCADE READABILITY: all test questions and answers use clear white text. */
+#play .question,
+#campusTab .campus-view .question {
+  color:#fff !important;
+  background:#172923 !important;
+  border:1px solid #536b5d;
+  border-left:3px solid #c5a66a;
+  padding:16px 18px;
+  border-radius:4px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#play .choice,
+#campusTab .campus-view .campus-choice,
+#campusTab .campus-view .campus-choices .campus-choice {
+  color:#fff !important;
+  background:#263c37 !important;
+  border:1px solid #62766a !important;
+  line-height:1.5;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#play .choice:hover,
+#campusTab .campus-view .campus-choice:hover {
+  color:#fff !important;
+  background:#344f45 !important;
+  border-color:#c5a66a !important;
+}
+#play .choice.correct,
+#campusTab .campus-view .campus-choice.correct {
+  color:#fff !important;
+  background:#24583f !important;
+  border-color:#8fc5a2 !important;
+}
+#play .choice.wrong,
+#campusTab .campus-view .campus-choice.wrong {
+  color:#fff !important;
+  background:#713b35 !important;
+  border-color:#d99a91 !important;
+}
+#play .feedback,
+#play #feedback,
+#campusTab .campus-view .campus-answer,
+#campusTab .campus-view .campus-view details[open] p,
+#campusTab .campus-view .campus-row p {
+  color:#fff !important;
+  background:#1d3029 !important;
+  border:1px solid #536b5d !important;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+#play .feedback *,
+#play #feedback *,
+#campusTab .campus-view .campus-answer *,
+#campusTab .campus-view .campus-answer p,
+#campusTab .campus-view .campus-answer b,
+#campusTab .campus-view .campus-answer strong,
+#campusTab .campus-view .campus-answer h3,
+#campusTab .campus-view .campus-answer h4 {
+  color:#fff !important;
+}
+#campusTab .campus-view .campus-view details summary,
+#campusTab .campus-view details summary b,
+#campusTab .campus-view details[open] p,
+#campusTab .campus-view details[open] p b {
+  color:#fff !important;
+}
+@media(max-width:620px){
+  #play .question,
+  #campusTab .campus-view .question,
+  #play .choice,
+  #campusTab .campus-view .campus-choice,
+  #campusTab .campus-view .campus-answer {font-size:1rem;padding:13px;}
+}
+
 </style><style>
 /* FINAL MEMBER UI OVERRIDES: persistent navigation + luxury live status */
 nav.main-tabs #tabAccount{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:1 1 150px!important;align-items:center!important;justify-content:center!important}
@@ -15367,7 +15443,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 <section class="ccmt-app-section ccmt-premium-streaming-section"><div class="ccmt-section-label">PREMIUM STREAMING</div><div class="ccmt-app-grid"><button aria-label="Open Netflix in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.netflix.com/" type="button"><span class="ccmt-app-mark">N</span><span class="ccmt-app-copy"><strong>Netflix</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Prime Video in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.primevideo.com/" type="button"><span class="ccmt-app-mark">prime</span><span class="ccmt-app-copy"><strong>Prime Video</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Hulu in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.hulu.com/" type="button"><span class="ccmt-app-mark">hulu</span><span class="ccmt-app-copy"><strong>Hulu</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Disney+ in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.disneyplus.com/" type="button"><span class="ccmt-app-mark">D+</span><span class="ccmt-app-copy"><strong>Disney+</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open HBO Max in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.max.com/" type="button"><span class="ccmt-app-mark">MAX</span><span class="ccmt-app-copy"><strong>HBO Max</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Paramount+ in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.paramountplus.com/" type="button"><span class="ccmt-app-mark">P+</span><span class="ccmt-app-copy"><strong>Paramount+</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Peacock in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.peacocktv.com/" type="button"><span class="ccmt-app-mark">P</span><span class="ccmt-app-copy"><strong>Peacock</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Apple TV in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://tv.apple.com/" type="button"><span class="ccmt-app-mark">tv</span><span class="ccmt-app-copy"><strong>Apple TV</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button></div></section>
 <section class="ccmt-app-section"><div class="ccmt-section-label">FREE STREAMING</div><div class="ccmt-app-grid"><button aria-label="Open Tubi in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://tubitv.com/" type="button"><span class="ccmt-app-mark">tubi</span><span class="ccmt-app-copy"><strong>Tubi</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open The Roku Channel in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://therokuchannel.roku.com/" type="button"><span class="ccmt-app-mark">ROKU</span><span class="ccmt-app-copy"><strong>The Roku Channel</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Pluto TV in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://pluto.tv/" type="button"><span class="ccmt-app-mark">pluto</span><span class="ccmt-app-copy"><strong>Pluto TV</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button></div></section>
 <section class="ccmt-app-section"><div class="ccmt-section-label">LIVE &amp; VIDEO</div><div class="ccmt-app-grid"><button aria-label="Open YouTube in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.youtube.com/" type="button"><span class="ccmt-app-mark" aria-hidden="true">YT</span><span class="ccmt-app-copy"><strong>YouTube</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open YouTube TV in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://tv.youtube.com/" type="button"><span class="ccmt-app-mark">YT</span><span class="ccmt-app-copy"><strong>YouTube TV</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open YouTube Premium in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.youtube.com/premium" type="button"><span class="ccmt-app-mark">YP</span><span class="ccmt-app-copy"><strong>YouTube Premium</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button></div></section>
-<section class="ccmt-app-section"><div class="ccmt-section-label">SPECIALTY &amp; INTERNATIONAL</div><div class="ccmt-app-grid"><button aria-label="Open Crunchyroll in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.crunchyroll.com/" type="button"><span class="ccmt-app-mark">CR</span><span class="ccmt-app-copy"><strong>Crunchyroll</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open ESPN Select in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.espn.com/espnplus/" type="button"><span class="ccmt-app-mark">ESPN</span><span class="ccmt-app-copy"><strong>ESPN Select</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open MGM+ in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.mgmplus.com/" type="button"><span class="ccmt-app-mark">MGM</span><span class="ccmt-app-copy"><strong>MGM+</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open STARZ in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.starz.com/" type="button"><span class="ccmt-app-mark">STARZ</span><span class="ccmt-app-copy"><strong>STARZ</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open AMC+ in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.amcplus.com/" type="button"><span class="ccmt-app-mark">AMC</span><span class="ccmt-app-copy"><strong>AMC+</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Shudder in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.shudder.com/" type="button"><span class="ccmt-app-mark">SH</span><span class="ccmt-app-copy"><strong>Shudder</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open BET+ in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.bet.plus/" type="button"><span class="ccmt-app-mark">BET</span><span class="ccmt-app-copy"><strong>BET+</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Tencent Video in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://v.qq.com/" type="button"><span class="ccmt-app-mark">腾讯</span><span class="ccmt-app-copy"><strong>Tencent Video</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open iQIYI in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.iq.com/" type="button"><span class="ccmt-app-mark">iQIYI</span><span class="ccmt-app-copy"><strong>iQIYI</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open JioHotstar in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.hotstar.com/" type="button"><span class="ccmt-app-mark">Jio</span><span class="ccmt-app-copy"><strong>JioHotstar</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button></div></section>
+<section class="ccmt-app-section"><div class="ccmt-section-label">SPECIALTY &amp; INTERNATIONAL</div><div class="ccmt-app-grid"><button aria-label="Open Crunchyroll in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.crunchyroll.com/" type="button"><span class="ccmt-app-mark">CR</span><span class="ccmt-app-copy"><strong>Crunchyroll</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open ESPN Select in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.espn.com/espnplus/" type="button"><span class="ccmt-app-mark">ESPN</span><span class="ccmt-app-copy"><strong>ESPN Select</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open MGM+ in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.mgmplus.com/" type="button"><span class="ccmt-app-mark">MGM</span><span class="ccmt-app-copy"><strong>MGM+</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open STARZ in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.starz.com/" type="button"><span class="ccmt-app-mark">STARZ</span><span class="ccmt-app-copy"><strong>STARZ</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open AMC+ in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.amcplus.com/" type="button"><span class="ccmt-app-mark">AMC</span><span class="ccmt-app-copy"><strong>AMC+</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Shudder in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.shudder.com/" type="button"><span class="ccmt-app-mark">SH</span><span class="ccmt-app-copy"><strong>Shudder</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open Tencent Video in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://v.qq.com/" type="button"><span class="ccmt-app-mark">腾讯</span><span class="ccmt-app-copy"><strong>Tencent Video</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open iQIYI in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.iq.com/" type="button"><span class="ccmt-app-mark">iQIYI</span><span class="ccmt-app-copy"><strong>iQIYI</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button><button aria-label="Open JioHotstar in a Calvin &amp; Co. pop-out window" class="ccmt-app" data-ccmt-url="https://www.hotstar.com/" type="button"><span class="ccmt-app-mark">Jio</span><span class="ccmt-app-copy"><strong>JioHotstar</strong><small>CHOOSE APP OR OFFICIAL SITE</small></span><span class="ccmt-app-arrow">↗</span></button></div></section>
 </section>
 <section aria-label="Worldwide local live television finder" class="ccmt-section">
 <div class="ccmt-tv-finder">
@@ -15515,7 +15591,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   'Tubi':'886445756','The Roku Channel':'482066631','Pluto TV':'751712884','YouTube':'544007664',
   'YouTube TV':'858290655','YouTube Premium':'544007664','Crunchyroll':'329913454',
   'ESPN Select':'317469184','MGM+':'585160835','STARZ':'550221096','AMC+':'1136978133',
-  'Shudder':'1093691714','BET+':'1478101093','Tencent Video':null,'iQIYI':'1461999674','JioHotstar':null
+  'Shudder':'1093691714','Tencent Video':null,'iQIYI':'1461999674','JioHotstar':null
  };
  function destinationChooser(provider,official){
   const appSlugs={
@@ -15524,7 +15600,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    'Apple TV':'apple-tv','Tubi':'tubi-watch-movies-live-tv','The Roku Channel':'the-roku-channel','Pluto TV':'pluto-tv-live-tv-and-movies',
    'YouTube':'youtube-watch-listen-stream','YouTube TV':'youtube-tv-live-tv-sports','YouTube Premium':'youtube-watch-listen-stream',
    'Crunchyroll':'crunchyroll','ESPN Select':'espn-live-sports-and-scores','MGM+':'mgm-plus','STARZ':'starz',
-   'AMC+':'amc-plus','Shudder':'shudder-tv-horror-movies','BET+':'bet','Tencent Video':'wetv','iQIYI':'iqiyi-video','JioHotstar':'hotstar'
+   'AMC+':'amc-plus','Shudder':'shudder-tv-horror-movies','Tencent Video':'wetv','iQIYI':'iqiyi-video','JioHotstar':'hotstar'
   };
   const id=appIds[provider],slug=appSlugs[provider];
   const ios=id
@@ -16697,7 +16773,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
     'Apple TV':'apple-tv','Tubi':'tubi-watch-movies-live-tv','The Roku Channel':'the-roku-channel','Pluto TV':'pluto-tv-live-tv-and-movies',
     'YouTube':'youtube-watch-listen-stream','YouTube TV':'youtube-tv-live-tv-sports','YouTube Premium':'youtube-watch-listen-stream',
     'Crunchyroll':'crunchyroll','ESPN Select':'espn-live-sports-and-scores','MGM+':'mgm-plus','STARZ':'starz',
-    'AMC+':'amc-plus','Shudder':'shudder-tv-horror-movies','BET+':'bet','Tencent Video':'wetv','iQIYI':'iqiyi-video','JioHotstar':'hotstar'
+    'AMC+':'amc-plus','Shudder':'shudder-tv-horror-movies','Tencent Video':'wetv','iQIYI':'iqiyi-video','JioHotstar':'hotstar'
    };
    destinationChooser(name,app.getAttribute('data-ccmt-url')||'https://www.google.com/search?q='+encodeURIComponent(name+' official website'));
    return;
