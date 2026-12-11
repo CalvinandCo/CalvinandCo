@@ -8269,6 +8269,9 @@ window.CalvinSocial={open:function(provider){const appUrl='https://apps.apple.co
 .cc-ls-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .cc-ls-news-card{min-width:0;overflow:hidden;border:1px solid #9bcbb52b;border-radius:16px;background:linear-gradient(150deg,#172c25,#0b1714);box-shadow:0 12px 34px #0004}
 .cc-ls-news-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,#203d32,#101d19)}
+.cc-ls-news-image-missing{display:flex;align-items:center;justify-content:center;color:#a9c0b6;font-size:.68rem;letter-spacing:.16em;font-weight:800;background:radial-gradient(ellipse at 50% 35%,#24483a,#0b1714 72%);border-bottom:1px solid #cbb98533}
+.cc-ls-news-image.cc-ls-news-entity-fallback{object-fit:contain;padding:24px;background:radial-gradient(ellipse at 50% 35%,#24483a,#0b1714 72%)}
+
 .cc-ls-news-card-body{padding:16px 17px 18px}
 .cc-ls-news-source{color:#cbb985;font-size:.62rem;letter-spacing:.14em;font-weight:850;text-transform:uppercase}
 .cc-ls-news-card h4{font:600 1.12rem/1.35 Georgia,serif;color:#f1f5ef;margin:9px 0}
@@ -11397,8 +11400,13 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
   const map=[['basketball','nba'],['nba','nba'],['football','nfl'],['nfl','nfl'],['baseball','mlb'],['mlb','mlb'],['hockey','nhl'],['nhl','nhl'],['soccer','soccer'],['tennis','tennis'],['golf','golf']];
   const sport=(map.find(([k])=>rawSport.includes(k))||[])[1]||rawSport.replace(/[^a-z]/g,'')||'nba';
   if(kind==='player'&&athlete)return `https://a.espncdn.com/i/headshots/${sport}/players/full/${athlete[1]}.png`;
-  const abbrev=String(item.abbreviation||item.abbrev||item.shortName||'').toLowerCase();
-  if(kind==='team'&&abbrev)return `https://a.espncdn.com/i/teamlogos/${sport}/500/${abbrev}.png`;
+  if(kind==='team'){
+   const name=String(item.displayName||item.fullName||item.name||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+   const codes={'new york knicks':'nyk','boston celtics':'bos','brooklyn nets':'bkn','philadelphia 76ers':'phi','toronto raptors':'tor','chicago bulls':'chi','cleveland cavaliers':'cle','detroit pistons':'det','indiana pacers':'ind','milwaukee bucks':'mil','atlanta hawks':'atl','charlotte hornets':'cha','miami heat':'mia','orlando magic':'orl','washington wizards':'wsh','denver nuggets':'den','minnesota timberwolves':'min','oklahoma city thunder':'okc','portland trail blazers':'por','utah jazz':'uta','golden state warriors':'gs','los angeles clippers':'lac','los angeles lakers':'lal','phoenix suns':'phx','sacramento kings':'sac','dallas mavericks':'dal','houston rockets':'hou','memphis grizzlies':'mem','new orleans pelicans':'no','san antonio spurs':'sa'};
+   const abbrev=String(item.abbreviation||item.abbrev||item.shortName||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+   const code=codes[name]||abbrev;
+   if(code)return `https://a.espncdn.com/i/teamlogos/${sport}/500/${code}.png`;
+  }
   return '';
  }
  function ccSearchImage(item,kind){
@@ -11437,7 +11445,7 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  function renderGlobalSearchResults(items){
   const box=$('ccLsGlobalSearchResults');if(!box)return;ccGlobalSearchResults=items;
   if(!items.length){box.innerHTML='<div class="cc-ls-search-empty">No matching teams or athletes were returned. Try a full name, team nickname, league or alternate spelling.</div>';return;}
-  box.innerHTML=items.map((x,i)=>{const followed=isFavorite(x.name),kind=x.kind==='player'?'Player':'Team';return `<article class="cc-ls-search-result" data-kind="${x.kind}">${x.image?`<img src="${safe(x.image)}" data-fallback="${safe(x.fallbackImage||'')}" alt="${safe(x.name)} ${x.kind==='player'?'roster portrait':'official team logo'}" loading="lazy" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.style.display='none';}">`:`<span class="cc-ls-search-avatar" aria-hidden="true">${x.kind==='player'?'♙':'✦'}</span>`}<div class="cc-ls-search-result-copy"><strong>${safe(x.name)}</strong><small>${kind}${x.sport?' · '+safe(x.sport):''}${x.league?' · '+safe(x.league):''}${x.image?' · '+(x.kind==='player'?'Roster portrait':'Team mark'):''}</small></div><button type="button" class="${followed?'is-following':''}" data-global-follow="${i}" aria-label="${followed?'Unfollow':'Follow'} ${safe(x.name)}" title="${followed?'Following':'Add to alerts'}">${followed?'★':'☆'}</button></article>`;}).join('');
+  box.innerHTML=items.map((x,i)=>{const followed=isFavorite(x.name),kind=x.kind==='player'?'Player':'Team';return `<article class="cc-ls-search-result" data-kind="${x.kind}">${(x.image||x.fallbackImage)?`<img src="${safe(x.image||x.fallbackImage)}" data-fallback="${safe(x.image&&x.fallbackImage||'')}" alt="${safe(x.name)} ${x.kind==='player'?'roster portrait':'official team logo'}" loading="lazy" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.style.display='none';}">`:`<span class="cc-ls-search-avatar" aria-hidden="true">${x.kind==='player'?'♙':'✦'}</span>`}<div class="cc-ls-search-result-copy"><strong>${safe(x.name)}</strong><small>${kind}${x.sport?' · '+safe(x.sport):''}${x.league?' · '+safe(x.league):''}${x.image?' · '+(x.kind==='player'?'Roster portrait':'Team mark'):''}</small></div><button type="button" class="${followed?'is-following':''}" data-global-follow="${i}" aria-label="${followed?'Unfollow':'Follow'} ${safe(x.name)}" title="${followed?'Following':'Add to alerts'}">${followed?'★':'☆'}</button></article>`;}).join('');
  }
  async function runGlobalSportsSearch(){
   const input=$('ccLsGlobalSearchInput'),status=$('ccLsGlobalSearchStatus');if(!input||!status)return;
@@ -11649,7 +11657,18 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  }
  function renderSportsNews(items){
   if(!items.length){newsResults.innerHTML='<div class="cc-ls-news-empty">No matching articles from the last seven days were returned by the connected worldwide news index. Try a team nickname, full athlete name or another spelling.</div>';return;}
-  newsResults.innerHTML=items.map(item=>`<article class="cc-ls-news-card">${item.image?`<img class="cc-ls-news-image" src="${safe(item.image)}" alt="${safe(item.title)}" loading="lazy" referrerpolicy="no-referrer">`:'<div class="cc-ls-news-image" role="img" aria-label="Article image unavailable"></div>'}<div class="cc-ls-news-card-body"><div class="cc-ls-news-source">${safe(item.source||'Sports News')}</div><h4>${safe(item.title)}</h4><p>${safe(item.summary||'Open the original report for full coverage and details.')}</p><div class="cc-ls-news-card-foot"><time datetime="${item.date.toISOString()}" title="${item.date.toLocaleString()}">${newsRelativeTime(item.date)} · ${item.date.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</time><a href="${safe(item.url)}" onclick="return window.ccOpenPopupLink(event,this.href)">READ ARTICLE ↗</a></div></div></article>`).join('');
+  const entity=window.ccSelectedNewsEntity||null;
+  const entityImage=entity?(entity.image||entity.fallbackImage||''):'';
+  newsResults.innerHTML=items.map(item=>{
+   const primary=item.image||'';
+   const fallback=entityImage&&entityImage!==primary?entityImage:'';
+   const media=primary
+    ?`<img class="cc-ls-news-image" src="${safe(primary)}" data-fallback="${safe(fallback)}" alt="${safe(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';this.classList.add('cc-ls-news-entity-fallback');}else{this.onerror=null;this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;cc-ls-news-image cc-ls-news-image-missing&quot;>ARTICLE IMAGE UNAVAILABLE</div>')}">`
+    :fallback
+     ?`<img class="cc-ls-news-image cc-ls-news-entity-fallback" src="${safe(fallback)}" alt="${safe(entity.name)} reference image" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;cc-ls-news-image cc-ls-news-image-missing&quot;>ARTICLE IMAGE UNAVAILABLE</div>')">`
+     :`<div class="cc-ls-news-image cc-ls-news-image-missing">ARTICLE IMAGE UNAVAILABLE</div>`;
+   return `<article class="cc-ls-news-card">${media}<div class="cc-ls-news-card-body"><div class="cc-ls-news-source">${safe(item.source||'Sports News')}${item.image?'':' · ENTITY REFERENCE IMAGE'}</div><h4>${safe(item.title)}</h4><p>${safe(item.summary||'Open the original report for full coverage and details.')}</p><div class="cc-ls-news-card-foot"><time datetime="${item.date.toISOString()}" title="${item.date.toLocaleString()}">${newsRelativeTime(item.date)} · ${item.date.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</time><a href="${safe(item.url)}" onclick="return window.ccOpenPopupLink(event,this.href)">READ ARTICLE ↗</a></div></div></article>`;
+  }).join('');
  }
 
  let ccNewsSuggestTimer=null,ccNewsSuggestController=null,ccNewsSuggestions=[],ccNewsActiveSuggestion=-1;
@@ -11657,7 +11676,7 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  function renderNewsSuggestions(items,query){
   const box=$('ccLsNewsSuggestions');if(!box)return;ccNewsSuggestions=items;ccNewsActiveSuggestion=-1;
   if(!items.length){box.innerHTML=`<div class="cc-ls-news-suggestion-empty">No directory matches yet for “${safe(query)}”. Try another spelling or a longer part of the name.</div>`;box.hidden=false;newsInput.setAttribute('aria-expanded','true');return;}
-  box.innerHTML=items.map((x,i)=>`<button type="button" role="option" aria-selected="false" class="cc-ls-news-suggestion" data-news-suggest="${i}" data-kind="${x.kind}">${x.image?`<img src="${safe(x.image)}" data-fallback="${safe(x.fallbackImage||'')}" alt="${safe(x.name)} ${x.kind==='player'?'roster portrait':'team logo'}" loading="lazy" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.onerror=null;this.style.display='none';this.insertAdjacentHTML('afterend','<span class=&quot;cc-ls-news-suggestion-mark&quot; aria-hidden=&quot;true&quot;>${x.kind==='player'?'♙':'✦'}</span>')}">`:`<span class="cc-ls-news-suggestion-mark" aria-hidden="true">${x.kind==='player'?'♙':'✦'}</span>`}<span class="cc-ls-news-suggestion-copy"><strong>${safe(x.name)}</strong><small>${x.kind==='player'?'ATHLETE':'TEAM'}${x.sport?' · '+safe(x.sport):''}${x.league?' · '+safe(x.league):''}</small></span><span class="cc-ls-news-suggestion-hint">SELECT ↗</span></button>`).join('');
+  box.innerHTML=items.map((x,i)=>`<button type="button" role="option" aria-selected="false" class="cc-ls-news-suggestion" data-news-suggest="${i}" data-kind="${x.kind}">${(x.image||x.fallbackImage)?`<img src="${safe(x.image||x.fallbackImage)}" data-fallback="${safe(x.image&&x.fallbackImage||'')}" alt="${safe(x.name)} ${x.kind==='player'?'roster portrait':'team logo'}" loading="lazy" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.onerror=null;this.style.display='none';this.insertAdjacentHTML('afterend','<span class=&quot;cc-ls-news-suggestion-mark&quot; aria-hidden=&quot;true&quot;>${x.kind==='player'?'♙':'✦'}</span>')}">`:`<span class="cc-ls-news-suggestion-mark" aria-hidden="true">${x.kind==='player'?'♙':'✦'}</span>`}<span class="cc-ls-news-suggestion-copy"><strong>${safe(x.name)}</strong><small>${x.kind==='player'?'ATHLETE':'TEAM'}${x.sport?' · '+safe(x.sport):''}${x.league?' · '+safe(x.league):''}</small></span><span class="cc-ls-news-suggestion-hint">SELECT ↗</span></button>`).join('');
   box.hidden=false;newsInput.setAttribute('aria-expanded','true');
  }
  async function fetchNewsSuggestions(){
@@ -11796,9 +11815,28 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
     // prevents generic league/team stories from being presented as athlete news.
     return hay.includes(entityPhrase)||entityWords.length>0&&entityWords.every(word=>hay.includes(word));
    });
-   const unique=new Map();
-   for(const a of filtered){const key=(a.url||a.title).replace(/[?#].*$/,'');if(!unique.has(key))unique.set(key,a);}
-   const results=[...unique.values()].sort((a,b)=>b.date-a.date).slice(0,250);
+   const uniqueByUrl=new Map();
+   for(const article of filtered){
+    const canonicalUrl=String(article.url||'').replace(/[?#].*$/,'').replace(/\/$/,'').toLowerCase();
+    const key=canonicalUrl||normalizeName(article.title);
+    const previous=uniqueByUrl.get(key);
+    if(!previous||(!previous.image&&article.image)||(!previous.summary&&article.summary)||article.date>previous.date)uniqueByUrl.set(key,article);
+   }
+   const ranked=[...uniqueByUrl.values()].sort((a,b)=>b.date-a.date);
+   const uniqueHeadlines=[];
+   const headlineTokens=value=>normalizeName(value).replace(/\b(the|a|an|and|or|for|to|of|in|on|with|from|latest|update|updates|news)\b/g,' ').split(/[^a-z0-9]+/).filter(x=>x.length>2);
+   for(const article of ranked){
+    const tokens=new Set(headlineTokens(article.title));
+    if(!tokens.size)continue;
+    const duplicate=uniqueHeadlines.some(existing=>{
+     const other=new Set(headlineTokens(existing.title));
+     const intersection=[...tokens].filter(x=>other.has(x)).length;
+     const similarity=intersection/Math.max(1,Math.min(tokens.size,other.size));
+     return normalizeName(article.title)===normalizeName(existing.title)||similarity>=0.88;
+    });
+    if(!duplicate)uniqueHeadlines.push(article);
+   }
+   const results=uniqueHeadlines.slice(0,250);
    if(signal.aborted)return;
    renderSportsNews(results);
    ccNewsResultCache.set(normalizeName(query),{time:Date.now(),items:results});
