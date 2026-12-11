@@ -8238,7 +8238,47 @@ window.CalvinSocial={open:function(provider){const appUrl='https://apps.apple.co
 @media(max-width:600px){.cc-ls-stat-panel{padding:22px 17px}.cc-ls-stats>.cc-ls-stat:after{opacity:1;position:static;margin-top:2px}}
 .cc-ls-alerts-open{border:1px solid #8fe5d080!important;background:#142b27!important;color:#c9f5e6!important}
 .cc-ls-team{min-width:0}.cc-ls-fav{flex:0 0 auto;border:1px solid #7ed8bd45;background:#10221f;color:#91b9ad;border-radius:8px;width:29px;height:29px;display:inline-grid;place-items:center;font-size:17px;cursor:pointer;margin-left:8px}.cc-ls-fav.is-favorite{color:#ffe08a;border-color:#ffe08a88;background:#473b1c}
-.cc-ls-alert-dialog[hidden],.cc-ls-alert-toast[hidden]{display:none}.cc-ls-alert-dialog{position:fixed;inset:0;z-index:100005;display:grid;place-items:center;padding:18px}.cc-ls-alert-backdrop{position:absolute;inset:0;background:#020807d9;backdrop-filter:blur(9px)}.cc-ls-alert-panel{position:relative;width:min(1240px,96vw);max-height:94vh;overflow:auto;padding:clamp(22px,3vw,38px);border:1px solid #79d8bd55;border-radius:22px;background:radial-gradient(ellipse at 100% 0%,#21483b 0%,transparent 48%),#0d1919;color:#edf7f4;box-shadow:0 30px 90px #000b}.cc-ls-alert-panel h3{font:600 2.2rem Georgia,serif;margin:8px 0}
+.cc-ls-alert-dialog[hidden],.cc-ls-alert-toast[hidden]{display:none}
+.cc-ls-news-dialog[hidden]{display:none}
+.cc-ls-news-dialog{position:fixed;inset:0;z-index:100006;display:grid;place-items:center;padding:14px}
+.cc-ls-news-backdrop{position:absolute;inset:0;background:#020807e8;backdrop-filter:blur(12px)}
+.cc-ls-news-panel{position:relative;width:min(1600px,98vw);height:min(96vh,1100px);overflow:auto;padding:clamp(20px,3vw,42px);border:1px solid #b9a16b66;border-radius:23px;background:radial-gradient(ellipse at 100% 0%,#294c3f 0%,transparent 42%),linear-gradient(145deg,#10201d,#091311 72%);color:#eff8f4;box-shadow:0 34px 110px #000d}
+.cc-ls-news-close{position:sticky;top:0;float:right;z-index:3;width:42px;height:42px;border:0;border-radius:0;background:transparent;color:#e8d7ad;font-size:29px;font-weight:300;line-height:1;cursor:pointer;box-shadow:none}
+.cc-ls-news-kicker{color:#cbb985;font-size:.66rem;font-weight:850;letter-spacing:.2em}
+.cc-ls-news-title{font:600 clamp(2rem,4vw,3.6rem) Georgia,serif;letter-spacing:-.04em;margin:9px 0;color:#f5f4e9}
+.cc-ls-news-title em{color:#cbb985}
+.cc-ls-news-intro{max-width:780px;color:#a9c0b6;font-size:.88rem;line-height:1.65}
+.cc-ls-news-search-wrap{position:relative;z-index:8;margin:22px 0 12px}.cc-ls-news-search{display:flex;gap:10px;padding:12px;border:1px solid #b9a16b55;border-radius:15px;background:#081512;box-shadow:0 14px 38px #0005}
+.cc-ls-news-search input{flex:1;min-width:0;height:56px;border:1px solid #8fd7bd45;border-radius:10px;background:#10231e;color:#f4fff9;padding:0 17px;font-size:1rem;outline:none}
+.cc-ls-news-search input:focus{border-color:#cbb985;box-shadow:0 0 0 3px #cbb9851c}
+.cc-ls-news-search button{min-width:150px;border:1px solid #cbb985;border-radius:10px;background:linear-gradient(135deg,#e5d3a5,#a88b53);color:#17231d;font-weight:900;letter-spacing:.06em;cursor:pointer}
+.cc-ls-news-suggestions[hidden]{display:none}
+.cc-ls-news-suggestions{position:absolute;top:calc(100% - 1px);left:0;right:0;max-height:min(58vh,520px);overflow:auto;border:1px solid #b9a16b70;border-top:1px solid #8fd7bd38;border-radius:0 0 15px 15px;background:linear-gradient(155deg,#142820,#091512);box-shadow:0 24px 55px #000b;padding:8px;z-index:20}
+.cc-ls-news-suggestion{display:flex;width:100%;align-items:center;gap:13px;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#f2f7f1;text-align:left;cursor:pointer}
+.cc-ls-news-suggestion:hover,.cc-ls-news-suggestion[aria-selected="true"]{border-color:#cbb98566;background:linear-gradient(100deg,#243d31,#152820)}
+.cc-ls-news-suggestion img,.cc-ls-news-suggestion-mark{width:46px;height:46px;flex:0 0 46px;object-fit:contain;border-radius:9px;background:#07110e;border:1px solid #ffffff18;padding:3px}
+.cc-ls-news-suggestion[data-kind="player"] img{object-fit:cover;border-radius:50%;padding:0}
+.cc-ls-news-suggestion-copy{min-width:0;flex:1}
+.cc-ls-news-suggestion-copy strong{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-ls-news-suggestion-copy small{display:block;margin-top:4px;color:#9fb9ae;font-size:.68rem}
+.cc-ls-news-suggestion-hint{color:#cbb985;font-size:.61rem;letter-spacing:.1em;font-weight:800}
+.cc-ls-news-suggestion-empty{padding:18px;color:#a9c0b6;text-align:center;font-size:.8rem}
+@media(max-width:600px){.cc-ls-news-suggestions{max-height:52vh}.cc-ls-news-suggestion{padding:10px 8px}.cc-ls-news-suggestion img,.cc-ls-news-suggestion-mark{width:42px;height:42px;flex-basis:42px}}
+
+.cc-ls-news-meta{min-height:24px;color:#a7c0b6;font-size:.76rem;margin:8px 2px 18px}
+.cc-ls-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cc-ls-news-card{min-width:0;overflow:hidden;border:1px solid #9bcbb52b;border-radius:16px;background:linear-gradient(150deg,#172c25,#0b1714);box-shadow:0 12px 34px #0004}
+.cc-ls-news-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,#203d32,#101d19)}
+.cc-ls-news-card-body{padding:16px 17px 18px}
+.cc-ls-news-source{color:#cbb985;font-size:.62rem;letter-spacing:.14em;font-weight:850;text-transform:uppercase}
+.cc-ls-news-card h4{font:600 1.12rem/1.35 Georgia,serif;color:#f1f5ef;margin:9px 0}
+.cc-ls-news-card p{font-size:.78rem;line-height:1.55;color:#a9bdb4;margin:0 0 14px}
+.cc-ls-news-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#90aaa0;font-size:.67rem}
+.cc-ls-news-card-foot a{color:#e5d4a8;text-decoration:none;font-weight:850;letter-spacing:.08em}
+.cc-ls-news-empty{grid-column:1/-1;padding:34px 20px;border:1px dashed #b9a16b55;border-radius:15px;text-align:center;color:#afc5bb;background:#ffffff05}
+@media(max-width:900px){.cc-ls-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cc-ls-news-dialog{padding:5px}.cc-ls-news-panel{width:100%;height:98vh;padding:19px 13px;border-radius:16px}.cc-ls-news-search{flex-direction:column}.cc-ls-news-search button{height:50px}.cc-ls-news-grid{grid-template-columns:1fr}.cc-ls-news-card h4{font-size:1.05rem}}
+.cc-ls-alert-dialog{position:fixed;inset:0;z-index:100005;display:grid;place-items:center;padding:18px}.cc-ls-alert-backdrop{position:absolute;inset:0;background:#020807d9;backdrop-filter:blur(9px)}.cc-ls-alert-panel{position:relative;width:min(1240px,96vw);max-height:94vh;overflow:auto;padding:clamp(22px,3vw,38px);border:1px solid #79d8bd55;border-radius:22px;background:radial-gradient(ellipse at 100% 0%,#21483b 0%,transparent 48%),#0d1919;color:#edf7f4;box-shadow:0 30px 90px #000b}.cc-ls-alert-panel h3{font:600 2.2rem Georgia,serif;margin:8px 0}
 .cc-ls-global-search{margin:20px 0 24px;padding:20px;border:1px solid rgba(126,216,189,.25);border-radius:17px;background:linear-gradient(145deg,rgba(29,62,52,.8),rgba(10,25,23,.95));box-shadow:inset 0 1px 0 #ffffff0a}
 .cc-ls-global-search-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:13px}
 .cc-ls-global-search-head strong{display:block;color:#e8f6f0;font:600 1.15rem Georgia,serif}
@@ -8266,13 +8306,26 @@ window.CalvinSocial={open:function(provider){const appUrl='https://apps.apple.co
 @media(max-width:560px){.cc-ls-alert-dialog{padding:7px}.cc-ls-alert-panel{width:100%;max-height:97vh;padding:20px 14px;border-radius:16px}.cc-ls-search-results{grid-template-columns:1fr}.cc-ls-global-search{padding:13px}.cc-ls-search-input-wrap{flex-direction:column;align-items:stretch}.cc-ls-search-input-wrap button{width:100%}.cc-ls-search-result img,.cc-ls-search-avatar{width:52px;height:52px;flex-basis:52px}}
 .cc-ls-alert-panel h3 em{color:#83dfc2}.cc-ls-alert-panel p{color:#a9c0b8;font-size:.9rem;line-height:1.55}.cc-ls-alert-close{position:absolute;right:16px;top:13px;border:0;background:transparent;color:#d9eee6;font-size:30px;cursor:pointer}.cc-ls-alert-permission{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px;margin:20px 0;border:1px solid #79d8bd35;border-radius:14px;background:#122622}.cc-ls-alert-permission strong,.cc-ls-alert-permission small{display:block}.cc-ls-alert-permission small{color:#9bb3ad;margin-top:4px;font-size:.75rem}.cc-ls-alert-permission button{border:1px solid #8fe5d0;background:linear-gradient(135deg,#a4efda,#58c6ad);color:#08221c;border-radius:9px;padding:10px 13px;font-weight:850;cursor:pointer;white-space:nowrap}.cc-ls-alert-favorites-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}.cc-ls-alert-favorites-head span{font-size:.75rem;color:#8eafa5}.cc-ls-favorite-list{display:grid;gap:8px}.cc-ls-favorite-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid #79d8bd25;border-radius:10px;background:#10201e}.cc-ls-favorite-item small{display:block;color:#91aaa1;margin-top:3px}.cc-ls-favorite-item button{border:0;background:transparent;color:#f2c978;cursor:pointer}.cc-ls-alert-note{margin-top:18px;color:#819b92;font-size:.72rem;line-height:1.5}.cc-ls-alert-toast{position:fixed;z-index:100006;right:18px;bottom:18px;width:min(360px,calc(100vw - 36px));padding:14px 16px;border:1px solid #7ed8bd66;border-radius:13px;background:#10241f;color:#eafff5;box-shadow:0 14px 45px #0009;font-size:.86rem}
 @media(max-width:560px){.cc-ls-alert-panel{padding:25px 18px}.cc-ls-alert-permission{align-items:flex-start;flex-direction:column}.cc-ls-fav{width:27px;height:27px;margin-left:4px}}
-</style><section aria-label="Calvin and Company live sports scoreboard" class="cc-live-scoreboard" id="ccLiveScoreboard"><div class="cc-ls-topline"><span>CALVIN &amp; CO. · SPORTS INTELLIGENCE</span><span class="cc-ls-live-indicator"><i></i> LIVE SCOREBOARD</span></div><div class="cc-ls-heading"><div><div class="cc-ls-eyebrow">EVERY GAME. ONE DESTINATION.</div><h2>Today's <em>Scoreboard.</em></h2><p id="ccLsDate">Loading today's sports schedule…</p></div><div class="cc-ls-controls"><span id="ccLsUpdated">Connecting to live scores</span><button class="cc-ls-alerts-open" id="ccLsAlertsOpen" type="button">☆ My Alerts</button><button id="ccLsRefresh" type="button">↻ Refresh scores</button></div></div><div aria-label="Scoreboard summaries" class="cc-ls-stats">
+</style><section aria-label="Calvin and Company live sports scoreboard" class="cc-live-scoreboard" id="ccLiveScoreboard"><div class="cc-ls-topline"><span>CALVIN &amp; CO. · SPORTS INTELLIGENCE</span><span class="cc-ls-live-indicator"><i></i> LIVE SCOREBOARD</span></div><div class="cc-ls-heading"><div><div class="cc-ls-eyebrow">EVERY GAME. ONE DESTINATION.</div><h2>Today's <em>Scoreboard.</em></h2><p id="ccLsDate">Loading today's sports schedule…</p></div><div class="cc-ls-controls"><span id="ccLsUpdated">Connecting to live scores</span><button class="cc-ls-alerts-open" id="ccLsAlertsOpen" type="button">☆ My Alerts</button><button class="cc-ls-news-open" id="ccLsNewsOpen" type="button">▤ News</button><button id="ccLsRefresh" type="button">↻ Refresh scores</button></div></div><div aria-label="Scoreboard summaries" class="cc-ls-stats">
 <button aria-controls="ccLsStatDialog" aria-haspopup="dialog" class="cc-ls-stat" data-stat="live" type="button"><strong id="ccLsLiveCount">—</strong><span>LIVE NOW</span></button>
 <button aria-controls="ccLsStatDialog" aria-haspopup="dialog" class="cc-ls-stat" data-stat="upcoming" type="button"><strong id="ccLsUpcomingCount">—</strong><span>UPCOMING</span></button>
 <button aria-controls="ccLsStatDialog" aria-haspopup="dialog" class="cc-ls-stat" data-stat="final" type="button"><strong id="ccLsFinalCount">—</strong><span>FINAL</span></button>
 <button aria-controls="ccLsStatDialog" aria-haspopup="dialog" class="cc-ls-stat" data-stat="total" type="button"><strong id="ccLsTotalCount">—</strong><span>GAMES TODAY</span></button>
 </div>
 <div aria-labelledby="ccLsStatTitle" aria-modal="true" class="cc-ls-stat-dialog" hidden="" id="ccLsStatDialog" role="dialog"><div class="cc-ls-stat-dialog-backdrop" data-stat-close=""></div><section class="cc-ls-stat-panel"><button aria-label="Close description" class="cc-ls-stat-close" data-stat-close="" type="button">×</button><div class="cc-ls-eyebrow">SCOREBOARD BREAKDOWN</div><h3 id="ccLsStatTitle">Scoreboard details</h3><p id="ccLsStatDescription"></p><div class="cc-ls-stat-list" id="ccLsStatList"></div><div class="cc-ls-stat-actions"><button id="ccLsStatView" type="button">View these games</button></div></section></div>
+
+<div aria-labelledby="ccLsNewsTitle" aria-modal="true" class="cc-ls-news-dialog" hidden id="ccLsNewsDialog" role="dialog">
+ <div class="cc-ls-news-backdrop" data-news-close></div>
+ <section class="cc-ls-news-panel">
+  <button aria-label="Close sports news" class="cc-ls-news-close" data-news-close type="button">×</button>
+  <div class="cc-ls-news-kicker">CALVIN &amp; CO. · GLOBAL SPORTS INTELLIGENCE</div>
+  <h2 class="cc-ls-news-title" id="ccLsNewsTitle">The Sports <em>Newsroom.</em></h2>
+  <p class="cc-ls-news-intro">Search any team or athlete across the global sports directory and discover current coverage from the last seven days. Explore article imagery, publication dates, sources and original reporting in one premium newsroom.</p>
+  <div class="cc-ls-news-search-wrap"><div class="cc-ls-news-search" role="search"><input id="ccLsNewsSearchInput" type="search" autocomplete="off" aria-autocomplete="list" aria-controls="ccLsNewsSuggestions" aria-expanded="false" placeholder="Start typing any team or athlete name…" aria-label="Search recent news about a sports team or athlete"><button id="ccLsNewsSearchButton" type="button">SEARCH NEWS</button></div><div class="cc-ls-news-suggestions" id="ccLsNewsSuggestions" role="listbox" hidden></div></div>
+  <div class="cc-ls-news-meta" id="ccLsNewsStatus" aria-live="polite">Enter a team or athlete to load news published within the last seven days.</div>
+  <div class="cc-ls-news-grid" id="ccLsNewsResults"></div>
+ </section>
+</div>
 <div aria-labelledby="ccLsAlertTitle" aria-modal="true" class="cc-ls-alert-dialog" hidden="" id="ccLsAlertDialog" role="dialog">
 <div class="cc-ls-alert-backdrop" data-alert-close=""></div>
 <section class="cc-ls-alert-panel">
@@ -11464,8 +11517,116 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  $('ccLsStatView').addEventListener('click',()=>{active=statViewFilter;document.querySelectorAll('#ccLsFilters button').forEach(x=>x.classList.toggle('active',x.dataset.filter===active));closeStat();render();$('ccLsContent').scrollIntoView({behavior:'smooth',block:'start'});});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!statDialog.hidden)closeStat();});
  $('ccLsRefresh').addEventListener('click',refresh);
+
+ const newsDialog=$('ccLsNewsDialog'),newsInput=$('ccLsNewsSearchInput'),newsStatus=$('ccLsNewsStatus'),newsResults=$('ccLsNewsResults');
+ function newsText(v){return String(v||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+ function newsDate(item){
+  const raw=item.published||item.publishedDate||item.datePublished||item.pubDate||item.lastModified||item.date||item.timestamp;
+  if(!raw)return null;const d=typeof raw==='number'?new Date(raw>1e12?raw:raw*1000):new Date(raw);
+  return Number.isNaN(d.getTime())?null:d;
+ }
+ function newsImage(item){
+  const candidates=[item.image?.href,item.image?.url,item.thumbnail?.href,item.thumbnail?.url,item.images?.[0]?.url,item.images?.[0]?.href,item.links?.image?.href,item.media?.[0]?.url];
+  for(const c of candidates)if(typeof c==='string'&&/^https?:\/\//i.test(c))return c;
+  return '';
+ }
+ function newsLink(item){
+  const candidates=[item.links?.web?.href,item.links?.api?.news?.href,item.link,item.href,item.url,item.webUrl];
+  for(const c of candidates)if(typeof c==='string'&&/^https?:\/\//i.test(c))return c;
+  return '';
+ }
+ function collectNewsObjects(root){
+  const found=[],seen=new Set();
+  function walk(node,depth=0){
+   if(!node||typeof node!=='object'||depth>9||seen.has(node))return;seen.add(node);
+   if(!Array.isArray(node)){
+    const title=newsText(node.headline||node.title||node.name),date=newsDate(node),url=newsLink(node);
+    if(title&&date&&url)found.push({title,date,url,image:newsImage(node),summary:newsText(node.description||node.summary||node.content||node.caption),source:newsText(node.source?.name||node.provider?.name||node.byline||node.source||'Sports news'),raw:node});
+   }
+   if(Array.isArray(node)){for(const child of node)walk(child,depth+1);}
+   else for(const value of Object.values(node))if(value&&typeof value==='object')walk(value,depth+1);
+  }
+  walk(root);return found;
+ }
+ function renderSportsNews(items){
+  if(!items.length){newsResults.innerHTML='<div class="cc-ls-news-empty">No articles published in the last seven days were found for that search. Try a team nickname, full athlete name or another spelling.</div>';return;}
+  newsResults.innerHTML=items.map(item=>`<article class="cc-ls-news-card">${item.image?`<img class="cc-ls-news-image" src="${safe(item.image)}" alt="${safe(item.title)}" loading="lazy" referrerpolicy="no-referrer">`:'<div class="cc-ls-news-image" role="img" aria-label="Article image unavailable"></div>'}<div class="cc-ls-news-card-body"><div class="cc-ls-news-source">${safe(item.source||'Sports News')}</div><h4>${safe(item.title)}</h4><p>${safe(item.summary||'Open the original report for full coverage and details.')}</p><div class="cc-ls-news-card-foot"><time datetime="${item.date.toISOString()}">${item.date.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</time><a href="${safe(item.url)}" onclick="return window.ccOpenPopupLink(event,this.href)">READ ARTICLE ↗</a></div></div></article>`).join('');
+ }
+
+ let ccNewsSuggestTimer=null,ccNewsSuggestController=null,ccNewsSuggestions=[],ccNewsActiveSuggestion=-1;
+ function closeNewsSuggestions(){const box=$('ccLsNewsSuggestions');if(box){box.hidden=true;box.innerHTML='';}newsInput?.setAttribute('aria-expanded','false');ccNewsActiveSuggestion=-1;}
+ function renderNewsSuggestions(items,query){
+  const box=$('ccLsNewsSuggestions');if(!box)return;ccNewsSuggestions=items;ccNewsActiveSuggestion=-1;
+  if(!items.length){box.innerHTML=`<div class="cc-ls-news-suggestion-empty">No directory matches yet for “${safe(query)}”. Try another spelling or a longer part of the name.</div>`;box.hidden=false;newsInput.setAttribute('aria-expanded','true');return;}
+  box.innerHTML=items.map((x,i)=>`<button type="button" role="option" aria-selected="false" class="cc-ls-news-suggestion" data-news-suggest="${i}" data-kind="${x.kind}">${x.image?`<img src="${safe(x.image)}" alt="" loading="lazy" onerror="this.style.display='none'">`:`<span class="cc-ls-news-suggestion-mark" aria-hidden="true">${x.kind==='player'?'♙':'✦'}</span>`}<span class="cc-ls-news-suggestion-copy"><strong>${safe(x.name)}</strong><small>${x.kind==='player'?'ATHLETE':'TEAM'}${x.sport?' · '+safe(x.sport):''}${x.league?' · '+safe(x.league):''}</small></span><span class="cc-ls-news-suggestion-hint">SELECT ↗</span></button>`).join('');
+  box.hidden=false;newsInput.setAttribute('aria-expanded','true');
+ }
+ async function fetchNewsSuggestions(){
+  const query=newsInput.value.trim();if(!query){closeNewsSuggestions();return;}
+  if(ccNewsSuggestController)ccNewsSuggestController.abort();ccNewsSuggestController=new AbortController();
+  const box=$('ccLsNewsSuggestions');box.innerHTML='<div class="cc-ls-news-suggestion-empty">Searching teams and athletes…</div>';box.hidden=false;newsInput.setAttribute('aria-expanded','true');
+  try{
+   const url=ccSearchEndpoint+'?query='+encodeURIComponent(query)+'&limit=100';
+   const response=await fetch(url,{signal:ccNewsSuggestController.signal,headers:{Accept:'application/json'}});
+   if(!response.ok)throw new Error('Directory lookup failed');
+   const payload=await response.json(),all=ccSearchGroups(payload);
+   const q=query.toLocaleLowerCase().trim();
+   const starts=all.filter(x=>x.name.toLocaleLowerCase().startsWith(q));
+   const contains=all.filter(x=>!x.name.toLocaleLowerCase().startsWith(q)&&x.name.toLocaleLowerCase().includes(q));
+   const results=[...starts,...contains].slice(0,24);
+   renderNewsSuggestions(results,query);
+  }catch(error){if(error.name==='AbortError')return;box.innerHTML='<div class="cc-ls-news-suggestion-empty">Live suggestions are temporarily unavailable. You can still press Search News to try the full query.</div>';box.hidden=false;newsInput.setAttribute('aria-expanded','true');}
+ }
+ function scheduleNewsSuggestions(){clearTimeout(ccNewsSuggestTimer);const query=newsInput.value.trim();if(!query){closeNewsSuggestions();return;}ccNewsSuggestTimer=setTimeout(fetchNewsSuggestions,180);}
+ function chooseNewsSuggestion(index){
+  const item=ccNewsSuggestions[index];if(!item)return;newsInput.value=item.name;closeNewsSuggestions();searchSportsNews();
+ }
+ function moveNewsSuggestion(delta){
+  if(!ccNewsSuggestions.length)return;ccNewsActiveSuggestion=(ccNewsActiveSuggestion+delta+ccNewsSuggestions.length)%ccNewsSuggestions.length;
+  const box=$('ccLsNewsSuggestions');box.querySelectorAll('[data-news-suggest]').forEach((el,i)=>{const active=i===ccNewsActiveSuggestion;el.setAttribute('aria-selected',String(active));if(active)el.scrollIntoView({block:'nearest'});});
+ }
+
+ async function searchSportsNews(){
+  const query=newsInput.value.trim();if(query.length<1){newsStatus.textContent='Start typing a team or athlete name to search global sports news.';newsResults.innerHTML='';return;}
+  if(window.ccSportsNewsController)window.ccSportsNewsController.abort();window.ccSportsNewsController=new AbortController();
+  newsStatus.textContent='Searching global sports coverage and filtering to the last seven days…';
+  newsResults.innerHTML='<div class="cc-ls-news-empty">Gathering current articles and editorial imagery…</div>';
+  try{
+   const endpoint='https://site.web.api.espn.com/apis/search/v2?query='+encodeURIComponent(query)+'&limit=100';
+   const response=await fetch(endpoint,{signal:window.ccSportsNewsController.signal,headers:{Accept:'application/json'}});
+   if(!response.ok)throw new Error('News search returned '+response.status);
+   const payload=await response.json(),cutoff=Date.now()-7*24*60*60*1000;
+   const articles=collectNewsObjects(payload).filter(a=>a.date.getTime()>=cutoff&&a.date.getTime()<=Date.now()+5*60*1000);
+   const unique=new Map();for(const a of articles){const key=a.url||a.title;if(!unique.has(key))unique.set(key,a);}
+   const results=[...unique.values()].sort((a,b)=>b.date-a.date).slice(0,60);
+   renderSportsNews(results);
+   const imageCount=results.filter(a=>a.image).length;
+   newsStatus.textContent=results.length?`${results.length} articles from the last seven days · ${imageCount} with supplied article imagery · Newest first`:'Search completed · No recent articles were returned by the connected sports news index.';
+  }catch(error){if(error.name==='AbortError')return;newsStatus.textContent='The connected news index is temporarily unavailable. Please try again.';newsResults.innerHTML='<div class="cc-ls-news-empty">We could not retrieve live articles right now. No placeholder or fabricated headlines have been displayed.</div>';}
+ }
+
  const alertDialog=$('ccLsAlertDialog');
  $('ccLsAlertsOpen').addEventListener('click',()=>{renderFavoriteList();renderAlertOptions();renderNotificationHistory();updateAlertPermission();alertDialog.hidden=false;document.body.style.overflow='hidden';});
+ $('ccLsNewsOpen').addEventListener('click',()=>{newsDialog.hidden=false;document.body.style.overflow='hidden';newsInput.focus();});
+ $('ccLsNewsSearchButton').addEventListener('click',searchSportsNews);
+ newsInput.addEventListener('input',scheduleNewsSuggestions);
+ newsInput.addEventListener('focus',()=>{if(newsInput.value.trim())scheduleNewsSuggestions();});
+ newsInput.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'&& !$('ccLsNewsSuggestions').hidden){e.preventDefault();moveNewsSuggestion(1);}
+  else if(e.key==='ArrowUp'&& !$('ccLsNewsSuggestions').hidden){e.preventDefault();moveNewsSuggestion(-1);}
+  else if(e.key==='Enter'){
+   e.preventDefault();
+   if(!$('ccLsNewsSuggestions').hidden&&ccNewsActiveSuggestion>=0)chooseNewsSuggestion(ccNewsActiveSuggestion);
+   else{closeNewsSuggestions();searchSportsNews();}
+  }else if(e.key==='Escape')closeNewsSuggestions();
+ });
+ $('ccLsNewsSuggestions').addEventListener('click',e=>{const option=e.target.closest('[data-news-suggest]');if(option)chooseNewsSuggestion(Number(option.dataset.newsSuggest));});
+ document.addEventListener('click',e=>{if(!e.target.closest('.cc-ls-news-search-wrap'))closeNewsSuggestions();});
+
+ newsInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchSportsNews();}});
+ newsDialog.querySelectorAll('[data-news-close]').forEach(el=>el.addEventListener('click',()=>{closeNewsSuggestions();newsDialog.hidden=true;document.body.style.overflow='';}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!newsDialog.hidden){newsDialog.hidden=true;document.body.style.overflow='';}});
+
  const globalSearchInput=$('ccLsGlobalSearchInput'),globalSearchButton=$('ccLsGlobalSearchButton');
  globalSearchInput?.addEventListener('input',scheduleGlobalSportsSearch);
  globalSearchInput?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runGlobalSportsSearch();}});
