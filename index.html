@@ -15052,7 +15052,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 <p class="ccmt-footnote">Calvin &amp; Co. is an entertainment interface, not a streaming provider or cinema operator. App access may require an active subscription. Service availability, menus, pricing and waiter service depend on the selected third-party provider or theater.</p>
 </section>
 <section class="ccmt-section" id="ccmt-nearby-cinemas">
- <div class="ccmt-section-head"><div><div class="ccmt-eyebrow">DISCOVER NEAR YOU</div><h2>Find a theater nearby.</h2><p>Explore movie theaters and drive-ins within 50 miles of your location.</p></div></div>
+ <div class="ccmt-section-head"><div><div class="ccmt-eyebrow">DISCOVER NEAR YOU</div><h2>Find a theater nearby.</h2><p>Explore movie theaters and drive-ins within 20 miles of your location.</p></div></div>
  <div class="ccmt-nearby-panel">
   <div class="ccmt-nearby-copy"><span class="ccmt-nearby-kicker">YOUR LOCAL CINEMA GUIDE</span><h3>Make it a movie night.</h3><p>Enter a ZIP or postal code, city, or area—or use your device location to discover nearby cinemas and drive-ins.</p></div>
  
@@ -15077,7 +15077,7 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
    <div class="ccmt-nearby-input-row"><input id="ccmt-nearby-area" type="search" autocomplete="postal-code" placeholder="Enter ZIP, postal code, city or area" required><button type="submit">FIND THEATERS</button></div>
    <div class="ccmt-nearby-or"><span>OR</span></div>
    <button type="button" id="ccmt-nearby-gps" class="ccmt-nearby-gps">◎ USE MY CURRENT LOCATION</button>
-   <p class="ccmt-nearby-status" id="ccmt-nearby-status" role="status" aria-live="polite">Search radius: 50 miles (80.5 km). Your location is used only when you choose to share it.</p>
+   <p class="ccmt-nearby-status" id="ccmt-nearby-status" role="status" aria-live="polite">Search radius: 20 miles (32.2 km). Your location is used only when you choose to share it.</p>
   </form>
  </div>
 </section>
@@ -16619,6 +16619,25 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 #movieTheaterTab #ccmt-inline-cinema-results .distance{white-space:nowrap;text-align:right;color:#e0c88f;font:13px Georgia,serif}
 @media(max-width:560px){#movieTheaterTab #ccmt-inline-cinema-results{padding:14px!important}#movieTheaterTab #ccmt-inline-cinema-results .place{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px}#movieTheaterTab #ccmt-inline-cinema-results .rank{width:28px;height:28px;font-size:13px}#movieTheaterTab #ccmt-inline-cinema-results .distance{grid-column:2;text-align:left;font-size:12px}}
 </style>
+
+<script id="ccmt-mobile-tab-navigation-fix">
+(function(){
+ const btn=document.getElementById('tabMovieTheater');
+ if(!btn||btn.dataset.ccmtTouchNavReady==='1')return;
+ btn.dataset.ccmtTouchNavReady='1';
+ let suppressClick=false;
+ btn.addEventListener('touchend',function(event){
+  if(!window.matchMedia('(max-width: 768px), (pointer: coarse)').matches)return;
+  event.preventDefault();
+  suppressClick=true;
+  if(typeof window.switchMainTab==='function')window.switchMainTab('movieTheater');
+  setTimeout(()=>{suppressClick=false;},500);
+ },{passive:false});
+ btn.addEventListener('click',function(event){
+  if(suppressClick){event.preventDefault();event.stopImmediatePropagation();suppressClick=false;}
+ },true);
+})();
+</script>
 <script id="ccmt-nearby-cinema-search">
 (function(){
  'use strict';
@@ -16684,42 +16703,46 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   return {lat:Number(data[0].lat),lon:Number(data[0].lon),label:data[0].display_name||area};
  }
  function overpassQuery(lat,lon){
-  const r=80467;
+  const r=32187;
   return '[out:json][timeout:25];(node["amenity"="cinema"](around:'+r+','+lat+','+lon+');way["amenity"="cinema"](around:'+r+','+lat+','+lon+');relation["amenity"="cinema"](around:'+r+','+lat+','+lon+');node["cinema"="drive-in"](around:'+r+','+lat+','+lon+');way["cinema"="drive-in"](around:'+r+','+lat+','+lon+');relation["cinema"="drive-in"](around:'+r+','+lat+','+lon+');node["drive_in"="yes"](around:'+r+','+lat+','+lon+');way["drive_in"="yes"](around:'+r+','+lat+','+lon+'););out center tags;';
  }
  async function getNearbyCinemas(lat,lon){
-  const query=overpassQuery(lat,lon), endpoints=[
+  // A compact NWR query searches a 20-mile radius.
+  const query='[out:json][timeout:45];nwr["amenity"="cinema"](around:32187,'+lat+','+lon+');out center tags;';
+  const endpoints=[
+   'https://overpass-api.de/api/interpreter',
    'https://overpass.private.coffee/api/interpreter',
-   'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
-   'https://overpass-api.de/api/interpreter'
+   'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
   ];
   let lastError=null;
   for(const endpoint of endpoints){
    try{
-    const data=await fetchJson(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},body:'data='+encodeURIComponent(query)},28000);
+    const url=endpoint+'?data='+encodeURIComponent(query);
+    const data=await fetchJson(url,{method:'GET',headers:{'Accept':'application/json'}},55000);
     const unique=new Map();
-    (data.elements||[]).forEach(el=>{
+    (Array.isArray(data.elements)?data.elements:[]).forEach(el=>{
      const tags=el.tags||{};let center=null;
      if(el.type==='node'&&Number.isFinite(el.lat)&&Number.isFinite(el.lon))center=[el.lat,el.lon];
      else if(el.center&&Number.isFinite(el.center.lat)&&Number.isFinite(el.center.lon))center=[el.center.lat,el.center.lon];
      if(!center||!tags.name)return;
-     const distance=haversineMiles(lat,lon,center[0],center[1]);if(distance>50)return;
-     const key=String(tags.name).toLowerCase()+'|'+center[0].toFixed(4)+'|'+center[1].toFixed(4);if(unique.has(key))return;
+     const distance=haversineMiles(lat,lon,center[0],center[1]);if(distance>20)return;
+     const key=String(tags.name).toLowerCase()+'|'+center[0].toFixed(4)+'|'+center[1].toFixed(4);
+     if(unique.has(key))return;
      const address=[tags['addr:housenumber'],tags['addr:street'],tags['addr:city']||tags['addr:town']||tags['addr:village'],tags['addr:state'],tags['addr:postcode']].filter(Boolean).join(' ');
      unique.set(key,{name:tags.name,address,lat:center[0],lon:center[1],distance,website:tags.website||tags['contact:website']||'',phone:tags.phone||tags['contact:phone']||''});
     });
     return Array.from(unique.values()).sort((a,b)=>a.distance-b.distance);
    }catch(e){lastError=e;}
   }
-  throw new Error('The cinema directory is temporarily unavailable. Please try again in a moment.');
+  throw lastError||new Error('The cinema directory is temporarily unavailable.');
  }
  function showResults(w,lat,lon,places,label){
   if(!w||w.closed)return;
   const doc=w.document,state=doc.getElementById('state'),list=doc.getElementById('list'),summary=doc.getElementById('summary'),intro=doc.getElementById('intro');
   if(!state||!list)return;
-  if(intro)intro.textContent='Movie theaters and drive-ins near '+(label||'your location')+'. Sorted nearest to farthest within 50 miles.';
-  if(summary)summary.innerHTML='<span>'+places.length+' CINEMA'+(places.length===1?'':'S')+' FOUND</span><span>NEAREST FIRST · 50 MILES</span>';
-  if(!places.length){state.textContent='No theaters or drive-ins were found within 50 miles in the available directory. Try a nearby city or a more specific ZIP/postal code.';return;}
+  if(intro)intro.textContent='Movie theaters and drive-ins near '+(label||'your location')+'. Sorted nearest to farthest within 20 miles.';
+  if(summary)summary.innerHTML='<span>'+places.length+' CINEMA'+(places.length===1?'':'S')+' FOUND</span><span>NEAREST FIRST · 20 MILES</span>';
+  if(!places.length){state.textContent='No theaters or drive-ins were found within 20 miles in the available directory. Try a nearby city or a more specific ZIP/postal code.';return;}
   state.textContent='Your list is ready. No location has been selected; results are ordered from closest to farthest.';
   const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.lat+','+p.lon);
   list.innerHTML=places.map((p,i)=>'<article class="place"><div class="rank">'+(i+1)+'</div><div><div class="name">'+esc(p.name)+'</div><div class="address">'+esc(p.address||'Address not listed in the directory')+'</div><div class="actions"><a href="'+esc(maps(p))+'" target="_self" rel="noopener">VIEW ON MAP</a>'+(p.website?'<a href="'+esc(p.website)+'" target="_self" rel="noopener">OFFICIAL WEBSITE</a>':'')+(p.phone?'<a href="tel:'+esc(p.phone)+'">CALL</a>':'')+'</div></div><div class="distance">'+p.distance.toFixed(1)+' mi</div></article>').join('');
@@ -16731,14 +16754,14 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
  }
  function searchTypedArea(area){
   if(!start(form.querySelector('button[type="submit"]')))return;
-  const w=openResultsWindow();if(!w){setStatus('Your browser blocked the Calvin & Co. search window. Allow pop-ups for this website, then try again.');finish();return;}
+  const w=openResultsWindow();if(!w){setStatus('The cinema search could not start. Please try again.');finish();return;}
   setStatus('Searching near '+area+'…');
   (async()=>{try{setPopupMessage(w,'Finding the location you entered…');const place=await geocodeArea(area);await runSearch(w,place,place.label||area);}catch(e){const msg=(e&&e.message)||'We could not locate that area. Try a ZIP/postal code or city.';setPopupMessage(w,msg);setStatus(msg);finish();}})();
  }
  function searchCurrentLocation(){
   if(!start(gps))return;
   // The branded loading window opens immediately, before the permission prompt.
-  const w=openResultsWindow({showAnimation:false});if(!w){setStatus('Your browser blocked the Calvin & Co. search window. Allow pop-ups for this website, then try again.');finish();return;}
+  const w=openResultsWindow({showAnimation:false});if(!w){setStatus('The cinema search could not start. Please try again.');finish();return;}
   if(!window.isSecureContext||!navigator.geolocation){const msg=!window.isSecureContext?'Current location requires the published HTTPS website.':'This browser does not provide location services.';setPopupMessage(w,msg);setStatus(msg);finish();return;}
   setStatus('Requesting permission to use your current location…');setPopupMessage(w,'Waiting for your location permission…');
   navigator.geolocation.getCurrentPosition(pos=>{
