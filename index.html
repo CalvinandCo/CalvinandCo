@@ -8998,31 +8998,27 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 window.CalvinSocial={open:function(provider){
 const appleGuides={camera:'https://support.apple.com/guide/iphone/camera-basics-iph263472f78/ios',photos:'https://support.apple.com/guide/iphone/get-started-with-photos-iphc259d0ac7/ios'};
 if(provider==='photos'){
- const isDesktop=/Windows|Macintosh|Mac OS X|Linux/i.test(navigator.userAgent)&&!(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
- if(isDesktop){
-  let picker=document.getElementById('cc-social-desktop-photos-picker');
-  if(!picker){
-   picker=document.createElement('input');picker.type='file';picker.id='cc-social-desktop-photos-picker';picker.accept='image/*,video/*';picker.multiple=true;
-   picker.setAttribute('aria-label','Choose photos and videos from this computer');
-   picker.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px';
-   document.body.appendChild(picker);
-  }
-  picker.value='';picker.click();return true;
+ // Use the browser's native media picker. On iPhone this opens the Photos
+ // library picker without attempting an unsupported photos-redirect:// URL.
+ let picker=document.getElementById('cc-social-desktop-photos-picker');
+ if(!picker){
+  picker=document.createElement('input');picker.type='file';picker.id='cc-social-desktop-photos-picker';
+  picker.accept='image/*,video/*';picker.multiple=true;
+  picker.setAttribute('aria-label','Choose photos and videos from your photo library');
+  picker.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px';
+  document.body.appendChild(picker);
  }
+ picker.value='';picker.click();return true;
 }
-if(provider==='camera'||provider==='photos'){
- const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
- if(isIOS){
-  const scheme=provider==='photos'?'photos-redirect://':'camera://';
-  const fallback=appleGuides[provider];
-  const started=Date.now();
-  window.location.href=scheme;
-  window.setTimeout(function(){if(document.visibilityState==='visible'&&Date.now()-started<2500){window.location.href=fallback;}},1100);
-  return true;
- }
- const w=window.open(appleGuides[provider],'CalvinSocialAppleGuide','popup=yes,width=1180,height=850,resizable=yes,scrollbars=yes');
- if(w){try{w.focus()}catch(e){}return true;}
- const note=document.getElementById('ccSocialPopupStatus');if(note)note.textContent='Your browser blocked this pop-out. Allow pop-ups for this site, then click once again.';
+if(provider==='camera'){
+ // Use the built-in Calvin & Co. camera on mobile rather than an unsupported
+ // camera:// scheme that causes Safari's invalid-address alert.
+ const cameraInput=document.getElementById('camera-input');
+ if(cameraInput){cameraInput.click();return true;}
+ const cameraTrigger=document.getElementById('cc-social-open-camera');
+ if(cameraTrigger){cameraTrigger.click();return true;}
+ const note=document.getElementById('ccSocialPopupStatus');
+ if(note)note.textContent='The camera is not available in this view. Please use the Social Club camera panel.';
  return false;
 }
 /* Ring destinations are device-aware: mobile opens the official App Store listings; desktop opens the companies' official websites in the existing pop-out window. */
@@ -9065,25 +9061,12 @@ if(target&&(isIOSDevice||isAndroidDevice)){
   }
   return true;
  }
- const fallback=target.iosStore||target.web||target.android;
- let handedOff=false;
- const markHandoff=function(){handedOff=true;};
- document.addEventListener('visibilitychange',markHandoff,{once:true});
- window.addEventListener('pagehide',markHandoff,{once:true});
- /* A real anchor activation is more consistently honored by iOS than assigning
-    location from a delayed callback. It is still synchronous with the tap. */
- const launch=document.createElement('a');
- launch.href=target.ios;
- launch.style.display='none';
- document.body.appendChild(launch);
- launch.click();
- launch.remove();
- window.setTimeout(function(){
-  document.removeEventListener('visibilitychange',markHandoff);
-  window.removeEventListener('pagehide',markHandoff);
-  if(!handedOff&&document.visibilityState==='visible'&&fallback)window.location.assign(fallback);
- },1600);
- return true;
+ /* iOS universal HTTPS links avoid invalid custom-scheme alerts. When the
+    service has Universal Links configured, iOS can hand the URL to its app;
+    otherwise Safari opens the official website. */
+ const iosDestination=target.web||target.iosStore||target.android;
+ if(iosDestination){window.location.assign(iosDestination);return true;}
+ return false;
 }
 const appUrl='https://apps.apple.com/us/app/life360-family-safety-gps/id384830320';
 const urls={linkedin:'https://www.linkedin.com/',life360app:appUrl,patreon:'https://apps.apple.com/us/app/patreon/id1044456188',zoom:'https://zoom.us/signin',discord:'https://discord.com/app',slack:'https://slack.com/signin',tiktokpro:'https://www.tiktok.com/tiktokstudio',offerup:'https://offerup.com/',marketplace:'https://www.facebook.com/marketplace/',teams:'https://teams.microsoft.com/',facebook:'https://www.facebook.com/',instagram:'https://www.instagram.com/',x:'https://x.com/',whatsapp:'https://web.whatsapp.com/',tiktok:'https://www.tiktok.com/',youtube:'https://www.youtube.com/',reddit:'https://www.reddit.com/',ring:'https://ring.com/',ringneighbors:'https://neighbors.ring.com/'};const url=urls[provider];if(!url)return false;const w=Math.min(1320,Math.max(360,window.screen.availWidth-80)),h=Math.min(920,Math.max(600,window.screen.availHeight-100)),left=Math.max(0,Math.round((window.screen.availWidth-w)/2)),top=Math.max(0,Math.round((window.screen.availHeight-h)/2));const popup=window.open(url,'CalvinSocialPopup','popup=yes,width='+w+',height='+h+',left='+left+',top='+top+',resizable=yes,scrollbars=yes,toolbar=yes,menubar=yes,location=yes,status=yes');if(popup){try{popup.focus()}catch(e){}return true;}const note=document.getElementById('ccSocialPopupStatus');if(note)note.textContent='Your browser blocked this pop-out. Allow pop-ups for this site, then click once again.';return false;}};
@@ -12583,20 +12566,6 @@ Object.assign(window,{
   };
   const closeInvite=()=>{builder.hidden=true;document.body.style.overflow='';$('saInviteFriends')?.focus();};
   $('saOpenParty')?.addEventListener('click',hostParty);
-  $('saEnterParty')?.addEventListener('click',event=>{
-   event.preventDefault();
-   event.stopPropagation();
-   if(!selectedTeam){
-    setText('saPartyTeamHint','Choose one of the teams before entering.');
-    return;
-   }
-   void enterSelectedParty().catch(error=>{
-    console.error('Watch Party could not start:',error);
-    const enterButton=$('saEnterParty');
-    if(enterButton){enterButton.disabled=false;enterButton.textContent='Enter the party';}
-    setText('saPartyTeamHint','Could not start the party. Please try again.');
-   });
-  });
   $('saInviteFriends')?.addEventListener('click',openInvite);
   $('saCloseParty')?.addEventListener('click',closeInvite);
   $('saPartyInviteBackdrop')?.addEventListener('click',closeInvite);
@@ -22619,6 +22588,23 @@ table { max-width: 100%; }
    setText('saLiveChatPresence','SETUP REQUIRED');$('saLiveChatIntro').textContent=e.message||'Chat connection unavailable.';setChatEnabled(false);
   }
  }
+ // Register the join action inside the same closure as selectedTeam,
+ // selected, and enterSelectedParty. The previous listener lived in a
+ // separate IIFE and therefore could not access these lexical variables.
+ $('saEnterParty')?.addEventListener('click',event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  if(!selected||!selectedTeam){
+   setText('saPartyTeamHint','Choose one of the teams before entering.');
+   return;
+  }
+  void enterSelectedParty().catch(error=>{
+   console.error('Watch Party could not start:',error);
+   const enterButton=$('saEnterParty');
+   if(enterButton){enterButton.disabled=false;enterButton.textContent='Enter the party';}
+   setText('saPartyTeamHint','Could not start the party. Please try again.');
+  });
+ });
  $('saLiveGameSelect').addEventListener('change',e=>{if(e.target.value)chooseGame(e.target.value);});
  $('saLiveRefresh').addEventListener('click',loadGames);
  $('saLiveChatForm').addEventListener('submit',async e=>{
