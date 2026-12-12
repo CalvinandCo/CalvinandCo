@@ -21205,6 +21205,117 @@ table { max-width: 100%; }
 })();
 </script>
 
+
+
+<style id="cc-iheart-mobile-white-button">
+/* Mobile-only iHeartRadio treatment: white button with the label stacked
+   exactly as iHeart / Radio. Desktop styling remains unchanged. */
+@media (max-width: 900px) {
+  #musicDock .cc-radio-services .music-service-actions .iheart-action:first-child {
+    background: #ffffff !important;
+    color: #c6002b !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 2px 8px rgba(255,255,255,.12) !important;
+    -webkit-text-fill-color: #c6002b !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    line-height: 1.12 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+  }
+  #musicDock .cc-radio-services .music-service-actions .iheart-action:first-child:hover,
+  #musicDock .cc-radio-services .music-service-actions .iheart-action:first-child:focus-visible,
+  #musicDock .cc-radio-services .music-service-actions .iheart-action:first-child:active {
+    background: #ffffff !important;
+    color: #c6002b !important;
+    border-color: #ffffff !important;
+    -webkit-text-fill-color: #c6002b !important;
+    box-shadow: 0 2px 8px rgba(255,255,255,.16) !important;
+  }
+  #musicDock .cc-radio-services .music-service-actions .iheart-action:first-child .cc-iheart-word,
+  #musicDock .cc-radio-services .music-service-actions .iheart-action:first-child .cc-radio-word {
+    display: block !important;
+    width: 100% !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+  }
+}
+</style>
+
+
+
+<style id="cc-iheart-mobile-neutral-lettering-final">
+/* Mobile iHeart button: retain the white face, but match the neutral lettering
+   used by the other provider buttons. */
+@media (max-width: 900px) {
+  #musicDock .cc-radio-services .music-service-actions .iheart-action {
+    color: #dce9e2 !important;
+    -webkit-text-fill-color: #dce9e2 !important;
+  }
+  #musicDock .cc-radio-services .music-service-actions .iheart-action:hover,
+  #musicDock .cc-radio-services .music-service-actions .iheart-action:focus-visible,
+  #musicDock .cc-radio-services .music-service-actions .iheart-action:active {
+    color: #dce9e2 !important;
+    -webkit-text-fill-color: #dce9e2 !important;
+  }
+}
+</style>
+
+<script id="cc-minimize-single-action-controller">
+(function () {
+  'use strict';
+  if (window.__ccMinimizeSingleActionController) return;
+  window.__ccMinimizeSingleActionController = true;
+
+  var KEY = 'calvinCoFloatingToolsMinimized';
+
+  function setMinimized(minimized, button) {
+    var dock = document.getElementById('cc-unified-floating-tools');
+    var ai = dock && dock.querySelector('.cc-ai-float');
+    if (!dock || !button) return;
+
+    dock.classList.toggle('cc-tools-minimized', minimized);
+    if (ai) {
+      ai.hidden = minimized;
+      ai.setAttribute('aria-hidden', String(minimized));
+    }
+
+    button.textContent = minimized ? '+' : '−';
+    button.title = minimized
+      ? 'Restore Calvin & Co. AI button'
+      : 'Minimize Calvin & Co. AI button';
+    button.setAttribute('aria-label', button.title);
+    button.setAttribute('aria-expanded', String(!minimized));
+
+    try { window.localStorage.setItem(KEY, minimized ? '1' : '0'); } catch (e) {}
+  }
+
+  /* Capture the control before any older duplicate listeners can toggle it
+     a second time. This is delegated so it also works if the button is rebuilt. */
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    var button = target && target.closest
+      ? target.closest('#cc-floating-tools-hide')
+      : null;
+    if (!button) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+
+    var dock = document.getElementById('cc-unified-floating-tools');
+    if (!dock) return;
+    setMinimized(!dock.classList.contains('cc-tools-minimized'), button);
+  }, true);
+})();
+</script>
+
 </body></html>
 
 <style id="ccmt-footer-exact-mobile-composition">
