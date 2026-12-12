@@ -12767,6 +12767,10 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  color:#ff6878!important;
  text-shadow:0 0 3px #ffd0d5,0 0 6px #ff5268,0 0 12px #f02042,0 0 19px #f02042!important;
 }
+.cc-ls-result-tie{
+ color:#ffe36e!important;
+ text-shadow:0 0 3px #fff6b0,0 0 6px #ffe45a,0 0 12px #ffc928,0 0 19px #f0ad12!important;
+}
 .cc-ls-team img,.cc-ls-team-name,.cc-ls-fav{position:relative;z-index:1}
 @media(max-width:760px){
  .cc-ls-team{padding-top:14px;min-height:42px}
@@ -12796,6 +12800,10 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
 .cc-ls-stat-result.win{
  color:#9bffe4!important;
  text-shadow:0 0 3px #baffef,0 0 6px #42ffd0,0 0 12px #16e6b1,0 0 19px #16e6b1!important;
+}
+.cc-ls-stat-result.tie{
+ color:#ffe36e!important;
+ text-shadow:0 0 3px #fff6b0,0 0 6px #ffe45a,0 0 12px #ffc928,0 0 19px #f0ad12!important;
 }
 /* Special winner treatment: brighter pulsing glow on hover and touch */
 @keyframes ccWinnerPulseBright{
@@ -13054,16 +13062,17 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
   const numericScores=scoresAvailable&&String(away.score).trim()!==''&&String(home.score).trim()!==''&&Number.isFinite(awayScore)&&Number.isFinite(homeScore);
   const awayWon=final&&numericScores&&awayScore>homeScore;
   const homeWon=final&&numericScores&&homeScore>awayScore;
+  const tied=final&&numericScores&&awayScore===homeScore;
   const awayLost=final&&numericScores&&awayScore<homeScore;
   const homeLost=final&&numericScores&&homeScore<awayScore;
-  const competitor=(t,result='')=>{const entity=t.team||t.athlete||t.roster||t;const photo=entity.logo||entity.headshot?.href||entity.image||'';const name=entity.shortDisplayName||entity.displayName||entity.fullName||entity.name||'Competitor';const fav=isFavorite(name);const marker=result==='win'?'<span class="cc-ls-result-marker cc-ls-result-win" aria-label="Winner">W</span>':result==='loss'?'<span class="cc-ls-result-marker cc-ls-result-loss" aria-label="Loser">L</span>':'';return `<div class="cc-ls-team">${marker}${photo?`<img src="${safe(photo)}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}<span class="cc-ls-team-name">${safe(name)}</span><button type="button" class="cc-ls-fav ${fav?'is-favorite':''}" data-favorite="${safe(name)}" data-favorite-type="${t.athlete||entity.headshot?'Player':'Team'}" aria-label="${fav?'Remove':'Add'} ${safe(name)} ${fav?'from':'to'} favorites" title="${fav?'Following':'Follow'} ${safe(name)}">${fav?'★':'☆'}</button></div>`;};
+  const competitor=(t,result='')=>{const entity=t.team||t.athlete||t.roster||t;const photo=entity.logo||entity.headshot?.href||entity.image||'';const name=entity.shortDisplayName||entity.displayName||entity.fullName||entity.name||'Competitor';const fav=isFavorite(name);const marker=result==='win'?'<span class="cc-ls-result-marker cc-ls-result-win" aria-label="Winner">W</span>':result==='loss'?'<span class="cc-ls-result-marker cc-ls-result-loss" aria-label="Loser">L</span>':result==='tie'?'<span class="cc-ls-result-marker cc-ls-result-tie" aria-label="Tie">T</span>':'';return `<div class="cc-ls-team">${marker}${photo?`<img src="${safe(photo)}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}<span class="cc-ls-team-name">${safe(name)}</span><button type="button" class="cc-ls-fav ${fav?'is-favorite':''}" data-favorite="${safe(name)}" data-favorite-type="${t.athlete||entity.headshot?'Player':'Team'}" aria-label="${fav?'Remove':'Add'} ${safe(name)} ${fav?'from':'to'} favorites" title="${fav?'Following':'Follow'} ${safe(name)}">${fav?'★':'☆'}</button></div>`;};
   const when= g.date?new Date(g.date).toLocaleTimeString('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit'}):'';
-  const notificationSearch=[g.name,g.shortName,...(g.competitions?.[0]?.competitors||[]).map(t=>competitorInfo(t).name)].filter(Boolean).join(" ");return `<article class="cc-ls-game" data-cc-game-search="${safe(notificationSearch)}"><div class="cc-ls-game-top"><span class="cc-ls-state ${live?'live':final?'final':'upcoming'}">${live?'● LIVE':safe(status)}</span><span class="cc-ls-competition">${safe(g.name||g.shortName||'Game')}</span></div><div class="cc-ls-teamrow">${competitor(away,awayWon?'win':awayLost?'loss':'')}<strong class="cc-ls-score">${safe(away.score??'—')}</strong></div><div class="cc-ls-teamrow">${competitor(home,homeWon?'win':homeLost?'loss':'')}<strong class="cc-ls-score">${safe(home.score??'—')}</strong></div><div class="cc-ls-game-bottom"><span>${safe(broadcast||venue||when)}</span><a href="${safe(link)}" class="cc-ls-game-details" onclick="return window.ccOpenPopupLink(event,this.href)">Match details ↗</a></div></article>`;
+  const notificationSearch=[g.name,g.shortName,...(g.competitions?.[0]?.competitors||[]).map(t=>competitorInfo(t).name)].filter(Boolean).join(" ");return `<article class="cc-ls-game" data-cc-game-search="${safe(notificationSearch)}"><div class="cc-ls-game-top"><span class="cc-ls-state ${live?'live':final?'final':'upcoming'}">${live?'● LIVE':safe(status)}</span><span class="cc-ls-competition">${safe(g.name||g.shortName||'Game')}</span></div><div class="cc-ls-teamrow">${competitor(away,awayWon?'win':awayLost?'loss':tied?'tie':'')}<strong class="cc-ls-score">${safe(away.score??'—')}</strong></div><div class="cc-ls-teamrow">${competitor(home,homeWon?'win':homeLost?'loss':tied?'tie':'')}<strong class="cc-ls-score">${safe(home.score??'—')}</strong></div><div class="cc-ls-game-bottom"><span>${safe(broadcast||venue||when)}</span><a href="${safe(link)}" class="cc-ls-game-details" onclick="return window.ccOpenPopupLink(event,this.href)">Match details ↗</a></div></article>`;
  }
  const statMeta={live:{title:'Live Now',description:'Games scheduled for today that are currently marked as in progress.',filter:'live'},upcoming:{title:'Upcoming',description:'Games scheduled for today that have not started yet.',filter:'upcoming'},final:{title:'Final',description:'Completed games from today and yesterday, including final scores where supplied by the league feed.',filter:'final'},total:{title:'Games Today',description:'Only games scheduled for today, using the Phoenix calendar date. Yesterday’s results appear only under Final.',filter:'all'}};
  const statDialog=$('ccLsStatDialog');let statViewFilter='all';
  function statGames(key){return allGames.filter(g=>key==='live'?(!g._isYesterday&&statusOf(g)==='in'):key==='upcoming'?(!g._isYesterday&&statusOf(g)==='pre'):key==='final'?statusOf(g)==='post':!g._isYesterday);}
- function openStat(key){const meta=statMeta[key];if(!meta)return;statViewFilter=meta.filter;$('ccLsStatTitle').textContent=meta.title;$('ccLsStatDescription').textContent=meta.description;const matches=statGames(key);$('ccLsStatList').innerHTML=matches.length?matches.map(g=>{const c=g.competitions?.[0]||{},competitors=c.competitors||[],isFieldEvent=competitors.length>2||/golf|pga|lpga|liv golf/i.test([g._sport,g._category,g._leagueName,g.name,g.shortName].join(' '));const teamName=x=>{const q=x.team||x.athlete||x.roster||x;return q.shortDisplayName||q.displayName||q.fullName||q.name||'Competitor';};const state=statusOf(g),status=state==='in'?'LIVE':state==='post'?'FINAL':'UPCOMING';const scoreVals=!isFieldEvent&&competitors.length===2?competitors.map(x=>Number.parseFloat(String(x.score??'').replace(/,/g,''))):[];const hasScores=scoreVals.length===2&&competitors.every(x=>x.score!==undefined&&x.score!==null&&String(x.score).trim()!=='')&&scoreVals.every(Number.isFinite);const scores=hasScores?competitors.map(x=>x.score).join(' – '):'';const awayMarker=status==='FINAL'&&hasScores&&scoreVals[0]!==scoreVals[1]?(scoreVals[0]>scoreVals[1]?'win':'loss'):'';const homeMarker=status==='FINAL'&&hasScores&&scoreVals[0]!==scoreVals[1]?(scoreVals[1]>scoreVals[0]?'win':'loss'):'';const matchup=isFieldEvent?(g.name||g.shortName||g._leagueName||'Tournament'):(competitors.length===2?`<span class="cc-ls-stat-team">${awayMarker?`<i class="cc-ls-stat-result ${awayMarker}" aria-label="${awayMarker==='win'?'Winner':'Loser'}">${awayMarker==='win'?'W':'L'}</i>`:''}${safe(teamName(competitors[0]))}</span><span class="cc-ls-stat-vs">vs</span><span class="cc-ls-stat-team">${homeMarker?`<i class="cc-ls-stat-result ${homeMarker}" aria-label="${homeMarker==='win'?'Winner':'Loser'}">${homeMarker==='win'?'W':'L'}</i>`:''}${safe(teamName(competitors[1]))}</span>`:(competitors.map(teamName).map(safe).join(' vs ')||g.name||g.shortName||'Scheduled event'));const time=g.date?new Date(g.date).toLocaleTimeString('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit'}):'';return `<div class="cc-ls-stat-row"><strong>${matchup}</strong><small>${safe(g._leagueName||'Sports event')} · ${status}${g._isYesterday?' · YESTERDAY':''}${scores?' · '+safe(scores):''}${time?' · '+safe(time):''}</small></div>`;}).join(''):'<div class="cc-ls-stat-empty">No events currently appear in this category. The list will update when the scoreboard refreshes.</div>';statDialog.hidden=false;document.body.style.overflow='hidden';$('ccLsStatClose')?.focus();}
+ function openStat(key){const meta=statMeta[key];if(!meta)return;statViewFilter=meta.filter;$('ccLsStatTitle').textContent=meta.title;$('ccLsStatDescription').textContent=meta.description;const matches=statGames(key);$('ccLsStatList').innerHTML=matches.length?matches.map(g=>{const c=g.competitions?.[0]||{},competitors=c.competitors||[],isFieldEvent=competitors.length>2||/golf|pga|lpga|liv golf/i.test([g._sport,g._category,g._leagueName,g.name,g.shortName].join(' '));const teamName=x=>{const q=x.team||x.athlete||x.roster||x;return q.shortDisplayName||q.displayName||q.fullName||q.name||'Competitor';};const state=statusOf(g),status=state==='in'?'LIVE':state==='post'?'FINAL':'UPCOMING';const scoreVals=!isFieldEvent&&competitors.length===2?competitors.map(x=>Number.parseFloat(String(x.score??'').replace(/,/g,''))):[];const hasScores=scoreVals.length===2&&competitors.every(x=>x.score!==undefined&&x.score!==null&&String(x.score).trim()!=='')&&scoreVals.every(Number.isFinite);const scores=hasScores?competitors.map(x=>x.score).join(' – '):'';const tied=status==='FINAL'&&hasScores&&scoreVals[0]===scoreVals[1];const awayMarker=status==='FINAL'&&hasScores?(tied?'tie':scoreVals[0]>scoreVals[1]?'win':'loss'):'';const homeMarker=status==='FINAL'&&hasScores?(tied?'tie':scoreVals[1]>scoreVals[0]?'win':'loss'):'';const matchup=isFieldEvent?(g.name||g.shortName||g._leagueName||'Tournament'):(competitors.length===2?`<span class="cc-ls-stat-team">${awayMarker?`<i class="cc-ls-stat-result ${awayMarker}" aria-label="${awayMarker==='win'?'Winner':awayMarker==='loss'?'Loser':'Tie'}">${awayMarker==='win'?'W':awayMarker==='loss'?'L':'T'}</i>`:''}${safe(teamName(competitors[0]))}</span><span class="cc-ls-stat-vs">vs</span><span class="cc-ls-stat-team">${homeMarker?`<i class="cc-ls-stat-result ${homeMarker}" aria-label="${homeMarker==='win'?'Winner':homeMarker==='loss'?'Loser':'Tie'}">${homeMarker==='win'?'W':homeMarker==='loss'?'L':'T'}</i>`:''}${safe(teamName(competitors[1]))}</span>`:(competitors.map(teamName).map(safe).join(' vs ')||g.name||g.shortName||'Scheduled event'));const time=g.date?new Date(g.date).toLocaleTimeString('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit'}):'';return `<div class="cc-ls-stat-row"><strong>${matchup}</strong><small>${safe(g._leagueName||'Sports event')} · ${status}${g._isYesterday?' · YESTERDAY':''}${scores?' · '+safe(scores):''}${time?' · '+safe(time):''}</small></div>`;}).join(''):'<div class="cc-ls-stat-empty">No events currently appear in this category. The list will update when the scoreboard refreshes.</div>';statDialog.hidden=false;document.body.style.overflow='hidden';$('ccLsStatClose')?.focus();}
  function closeStat(){statDialog.hidden=true;document.body.style.overflow='';}
  function render(){
   const todayGames=allGames.filter(g=>!g._isYesterday);
@@ -14039,6 +14048,11 @@ nav.main-tabs > button::after {
       canvas.style.width='100%';canvas.style.height='100%';
       ctx.setTransform(dpr,0,0,dpr,0,0);
       draw();
+      // The Soundscape engine can publish its active-scene event before this
+      // visualizer listener is attached during the first page load. Read the
+      // current scene whenever the canvas is measured so the animation starts
+      // without requiring a second page load.
+      if(visual.dataset.scene&&visual.dataset.scene.length)startLoop();
     }
     function draw(){
       if(!w||!h)return;
@@ -14181,6 +14195,8 @@ nav.main-tabs > button::after {
     document.addEventListener('visibilitychange',function(){if(!document.hidden&&enabled)startLoop();});
     document.addEventListener('cc-soundscape-layout-ready',resize);
     resize();draw();
+    // Recover an already-active sound scene on first initialization too.
+    if(visual.dataset.scene&&visual.dataset.scene.length)startLoop();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
@@ -21849,8 +21865,16 @@ table { max-width: 100%; }
      }
      ready=false;
    }
+   function cancelTouch(){
+     // A browser-generated touchcancel is not a deliberate pull-to-refresh.
+     // Never reload the entire site when iOS interrupts or hands off a gesture.
+     tracking=false;
+     ready=false;
+     indicator.classList.remove('cc-pr-visible','cc-pr-ready','cc-pr-loading');
+     copy.textContent='Pull to refresh';
+   }
    document.addEventListener('touchend',finish,{passive:true});
-   document.addEventListener('touchcancel',finish,{passive:true});
+   document.addEventListener('touchcancel',cancelTouch,{passive:true});
 
    // Re-measure the Soundscape canvas after its tab becomes visible. This
    // avoids a zero-size first measurement when the page loads on another tab.
