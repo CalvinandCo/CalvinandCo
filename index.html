@@ -9488,7 +9488,7 @@ function musicEmbedFromLink(raw){
  if(host==="iheart.com"||host==="iheart.app.link"){
   if(u.protocol!=="https:"||u.pathname==="/")return null;
   u.searchParams.set("embed","true");
-  const stationId=(u.pathname.match(/-(\\d{3,})\\/?$/)||u.pathname.match(/\\/(\\d{3,})\\/?$/)||[])[1]||"";
+  const stationId=(u.pathname.match(/-(\d{3,})\/?$/)||u.pathname.match(/\/(\d{3,})\/?$/)||[])[1]||"";
   return {service:"iheart",type:"station",id:stationId||u.pathname,name:"iHeartRadio soundtrack",url:u.href,stationId:stationId||null};
  }
  if(host==="siriusxm.com"||host==="player.siriusxm.com"||host==="sxm.app.link"){
@@ -9602,14 +9602,14 @@ async function ccRadioResolveArtwork(parsed){
   return;
  }
  if(parsed.service==="iheart"){
-  const stationId=parsed.stationId||(String(parsed.id||"").match(/(?:^|[-/])(\\d{3,})(?:\\/?$)/)||[])[1];
+  const stationId=parsed.stationId||(String(parsed.id||"").match(/(?:^|[-/])(\d{3,})(?:\/?$)/)||[])[1];
   if(!stationId)return;
   const base="https://us.api.iheart.com/api/v3/live-meta/stream/"+encodeURIComponent(stationId)+"/";
   const read=async url=>{try{return await json(url);}catch(e){return await json("https://api.allorigins.win/raw?url="+encodeURIComponent(url));}};
   const pickArtwork=item=>{
    if(!item||typeof item!=="object")return "";
    const pool=[item.image,item.imageUrl,item.image_url,item.artwork,item.artworkUrl,item.artwork_url,item.albumArt,item.albumArtUrl,item.album_art,item.cover,item.coverArt,item.coverUrl,item.trackImage,item.trackImageUrl,item.track_image,item.track?.image,item.track?.imageUrl,item.track?.artwork,item.track?.albumArt,item.album?.image,item.album?.imageUrl,item.album?.artwork];
-   return pool.find(v=>typeof v==="string"&&/^https?:\\/\\//i.test(v))||"";
+   return pool.find(v=>typeof v==="string"&&/^https?:\/\//i.test(v))||"";
   };
   try{
    let current=null;try{current=await read(base+"currentTrackMeta?defaultMetadata=true");}catch(e){}
