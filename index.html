@@ -13195,11 +13195,14 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
      .filter(e=>day===today||statusOf(e)==='post');
    }finally{clearTimeout(timeout);}
   };
-  // Four concurrent requests at a time is more reliable on mobile networks.
-  const results=[];
-  for(let i=0;i<requests.length;i+=4){
-   results.push(...await Promise.allSettled(requests.slice(i,i+4).map(fetchLeagueDay)));
-  }
+  // Use a bounded worker pool instead of serial batches. The old four-at-a-time
+  // loop could take more than a minute on mobile because every request had its
+  // own 12-second timeout. Ten workers keep the total wait bounded.
+  const results=new Array(requests.length);let nextRequest=0;
+  const worker=async()=>{while(nextRequest<requests.length){const index=nextRequest++;try{results[index]={status:'fulfilled',value:await fetchLeagueDay(requests[index])};}catch(reason){results[index]={status:'rejected',reason};}}};
+  await Promise.all(Array.from({length:Math.min(10,requests.length)},worker));
+  const successfulFeeds=results.filter(r=>r.status==='fulfilled').length;
+  if(!successfulFeeds)throw new Error('All ESPN schedule feeds failed or timed out.');
   const combined=results.flatMap(r=>r.status==='fulfilled'?r.value:[]);
   const seen=new Set();
   allGames=combined.filter(g=>{const key=String(g.id||g.uid||[g._leagueName,g.date,g.name,g.shortName].join('|'));if(seen.has(key))return false;seen.add(key);return true;})
@@ -13207,8 +13210,9 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
   checkFavoriteUpdates(allGames);
   $('ccLsUpdated').textContent='Updated '+new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date());
   const failed=results.filter(r=>r.status==='rejected').length;
-  if(!allGames.length){$('ccLsContent').innerHTML='<div class="cc-ls-error"><strong>Score feeds temporarily unavailable</strong><small>ESPN did not return events for the selected leagues. Try refreshing in a moment.</small></div>';}
-  else{render();if($('ccTvLocation')?.value.trim())ccTvRender($('ccTvLocation').value.trim());if(failed)$('ccLsUpdated').textContent+=' · Some league feeds unavailable';}
+  if(!allGames.length){
+   $('ccLsContent').innerHTML=`<div class="cc-ls-error"><strong>${failed===results.length?'Score feeds temporarily unavailable':'No scheduled events returned'}</strong><small>${failed===results.length?'ESPN schedule feeds could not be reached from this connection. Check your connection and try Refresh scores again.':'The available ESPN feeds responded, but returned no events for the selected leagues and Phoenix dates. This is not a mobile display error.'}</small></div>`;
+  }else{render();if($('ccTvLocation')?.value.trim())ccTvRender($('ccTvLocation').value.trim());if(failed)$('ccLsUpdated').textContent+=' · Some league feeds unavailable';}
   button.disabled=false;button.textContent='↻ Refresh scores';
  }
  document.querySelectorAll('#ccLsFilters button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('#ccLsFilters button').forEach(x=>x.classList.toggle('active',x===b));render();}));
@@ -22161,14 +22165,15 @@ table { max-width: 100%; }
    const day=dateKey();
    const fetchLiveLeague=async l=>{
     const url=`https://site.api.espn.com/apis/site/v2/sports/${l.sport}/${l.league}/scoreboard?dates=${day}`;
-    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),9000);
     try{
-     const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw new Error(`${l.name}: ${r.status}`);
+     const r=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});if(!r.ok)throw new Error(`${l.name}: ${r.status}`);
      const j=await r.json();return (j.events||[]).filter(e=>stateOf(e)==='in').map(e=>({...e,_sport:l.sport,_league:l.league,_leagueName:l.name,_icon:l.icon}));
     }finally{clearTimeout(timeout);}
    };
-   const results=[];
-   for(let i=0;i<leagues.length;i+=4){results.push(...await Promise.allSettled(leagues.slice(i,i+4).map(fetchLiveLeague)));}
+   // Query the live leagues together. Serial groups of four made the Watch
+   // Party spinner linger through several separate timeout windows on phones.
+   const results=await Promise.allSettled(leagues.map(fetchLiveLeague));
    const successfulFeeds=results.filter(r=>r.status==='fulfilled').length;if(!successfulFeeds)throw new Error('All live-event feeds were unavailable.');games=results.flatMap(r=>r.status==='fulfilled'?r.value:[]);
    games.sort((a,b)=>new Date(a.date||0)-new Date(b.date||0));
    const select=$('saLiveGameSelect'),previous=select.value;
@@ -22181,7 +22186,8 @@ table { max-width: 100%; }
     if(keepJoinedParty)updateSelectedGame();
     if(new URLSearchParams(window.location.search).has('watchParty'))setText('saLiveNoGames','The game in this invitation is no longer listed as live. Refresh the games list or check back during the next live matchup.');
     setConnection('NO LIVE GAMES AVAILABLE',false,'empty');
-    setText('saLiveSourceNote','Checked available ESPN live-event feeds. A game appears here only when its official feed reports it is in progress.');
+    const failedFeeds=results.filter(r=>r.status==='rejected').length;
+    setText('saLiveSourceNote',failedFeeds?`Checked ${successfulFeeds} ESPN feeds; ${failedFeeds} could not be reached. No live games were returned by the available feeds.`:'ESPN feeds responded successfully, but no games are currently marked in progress. Upcoming games will appear here when their official feeds report live status.');
    }else{
     $('saLiveNoGames').hidden=true;
     select.add(new Option('Choose a live game…',''));
@@ -22193,7 +22199,7 @@ table { max-width: 100%; }
     if(invitedGame){await chooseGame(eventId(invitedGame));setText('saLiveSourceNote','You were invited to this live game. Choose your team logo to enter the shared Watch Party.');$('saLiveLounge').scrollIntoView({behavior:'smooth',block:'start'});}
     else if(joinedGameId&&selected&&joinedGameId===eventId(selected))await updateSelectedGame();else if(!selected||!games.some(g=>eventId(g)===eventId(selected)))await chooseGame(select.value);
    }
-  }catch(e){setConnection('LIVE FEED UNAVAILABLE',false,'error');setText('saLiveSourceNote','The live schedule feed could not be reached. Try Refresh games again. No scores are being simulated.');}
+  }catch(e){console.warn('Calvin & Co. Watch Party live feed:',e);setConnection('LIVE FEED UNAVAILABLE',false,'error');setText('saLiveSourceNote','ESPN live feeds could not be reached from this connection. Check your mobile connection and tap Refresh games. No scores are being simulated.');}
   finally{gameBusy=false;$('saLiveRefresh').disabled=false;$('saLiveRefresh').textContent='Refresh games';}
  }
  function renderTeam(target,team,side){
