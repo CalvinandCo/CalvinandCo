@@ -12880,7 +12880,7 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  {sport:'tennis',league:'atp',name:'ATP Tour',label:'ATP Tennis',category:'tennis',icon:'🎾'},
  {sport:'tennis',league:'wta',name:'WTA Tour',label:'WTA Tennis',category:'tennis',icon:'🎾'}
  ];
- let allGames=[],active='all';
+ let allGames=[],active='all',scoreboardRefreshInFlight=false;
  const CC_FAV_KEY='calvinCoSportsFavorites_v1',CC_ALERT_PREF='calvinCoSportsAlertsEnabled_v1',CC_ALERT_OPTIONS='calvinCoSportsAlertOptions_v2',CC_ALERT_HISTORY='calvinCoSportsAlertHistory_v1';
  let ccFavorites=[];try{ccFavorites=JSON.parse(localStorage.getItem(CC_FAV_KEY)||'[]');if(!Array.isArray(ccFavorites))ccFavorites=[];}catch(e){ccFavorites=[];}
  let ccAlertEnabled=localStorage.getItem(CC_ALERT_PREF)==='1',ccPreviousSnapshot=null,ccToastTimer=null,ccSelectedFavorite='';
@@ -13147,17 +13147,19 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  $('ccTvLocation')?.addEventListener('keydown',e=>{if(e.key==='Enter')ccTvSearch();});
  $('ccTvLocate')?.addEventListener('click',()=>{const s=$('ccTvStatus');if(!navigator.geolocation){s.textContent='Location access is not available in this browser. Enter a city or ZIP code instead.';return;}s.textContent='Requesting your location…';navigator.geolocation.getCurrentPosition(pos=>{const label=`${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)}`;$('ccTvLocation').value=label;ccTvRender('device location');},err=>{s.textContent=err.code===1?'Location permission was denied. Enter a city or ZIP code instead.':'Could not determine your location. Enter a city or ZIP code instead.';},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});});
  async function refresh(){
-  const button=$('ccLsRefresh');button.disabled=true;button.textContent='↻ Updating…';
-  const today=phoenixDate(),yesterday=phoenixDateOffset(-1),dateKeys=[yesterday,today];
+  if(scoreboardRefreshInFlight)return;
+  scoreboardRefreshInFlight=true;
+  const button=$('ccLsRefresh');
+  if(button){button.disabled=true;button.textContent='↻ Updating…';}
+  const today=phoenixDate(),yesterday=phoenixDateOffset(-1);
   $('ccLsDate').textContent=dateLabel()+' · Phoenix, Arizona · Games Today shows today only';
-  // Request each league independently for both Phoenix calendar dates. ESPN's
-  // single-day endpoint does not reliably include the prior day's completed events.
-  const requests=leagues.flatMap(l=>dateKeys.map(day=>({league:l,day})));
   const fetchLeagueDay=async({league:l,day})=>{
    const url=`https://site.api.espn.com/apis/site/v2/sports/${l.sport}/${l.league}/scoreboard?dates=${day}`;
-   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),10000);
    try{
-    const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw new Error(`${l.label} ${day}: ${r.status}`);
+    const r=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});
+    if(!r.ok)throw new Error(`${l.label} ${day}: ${r.status}`);
     const j=await r.json();
     const events=l.sport==='tennis'
      ?tennisMatches(j,l,day)
@@ -13166,21 +13168,72 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
      .filter(e=>day===today||statusOf(e)==='post');
    }finally{clearTimeout(timeout);}
   };
-  // Four concurrent requests at a time is more reliable on mobile networks.
-  const results=[];
-  for(let i=0;i<requests.length;i+=4){
-   results.push(...await Promise.allSettled(requests.slice(i,i+4).map(fetchLeagueDay)));
+  const mergeAndRender=(incoming)=>{
+   // Replace older copies of a game with the newest feed response so score,
+   // clock, period and final-state changes appear on subsequent refreshes.
+   const byGame=new Map();
+   for(const g of allGames){
+    const key=String(g.id||g.uid||[g._leagueName,g.date,g.name,g.shortName].join('|'));
+    byGame.set(key,g);
+   }
+   for(const g of incoming){
+    const key=String(g.id||g.uid||[g._leagueName,g.date,g.name,g.shortName].join('|'));
+    byGame.set(key,g);
+   }
+   allGames=[...byGame.values()].sort((a,b)=>sortRank(a)-sortRank(b)||new Date(b.date)-new Date(a.date));
+   checkFavoriteUpdates(allGames);
+   render();
+   if($('ccTvLocation')?.value.trim())ccTvRender($('ccTvLocation').value.trim());
+  };
+  const fetchPhase=async(day,phaseLabel)=>{
+   const requests=leagues.map(league=>({league,day}));
+   const isMobile=window.matchMedia('(max-width: 768px), (pointer: coarse)').matches||
+     /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+   const batchSize=isMobile?3:4;
+   let phaseSucceeded=0,phaseFailed=0;
+   for(let i=0;i<requests.length;i+=batchSize){
+    const batch=await Promise.allSettled(requests.slice(i,i+batchSize).map(fetchLeagueDay));
+    const received=[];
+    for(const result of batch){
+     if(result.status==='fulfilled'){
+      phaseSucceeded++;
+      received.push(...result.value);
+     }else phaseFailed++;
+    }
+    if(received.length)mergeAndRender(received);
+    if(phaseSucceeded){
+     $('ccLsUpdated').textContent=`${phaseLabel} feeds · ${phaseSucceeded} connected${phaseFailed?' · '+phaseFailed+' unavailable':''}`;
+    }else if(i===0&&phaseLabel==='TODAY'){
+     $('ccLsUpdated').textContent='Connecting to live sports feeds…';
+    }
+   }
+   return {succeeded:phaseSucceeded,failed:phaseFailed};
+  };
+  try{
+   // Today's games are prioritized and rendered in partial batches.
+   const todayResult=await fetchPhase(today,'TODAY');
+   // Yesterday's completed games load afterward, without delaying today's scores.
+   const yesterdayResult=await fetchPhase(yesterday,'PREVIOUS DAY');
+   const totalSucceeded=todayResult.succeeded+yesterdayResult.succeeded;
+   const totalFailed=todayResult.failed+yesterdayResult.failed;
+   if(allGames.length){
+    $('ccLsUpdated').textContent='Updated '+new Intl.DateTimeFormat('en-US',{
+     timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit',second:'2-digit'
+    }).format(new Date())+(totalFailed?' · '+totalFailed+' feeds unavailable':'');
+   }else{
+    $('ccLsContent').innerHTML='<div class="cc-ls-error"><strong>Live sports feeds are temporarily unavailable</strong><small>No ESPN league feeds returned usable events. Check your connection and try refreshing in a moment.</small></div>';
+    $('ccLsUpdated').textContent=totalSucceeded?'Feeds connected · No games returned':'Unable to connect to live sports feeds';
+   }
+  }catch(error){
+   console.error('Calvin & Co. scoreboard refresh failed:',error);
+   if(!allGames.length){
+    $('ccLsContent').innerHTML='<div class="cc-ls-error"><strong>Live scoreboard could not refresh</strong><small>Please check your connection and try Refresh scores again.</small></div>';
+   }
+   $('ccLsUpdated').textContent='Live update interrupted · Try refreshing';
+  }finally{
+   scoreboardRefreshInFlight=false;
+   if(button){button.disabled=false;button.textContent='↻ Refresh scores';}
   }
-  const combined=results.flatMap(r=>r.status==='fulfilled'?r.value:[]);
-  const seen=new Set();
-  allGames=combined.filter(g=>{const key=String(g.id||g.uid||[g._leagueName,g.date,g.name,g.shortName].join('|'));if(seen.has(key))return false;seen.add(key);return true;})
-   .sort((a,b)=>sortRank(a)-sortRank(b)||new Date(b.date)-new Date(a.date));
-  checkFavoriteUpdates(allGames);
-  $('ccLsUpdated').textContent='Updated '+new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date());
-  const failed=results.filter(r=>r.status==='rejected').length;
-  if(!allGames.length){$('ccLsContent').innerHTML='<div class="cc-ls-error"><strong>Score feeds temporarily unavailable</strong><small>ESPN did not return events for the selected leagues. Try refreshing in a moment.</small></div>';}
-  else{render();if($('ccTvLocation')?.value.trim())ccTvRender($('ccTvLocation').value.trim());if(failed)$('ccLsUpdated').textContent+=' · Some league feeds unavailable';}
-  button.disabled=false;button.textContent='↻ Refresh scores';
  }
  document.querySelectorAll('#ccLsFilters button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('#ccLsFilters button').forEach(x=>x.classList.toggle('active',x===b));render();}));
  document.querySelectorAll('#ccLiveScoreboard [data-stat]').forEach(b=>b.addEventListener('click',()=>openStat(b.dataset.stat)));
