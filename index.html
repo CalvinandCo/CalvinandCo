@@ -16930,10 +16930,23 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   const ios=id
    ?'https://apps.apple.com/us/app/'+(slug||'id'+id)+'/id'+id
    :'https://apps.apple.com/us/search?term='+encodeURIComponent(provider);
-  const mobile=window.matchMedia('(max-width: 768px), (pointer: coarse)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  const w=mobile
-   ?window.open('about:blank','CalvinCoExternalWindow')
-   :window.open('about:blank','CalvinCoExternalWindow','popup=yes,width=620,height=620,resizable=yes,scrollbars=yes');
+  const ua=navigator.userAgent||"";
+  const platform=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"";
+  const isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&navigator.maxTouchPoints>1);
+  const isAndroid=/Android/i.test(ua);
+  const isMobile=isIOS||isAndroid||/Mobile|Tablet|IEMobile|Opera Mini/i.test(ua);
+  const play='https://play.google.com/store/search?q='+encodeURIComponent(provider)+'&c=apps';
+  // Only the streaming-directory Open App action uses this OS-aware routing.
+  if(isMobile){
+   const target=isAndroid?play:ios;
+   const storeName=isAndroid?'Google Play':'Apple App Store';
+   const opened=window.open(target,'CalvinCoExternalWindow');
+   if(!opened)window.location.assign(target);
+   status('ccmtTvStatus','Opening '+provider+' in the '+storeName+'.');
+   return;
+  }
+
+  const w=window.open('about:blank','CalvinCoExternalWindow','popup=yes,width=620,height=620,resizable=yes,scrollbars=yes');
   if(!w){status('ccmtTvStatus','Your browser blocked the Calvin & Co. destination window. Allow pop-ups for this site, then select the provider again.');return;}
   const providerName=esc(provider),website=esc(official),app=esc(ios);
   w.document.open();
