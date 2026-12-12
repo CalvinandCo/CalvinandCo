@@ -12590,7 +12590,12 @@ Object.assign(window,{
     setText('saPartyTeamHint','Choose one of the teams before entering.');
     return;
    }
-   void enterSelectedParty();
+   void enterSelectedParty().catch(error=>{
+    console.error('Watch Party could not start:',error);
+    const enterButton=$('saEnterParty');
+    if(enterButton){enterButton.disabled=false;enterButton.textContent='Enter the party';}
+    setText('saPartyTeamHint','Could not start the party. Please try again.');
+   });
   });
   $('saInviteFriends')?.addEventListener('click',openInvite);
   $('saCloseParty')?.addEventListener('click',closeInvite);
@@ -22418,27 +22423,46 @@ table { max-width: 100%; }
   renderTeamChoices(game);
  }
  async function enterSelectedParty(){
-  // The explicit Enter the party action joins this event inside the current Sports Center tab.
+  // Start the local Watch Party interface immediately. Chat/auth/network setup
+  // is supplemental and must never prevent the host from entering the room.
   if(!selected||!selectedTeam||joinedGameId===eventId(selected))return;
-  joinedGameId=eventId(selected);
+  const game=selected;
+  const gameId=eventId(game);
+  joinedGameId=gameId;
+  const enterButton=$('saEnterParty');
+  if(enterButton){enterButton.disabled=true;enterButton.textContent='ENTERING…';}
   $('saInviteFriends').disabled=false;
-  $('saEnterParty').disabled=true;
   $('saPartyTeamOptions').querySelectorAll('.sa-party-team-option').forEach(b=>{b.disabled=true;});
   setText('saPartyTeamHint',`You entered with ${selectedTeam.name}.`);
   $('saPartyTeamChooser').hidden=true;
   const livePanel=$('saLiveGamePanel');
   livePanel.hidden=false;
-  // Scroll to the newly revealed party scoreboard after the browser has laid it out.
   requestAnimationFrame(()=>livePanel.scrollIntoView({behavior:'smooth',block:'start'}));
+
   if(partyTimerInterval)clearInterval(partyTimerInterval);
-  partyStartedAt=null;setText('saPartyElapsed','00:00:00');setText('saPartyStartedLabel','Connecting to shared party clock…');
-  $('saLiveMembers').innerHTML='<span class="sa-party-members-empty">Connecting to party members…</span>';
-  setText('saPartyMemberCount','CONNECTING');$('saPartyTyping').textContent='';
-  renderScore(selected);
+  // A local clock guarantees the party visibly starts even if shared session
+  // storage or authentication is unavailable. The shared timestamp can replace it.
+  startPartyClock(new Date().toISOString());
+  $('saLiveMembers').innerHTML='<span class="sa-party-members-empty">You’re in the party. Connecting to other members…</span>';
+  setText('saPartyMemberCount','1 HERE');
+  $('saPartyTyping').textContent='';
+  renderScore(game);
   $('saLivePlays').innerHTML='<div class="sa-live-empty">Loading official play-by-play…</div>';
-  await setupChat(selected);await loadSummary();
+
+  // Keep the join action independent of Supabase and the ESPN summary endpoint.
+  // Both services continue in the background and report their own status.
+  try{void setupChat(game);}catch(chatError){
+   setText('saLiveChatPresence','CHAT UNAVAILABLE');
+   setText('saLiveChatIntro','You are in the Watch Party. Shared chat could not connect; the scoreboard and party clock remain available.');
+  }
+  try{void loadSummary();}catch(summaryError){
+   $('saLivePlays').innerHTML='<div class="sa-live-empty">The official play-by-play feed is temporarily unavailable. Your Watch Party is active.</div>';
+  }
   if(summaryTimer)clearInterval(summaryTimer);
-  summaryTimer=setInterval(()=>{if(selected&&joinedGameId===eventId(selected))loadSummary();},18000);
+  summaryTimer=setInterval(()=>{
+   if(selected&&joinedGameId===eventId(selected))void loadSummary();
+  },18000);
+  if(enterButton)enterButton.textContent='PARTY STARTED';
  }
  async function updateSelectedGame(){
   if(!selected)return;const latest=games.find(g=>eventId(g)===eventId(selected));if(latest){selected=latest;renderScore(latest);}
@@ -22483,7 +22507,7 @@ table { max-width: 100%; }
   return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':');
  }
  function startPartyClock(iso){
-  partyStartedAt=new Date(iso).getTime();if(!Number.isFinite(partyStartedAt))partyStartedAt=Date.now();
+  partyStartedAt=iso instanceof Date?iso.getTime():new Date(iso).getTime();if(!Number.isFinite(partyStartedAt))partyStartedAt=Date.now();
   if(partyTimerInterval)clearInterval(partyTimerInterval);
   const paint=()=>{setText('saPartyElapsed',formatElapsed(Date.now()-partyStartedAt));};
   setText('saPartyStartedLabel','Shared party session · same start time for everyone');
