@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>\n<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>\n<meta http-equiv="Pragma" content="no-cache"/>\n<meta http-equiv="Expires" content="0"/>
@@ -8162,7 +8161,7 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 #sportsArenaTab .sa-party-team-option{min-width:0;overflow:hidden}
 #sportsArenaTab .sa-party-team-option strong{overflow-wrap:anywhere}
 #sportsArenaTab .sa-party-team-footer{flex-wrap:wrap}
-#sportsArenaTab #saPartyJoinButton{max-width:100%;white-space:normal}
+
 #sportsArenaTab .sa-party-actions button{max-width:100%;white-space:normal}
 @media(max-width:760px){
  #sportsArenaTab .sa-live-lounge{margin:14px 0 20px;padding:14px;border-radius:15px}
@@ -8200,7 +8199,7 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
  #sportsArenaTab .sa-party-team-options{grid-template-columns:minmax(0,1fr)}
  #sportsArenaTab .sa-party-team-heading>span{display:block;margin-top:7px;white-space:normal}
  #sportsArenaTab .sa-party-team-footer{align-items:stretch}
- #sportsArenaTab #saPartyJoinButton{width:100%;min-height:44px}
+ 
  #sportsArenaTab .sa-party-actions{display:grid;grid-template-columns:minmax(0,1fr)}
  #sportsArenaTab .sa-party-actions button{width:100%;min-height:42px}
  #sportsArenaTab .sa-live-no-games,#sportsArenaTab .sa-live-setup-note{overflow-wrap:anywhere}
@@ -9410,7 +9409,7 @@ const urls={linkedin:'https://www.linkedin.com/',life360app:appUrl,patreon:'http
   <section class="sa-party-team-chooser" id="saPartyTeamChooser" hidden aria-label="Choose your party team">
     <div class="sa-party-team-heading"><div><small>BEFORE YOU ENTER</small><h6>Choose your side.</h6><p>Pick one of the teams playing in this game. Your selection becomes your party profile picture so everyone can see who you're backing.</p></div><span>YOUR TEAM · YOUR AVATAR</span></div>
     <div class="sa-party-team-options" id="saPartyTeamOptions"></div>
-    <div class="sa-party-team-footer"><span id="saPartyTeamHint">Select a team to continue.</span><button type="button" id="saPartyJoinButton" disabled>Enter the party</button></div>
+    <div class="sa-party-team-footer"><span id="saPartyTeamHint" aria-live="polite">Select a team to continue.</span></div>
   </section>
   <div class="sa-live-game" id="saLiveGamePanel" hidden>
     <div class="sa-live-scoreboard">
@@ -12477,7 +12476,7 @@ Object.assign(window,{
   const openInvite=()=>{
    const party=partyState();
    if(!party?.joined||!party.link){
-    setText('saLiveSourceNote','First choose a live game, select your team identity, then press Enter the party. Your invitation will be ready here.');
+    setText('saLiveSourceNote','First choose a live game and select your team identity. Your invitation will be ready here once you join.');
     $('saLiveLounge').scrollIntoView({behavior:'smooth',block:'start'});
     return;
    }
@@ -22234,16 +22233,23 @@ table { max-width: 100%; }
    else{const fallback=document.createElement('span');fallback.className='sa-team-fallback';fallback.textContent=team.abbreviation||team.name.slice(0,3).toUpperCase();button.appendChild(fallback);}
    const info=document.createElement('span'),name=document.createElement('strong'),side=document.createElement('small');
    name.textContent=team.name;side.textContent=`${team.side} · USE AS PARTY PROFILE`;info.append(name,side);button.appendChild(info);
-   button.addEventListener('click',()=>{
+   button.addEventListener('click',event=>{
+    // Team selection is the join action. Stop any outer navigation/click handler
+    // from treating this selection as a homepage or tab-navigation click.
+    event.preventDefault();
+    event.stopPropagation();
+    if(joinedGameId===eventId(selected))return;
     selectedTeam=team;
-    options.querySelectorAll('.sa-party-team-option').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    setText('saPartyTeamHint',`${team.name} selected as your party profile picture.`);
-    $('saPartyJoinButton').disabled=false;
+    options.querySelectorAll('.sa-party-team-option').forEach(b=>{
+     b.setAttribute('aria-pressed',String(b===button));
+     b.disabled=true;
+    });
+    setText('saPartyTeamHint',`Joining with ${team.name}…`);
+    void enterSelectedParty();
    });
    options.appendChild(button);
   });
   setText('saPartyTeamHint','Select one of the two teams to continue.');
-  $('saPartyJoinButton').disabled=true;
   $('saPartyTeamChooser').hidden=false;
   $('saLiveGamePanel').hidden=true;
  }
@@ -22256,10 +22262,9 @@ table { max-width: 100%; }
   $('saLiveGamePanel').hidden=true;
   renderTeamChoices(game);
  }
- async function enterSelectedParty(event){
-  // This is an in-page state transition, never a form submission or homepage navigation.
-  if(event){event.preventDefault();event.stopPropagation();}
-  if(!selected||!selectedTeam)return;
+ async function enterSelectedParty(){
+  // Selecting a team immediately joins this event inside the current Sports Center tab.
+  if(!selected||!selectedTeam||joinedGameId===eventId(selected))return;
   joinedGameId=eventId(selected);
   $('saInviteFriends').disabled=false;
   $('saPartyTeamChooser').hidden=true;
@@ -22428,9 +22433,6 @@ table { max-width: 100%; }
   }
  }
  $('saLiveGameSelect').addEventListener('change',e=>{if(e.target.value)chooseGame(e.target.value);});
- const partyJoinButton=$('saPartyJoinButton');
- partyJoinButton.type='button';
- partyJoinButton.addEventListener('click',enterSelectedParty);
  $('saLiveRefresh').addEventListener('click',loadGames);
  $('saLiveChatForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!chatUser||!selected)return;const input=$('saLiveChatInput'),message=input.value.trim(),displayName=$('saLiveChatName').value.trim().slice(0,40)||'Member';if(!message)return;
@@ -23079,8 +23081,8 @@ html body #musicDock button.music-load:focus-visible{
 #sportsArenaTab .sa-party-team-option small{display:block;margin-top:3px;color:#8ba9ba;font-size:.56rem;letter-spacing:.08em}
 #sportsArenaTab .sa-party-team-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}
 #sportsArenaTab #saPartyTeamHint{color:#8eaebe;font-size:.63rem}
-#sportsArenaTab #saPartyJoinButton{min-height:42px;padding:0 17px;border:1px solid rgba(112,232,255,.6);border-radius:9px;background:linear-gradient(135deg,#087d9d,#145ca5);color:#fff;font-size:.72rem;font-weight:900;cursor:pointer;box-shadow:0 0 14px rgba(35,180,224,.13)}
-#sportsArenaTab #saPartyJoinButton:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+
+
 #sportsArenaTab .sa-party-avatar img{width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box;border-radius:50%}
 @media(max-width:600px){
  #sportsArenaTab .sa-party-team-heading{display:block}
@@ -23090,7 +23092,6 @@ html body #musicDock button.music-load:focus-visible{
  #sportsArenaTab .sa-party-team-option img,#sportsArenaTab .sa-party-team-option .sa-team-fallback{width:34px;height:34px;flex-basis:34px}
  #sportsArenaTab .sa-party-team-option strong{font-size:.68rem}
  #sportsArenaTab .sa-party-team-footer{align-items:stretch;flex-direction:column}
- #sportsArenaTab #saPartyJoinButton{width:100%}
 }
 
 /* Keep the watch-party lounge out of the layout until Game time is selected. */
