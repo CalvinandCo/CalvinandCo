@@ -10684,7 +10684,14 @@ function switchMainTab(tab){
  $("shoppingTab").classList.toggle("hidden",tab!=="shopping");
  $("sportsArenaTab").classList.toggle("hidden",tab!=="sportsArena");
  $("bettingTableTab").classList.toggle("hidden",tab!=="bettingTable");
- if(tab==="sportsArena"&&window.initSportsArena)window.initSportsArena();
+ if(tab==="sportsArena"){
+  if(window.initSportsArena)window.initSportsArena();
+  if(window.initSportsArenaLiveData)window.initSportsArenaLiveData();
+  // Only fetch Watch Party games for an invitation deep link or when the
+  // visitor opens the Live Watch Party Lounge.
+  if(new URLSearchParams(window.location.search).has("watchParty")&&window.initSportsWatchPartyLiveData)
+   window.initSportsWatchPartyLiveData();
+ }
  $("marketsTab").classList.toggle("hidden",tab!=="markets");
  $("executiveTab").classList.toggle("hidden",tab!=="executive");
  $("aiAssistantTab").classList.toggle("hidden",!ai);
@@ -11018,16 +11025,19 @@ function switchMainTab(tab){
   let tab="landing",savedY=null;
   try{
    if(typeof calvinGetRememberedTab==="function")tab=calvinGetRememberedTab();
+   // A shared Watch Party URL is an explicit deep link into Sports Center.
+   if(new URLSearchParams(window.location.search).has("watchParty"))tab="sportsArena";
    const raw=sessionStorage.getItem(SCROLL_KEY);
    if(raw!==null){const n=Number(raw);if(Number.isFinite(n)&&n>=0)savedY=n;sessionStorage.removeItem(SCROLL_KEY);}
   }catch(_){}
   if(typeof switchMainTab==="function")switchMainTab(tab);
-  const restoreScroll=()=>{
-   const y=savedY===null?0:savedY;
-   window.scrollTo({top:y,left:0,behavior:"instant"});
-  };
-  restoreScroll();
-  requestAnimationFrame(()=>requestAnimationFrame(restoreScroll));
+  // Do not force y=0 when no saved position exists. switchMainTab already
+  // scrolls a selected non-home section into view; overriding it caused jumps.
+  if(savedY!==null){
+   const restoreScroll=()=>window.scrollTo({top:savedY,left:0,behavior:"instant"});
+   restoreScroll();
+   requestAnimationFrame(()=>requestAnimationFrame(restoreScroll));
+  }
  }
  function saveRefreshPosition(){
   try{
@@ -12461,6 +12471,7 @@ Object.assign(window,{
   const hostParty=()=>{
    const lounge=$('saLiveLounge');
    if(!lounge)return;
+   if(window.initSportsWatchPartyLiveData)window.initSportsWatchPartyLiveData();
    // Reveal the single lounge instance only after the visitor chooses Game time.
    lounge.hidden=false;
    const party=partyState();
@@ -13133,18 +13144,24 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
   // Request each league independently for both Phoenix calendar dates. ESPN's
   // single-day endpoint does not reliably include the prior day's completed events.
   const requests=leagues.flatMap(l=>dateKeys.map(day=>({league:l,day})));
-  const results=await Promise.allSettled(requests.map(async ({league:l,day})=>{
+  const fetchLeagueDay=async({league:l,day})=>{
    const url=`https://site.api.espn.com/apis/site/v2/sports/${l.sport}/${l.league}/scoreboard?dates=${day}`;
-   const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(`${l.label} ${day}: ${r.status}`);
-   const j=await r.json();
-   const events=l.sport==='tennis'
-    ?tennisMatches(j,l,day)
-    :(j.events||[]).map(e=>({...e,_leagueName:l.name,_category:l.category,_icon:l.icon}));
-   return events.map(e=>({...e,_gameDate:day,_isYesterday:day===yesterday}))
-    // Yesterday's feed is included specifically for completed results, not stale
-    // postponed/upcoming fixtures.
-    .filter(e=>day===today||statusOf(e)==='post');
-  }));
+   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
+   try{
+    const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw new Error(`${l.label} ${day}: ${r.status}`);
+    const j=await r.json();
+    const events=l.sport==='tennis'
+     ?tennisMatches(j,l,day)
+     :(j.events||[]).map(e=>({...e,_leagueName:l.name,_category:l.category,_icon:l.icon}));
+    return events.map(e=>({...e,_gameDate:day,_isYesterday:day===yesterday}))
+     .filter(e=>day===today||statusOf(e)==='post');
+   }finally{clearTimeout(timeout);}
+  };
+  // Four concurrent requests at a time is more reliable on mobile networks.
+  const results=[];
+  for(let i=0;i<requests.length;i+=4){
+   results.push(...await Promise.allSettled(requests.slice(i,i+4).map(fetchLeagueDay)));
+  }
   const combined=results.flatMap(r=>r.status==='fulfilled'?r.value:[]);
   const seen=new Set();
   allGames=combined.filter(g=>{const key=String(g.id||g.uid||[g._leagueName,g.date,g.name,g.shortName].join('|'));if(seen.has(key))return false;seen.add(key);return true;})
@@ -13459,7 +13476,16 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  $('ccLsNotificationHistory')?.addEventListener('click',e=>{const b=e.target.closest('[data-open-notification]');if(b)openNotificationDetail(b.dataset.openNotification);});$('ccLsNotificationDetail')?.addEventListener('click',e=>{if(e.target.closest('[data-detail-close]'))closeNotificationDetail();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNotificationDetail();});
  $('ccLsContent').addEventListener('click',e=>{const b=e.target.closest('[data-favorite]');if(!b)return;e.preventDefault();e.stopPropagation();toggleFavorite(b.dataset.favorite,b.dataset.favoriteType);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!alertDialog.hidden){alertDialog.hidden=true;document.body.style.overflow='';}});
- renderAlertOptions();renderNotificationHistory();updateAlertPermission();const deepId=new URLSearchParams(location.search).get('ccNotification');if(deepId){const show=()=>{const overlay=$('ccLsAlertDialog');if(overlay)overlay.hidden=false;openNotificationDetail(deepId);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});else show();}$('ccLsDate').textContent=dateLabel()+' · Phoenix, Arizona';refresh();setInterval(()=>{if(document.visibilityState==='visible')refresh();},60000);
+ renderAlertOptions();renderNotificationHistory();updateAlertPermission();const deepId=new URLSearchParams(location.search).get('ccNotification');if(deepId){const show=()=>{const overlay=$('ccLsAlertDialog');if(overlay)overlay.hidden=false;openNotificationDetail(deepId);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});else show();}$('ccLsDate').textContent=dateLabel()+' · Phoenix, Arizona';
+ let ccScoreboardStarted=false;
+ window.initSportsArenaLiveData=function(){
+  if(ccScoreboardStarted)return;
+  ccScoreboardStarted=true;refresh();
+  setInterval(()=>{
+   const sports=document.getElementById('sportsArenaTab');
+   if(document.visibilityState==='visible'&&sports&&!sports.classList.contains('hidden'))refresh();
+  },60000);
+ };
 })();
 </script><style id="cc-paper-college-rule-and-whiteboard-fix">
 /* Real college-ruled paper: horizontal blue rules, red left margin, no graph-paper grid. */
@@ -22066,11 +22092,16 @@ table { max-width: 100%; }
   if(gameBusy)return;gameBusy=true;$('saLiveRefresh').disabled=true;$('saLiveRefresh').textContent='Refreshing…';setConnection('SCANNING LIVE FEEDS');
   try{
    const day=dateKey();
-   const results=await Promise.allSettled(leagues.map(async l=>{
+   const fetchLiveLeague=async l=>{
     const url=`https://site.api.espn.com/apis/site/v2/sports/${l.sport}/${l.league}/scoreboard?dates=${day}`;
-    const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(`${l.name}: ${r.status}`);
-    const j=await r.json();return (j.events||[]).filter(e=>stateOf(e)==='in').map(e=>({...e,_sport:l.sport,_league:l.league,_leagueName:l.name,_icon:l.icon}));
-   }));
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+     const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw new Error(`${l.name}: ${r.status}`);
+     const j=await r.json();return (j.events||[]).filter(e=>stateOf(e)==='in').map(e=>({...e,_sport:l.sport,_league:l.league,_leagueName:l.name,_icon:l.icon}));
+    }finally{clearTimeout(timeout);}
+   };
+   const results=[];
+   for(let i=0;i<leagues.length;i+=4){results.push(...await Promise.allSettled(leagues.slice(i,i+4).map(fetchLiveLeague)));}
    const successfulFeeds=results.filter(r=>r.status==='fulfilled').length;if(!successfulFeeds)throw new Error('All live-event feeds were unavailable.');games=results.flatMap(r=>r.status==='fulfilled'?r.value:[]);
    games.sort((a,b)=>new Date(a.date||0)-new Date(b.date||0));
    const select=$('saLiveGameSelect'),previous=select.value;
@@ -22386,9 +22417,16 @@ table { max-width: 100%; }
   catch(err){setText('saLiveChatIntro','Message could not be sent. Check your connection and the Supabase table policies.');}
   finally{$('saLiveChatSend').disabled=false;input.focus();}
  });
- loadGames();
- refreshTimer=setInterval(loadGames,60000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&selected&&joinedGameId===eventId(selected))updateSelectedGame();});
+  let watchPartyDataStarted=false;
+  window.initSportsWatchPartyLiveData=function(){
+   if(watchPartyDataStarted)return;
+   watchPartyDataStarted=true;loadGames();
+   refreshTimer=setInterval(()=>{
+    const sports=document.getElementById('sportsArenaTab');
+    if(document.visibilityState==='visible'&&sports&&!sports.classList.contains('hidden'))loadGames();
+   },60000);
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&selected&&joinedGameId===eventId(selected))updateSelectedGame();});
 })();
 </script>
 
