@@ -11452,6 +11452,9 @@ Object.assign(window,{
  };
 
  const redirectMemberHome=()=>{
+  // Never interrupt a Watch Party invitation or an active party by routing
+  // the member to Central when a secondary Supabase client refreshes auth.
+  if(window.__calvinWatchPartyJoining || new URLSearchParams(window.location.search).has('watchParty'))return;
   // Route authenticated members to the Central landing page without a full reload.
   if(typeof window.switchMainTab==='function')window.switchMainTab('landing');
   else { try { window.location.hash=''; } catch(_) {} }
@@ -22185,6 +22188,9 @@ table { max-width: 100%; }
  }
  async function enterSelectedParty(){
   if(!selected||!selectedTeam)return;
+  // Keep the member on the Sports Center while the Watch Party connects.
+  // Auth refresh events from the chat client must not send the user home.
+  window.__calvinWatchPartyJoining=true;
   joinedGameId=eventId(selected);
   $('saInviteFriends').disabled=false;
   $('saPartyTeamChooser').hidden=true;
