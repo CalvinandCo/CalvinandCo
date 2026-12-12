@@ -8308,7 +8308,7 @@ body>section[id*="Tab"],body>main[id*="Tab"],body>div[id*="Tab"]{
 <article class="tc-vehicle-card" data-tc-vehicle-name="Audi" data-tc-vehicle-url="https://www.audiusa.com/"><img loading="lazy" alt="Audi website icon" src="https://www.google.com/s2/favicons?domain=audiusa.com&amp;sz=128"><button class="tc-vehicle-app" type="button" data-tc-app-name="Audi">Open Audi</button><button class="tc-vehicle-site" type="button" data-tc-site-name="Audi" data-tc-site-url="https://www.audiusa.com/">OPEN AUDI'S OFFICIAL SITE</button></article>
 <article class="tc-vehicle-card" data-tc-vehicle-name="BMW" data-tc-vehicle-url="https://www.bmwusa.com/my-bmw.html"><img loading="lazy" alt="BMW website icon" src="https://www.google.com/s2/favicons?domain=bmwusa.com&amp;sz=128"><button class="tc-vehicle-app" type="button" data-tc-app-name="BMW">Open BMW</button><button class="tc-vehicle-site" type="button" data-tc-site-name="BMW" data-tc-site-url="https://www.bmwusa.com/my-bmw.html">OPEN BMW'S OFFICIAL SITE</button></article>
 <article class="tc-vehicle-card" data-tc-vehicle-name="Cadillac" data-tc-vehicle-url="https://www.cadillac.com/ownercenter"><img loading="lazy" alt="Cadillac website icon" src="https://www.google.com/s2/favicons?domain=cadillac.com&amp;sz=128"><button class="tc-vehicle-app" type="button" data-tc-app-name="Cadillac">Open Cadillac</button><button class="tc-vehicle-site" type="button" data-tc-site-name="Cadillac" data-tc-site-url="https://www.cadillac.com/ownercenter">OPEN CADILLAC'S OFFICIAL SITE</button></article>
-<article class="tc-vehicle-card" data-tc-vehicle-name="Chevrolet" data-tc-vehicle-url="https://www.chevrolet.com/ownercenter"><img loading="lazy" alt="Chevrolet website icon" src="https://www.google.com/s2/favicons?domain=chevrolet.com&amp;sz=128"><button class="tc-vehicle-app" type="button" data-tc-app-name="Chevrolet">Open Chevrolet</button><button class="tc-vehicle-site" type="button" data-tc-site-name="Chevrolet" data-tc-site-url="https://www.chevrolet.com/ownercenter">OPEN CHEVROLET'S OFFICIAL SITE</button></article>
+<article class="tc-vehicle-card" data-tc-vehicle-name="Chevrolet" data-tc-vehicle-url="https://www.chevrolet.com/ownercenter"><img loading="lazy" alt="Chevrolet website icon" src="https://www.google.com/s2/favicons?domain=chevrolet.com&amp;sz=128"><button class="tc-vehicle-app" type="button" data-tc-app-name="Chevrolet">Open Chevrolet</button><button class="tc-vehicle-site" type="button" data-tc-site-name="Chevrolet" data-tc-site-url="https://www.chevrolet.com/">OPEN CHEVROLET'S OFFICIAL SITE</button></article>
 <article class="tc-vehicle-card" data-tc-vehicle-name="Corvette" data-tc-vehicle-url="https://www.chevrolet.com/ownercenter"><img loading="lazy" alt="Corvette website icon" src="https://www.google.com/s2/favicons?domain=chevrolet.com&amp;sz=128"><button class="tc-vehicle-app" type="button" data-tc-app-name="Corvette">Open Corvette</button><button class="tc-vehicle-site" type="button" data-tc-site-name="Corvette" data-tc-site-url="https://www.chevrolet.com/ownercenter">OPEN CORVETTE'S OFFICIAL SITE</button></article>
 <article class="tc-vehicle-card" data-tc-vehicle-name="Ferrari" data-tc-vehicle-url="https://www.ferrari.com/en-EN/myferrari"><img loading="lazy" alt="Ferrari website icon" src="https://www.google.com/s2/favicons?domain=ferrari.com&amp;sz=128"><button class="tc-vehicle-app" type="button" data-tc-app-name="Ferrari">Open Ferrari</button><button class="tc-vehicle-site" type="button" data-tc-site-name="Ferrari" data-tc-site-url="https://www.ferrari.com/en-EN/myferrari">OPEN FERRARI'S OFFICIAL SITE</button></article>
 <article class="tc-vehicle-card" data-tc-vehicle-name="Ford" data-tc-vehicle-url="https://www.ford.com/support/"><img loading="lazy" alt="Ford website icon" src="https://www.google.com/s2/favicons?domain=ford.com&amp;sz=128"><button class="tc-vehicle-app" type="button" data-tc-app-name="Ford">Open Ford</button><button class="tc-vehicle-site" type="button" data-tc-site-name="Ford" data-tc-site-url="https://www.ford.com/support/">OPEN FORD'S OFFICIAL SITE</button></article>
@@ -8982,6 +8982,17 @@ if(provider==='camera'||provider==='photos'){
  if(w){try{w.focus()}catch(e){}return true;}
  const note=document.getElementById('ccSocialPopupStatus');if(note)note.textContent='Your browser blocked this pop-out. Allow pop-ups for this site, then click once again.';
  return false;
+}
+/* Ring destinations are device-aware: mobile opens the official App Store listings; desktop opens the companies' official websites in the existing pop-out window. */
+if(provider==='ring'||provider==='ringneighbors'){
+ const isMobileDevice=/Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(navigator.userAgent)||((navigator.platform==='MacIntel'||navigator.platform==='MacPPC')&&navigator.maxTouchPoints>1);
+ if(isMobileDevice){
+  const appStoreUrl=provider==='ring'
+   ?'https://apps.apple.com/us/app/ring-always-home/id926252661'
+   :'https://apps.apple.com/us/app/neighbors-by-ring/id1218902777';
+  window.location.assign(appStoreUrl);
+  return true;
+ }
 }
 const appUrl='https://apps.apple.com/us/app/life360-family-safety-gps/id384830320';
 const urls={linkedin:'https://www.linkedin.com/',life360app:appUrl,patreon:'https://apps.apple.com/us/app/patreon/id1044456188',zoom:'https://zoom.us/signin',discord:'https://discord.com/app',slack:'https://slack.com/signin',tiktokpro:'https://www.tiktok.com/tiktokstudio',offerup:'https://offerup.com/',marketplace:'https://www.facebook.com/marketplace/',teams:'https://teams.microsoft.com/',facebook:'https://www.facebook.com/',instagram:'https://www.instagram.com/',x:'https://x.com/',whatsapp:'https://web.whatsapp.com/',tiktok:'https://www.tiktok.com/',youtube:'https://www.youtube.com/',reddit:'https://www.reddit.com/',ring:'https://ring.com/',ringneighbors:'https://neighbors.ring.com/'};const url=urls[provider];if(!url)return false;const w=Math.min(1320,Math.max(360,window.screen.availWidth-80)),h=Math.min(920,Math.max(600,window.screen.availHeight-100)),left=Math.max(0,Math.round((window.screen.availWidth-w)/2)),top=Math.max(0,Math.round((window.screen.availHeight-h)/2));const popup=window.open(url,'CalvinSocialPopup','popup=yes,width='+w+',height='+h+',left='+left+',top='+top+',resizable=yes,scrollbars=yes,toolbar=yes,menubar=yes,location=yes,status=yes');if(popup){try{popup.focus()}catch(e){}return true;}const note=document.getElementById('ccSocialPopupStatus');if(note)note.textContent='Your browser blocked this pop-out. Allow pop-ups for this site, then click once again.';return false;}};
@@ -21957,15 +21968,40 @@ table { max-width: 100%; }
   const c=competitorsOf(game),away=c.find(x=>x.homeAway==='away')||c[1]||{},home=c.find(x=>x.homeAway==='home')||c[0]||{};
   renderTeam('saLiveAwayTeam',away,'AWAY');renderTeam('saLiveHomeTeam',home,'HOME');
   setText('saLiveAwayScore',away.score??'0');setText('saLiveHomeScore',home.score??'0');
-  setText('saLiveLeague',game._leagueName.toUpperCase());
+  setText('saLiveLeague',(game._leagueName||'LIVE EVENT').toUpperCase());
   const status=game.status?.type?.shortDetail||game.status?.type?.detail||game.status?.type?.description||'LIVE';
   setText('saLiveStatus',status.toUpperCase());
-  setText('saLiveClock',game.status?.displayClock?`${game.status.displayClock} · ${game.status?.period?`PERIOD ${game.status.period}`:''}`:status);
+
+  const sport=String(game._sport||'').toLowerCase();
+  const periodWord=sport==='basketball'||sport==='football'?'Quarter':
+    sport==='hockey'?'Period':sport==='baseball'?'Inning':
+    sport==='soccer'?'Half':sport==='tennis'?'Set':'Period';
+  const ordinal=n=>{
+   const v=Number(n)||1,mod100=v%100,suffix=mod100>=11&&mod100<=13?'th':
+    v%10===1?'st':v%10===2?'nd':v%10===3?'rd':'th';
+   return `${v}${suffix}`;
+  };
+  const currentPeriod=game.status?.period??game.competitions?.[0]?.status?.period;
+  let clockText=status;
+  if(game.status?.displayClock){
+   const periodText=currentPeriod?`${ordinal(currentPeriod)} ${periodWord}`:'';
+   const clockPrefix=(sport==='basketball'||sport==='football'||sport==='hockey')?' remaining':'';
+   clockText=[`${game.status.displayClock}${clockPrefix}`,periodText].filter(Boolean).join(' · ');
+  }else if(currentPeriod){
+   clockText=`${ordinal(currentPeriod)} ${periodWord}`;
+  }
+  setText('saLiveClock',clockText);
+
   const periods=[];
-  [away,home].forEach((team,index)=>{});
   const linesA=away.linescores||[],linesH=home.linescores||[];
   const max=Math.max(linesA.length,linesH.length);
-  for(let i=0;i<max;i++){const a=linesA[i]?.displayValue??linesA[i]?.value??'—',h=linesH[i]?.displayValue??linesH[i]?.value??'—';periods.push(`<span>${escapeHtml(linesA[i]?.period||i+1)}: ${escapeHtml(a)} – ${escapeHtml(h)}</span>`);}
+  for(let i=0;i<max;i++){
+   const a=linesA[i]?.displayValue??linesA[i]?.value??'—';
+   const h=linesH[i]?.displayValue??linesH[i]?.value??'—';
+   const rawPeriod=linesA[i]?.period??linesH[i]?.period??i+1;
+   const label=`${ordinal(rawPeriod)} ${periodWord}`;
+   periods.push(`<span><b>${escapeHtml(label)}</b><strong>${escapeHtml(a)} – ${escapeHtml(h)}</strong></span>`);
+  }
   $('saLivePeriods').innerHTML=periods.join('');
   setText('saLiveVenue',game.competitions?.[0]?.venue?.fullName||'Official game data');
   setText('saLiveUpdated','Score updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'}));
@@ -22861,4 +22897,110 @@ html body #musicDock button.music-load:focus-visible{
 
 /* Keep the watch-party lounge out of the layout until Game time is selected. */
 #sportsArenaTab #saLiveLounge[hidden]{display:none!important}
+
+
+/* Fan-friendly live scoreboard: explicit period names and readable, horizontal scores. */
+#sportsArenaTab .sa-live-score-main{
+  grid-template-columns:minmax(0,1fr) minmax(150px,.9fr) minmax(0,1fr);
+}
+#sportsArenaTab .sa-live-scoreline{
+  flex-wrap:nowrap;
+  white-space:nowrap;
+  gap:clamp(7px,1.2vw,14px);
+}
+#sportsArenaTab .sa-live-scoreline strong{
+  display:block;
+  flex:0 0 auto;
+  min-width:1.35ch;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+#sportsArenaTab .sa-live-periods{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  max-width:760px;
+  margin:0 auto 14px;
+}
+#sportsArenaTab .sa-live-periods span{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-width:0;
+  padding:9px 12px;
+  border:1px solid rgba(111,196,222,.2);
+  border-radius:7px;
+  background:rgba(255,255,255,.035);
+  color:#c8dbe5;
+  font-size:.76rem;
+  line-height:1.3;
+  font-variant-numeric:tabular-nums;
+}
+#sportsArenaTab .sa-live-periods span b{
+  color:#9db8c7;
+  font-size:.72rem;
+  font-weight:700;
+  text-align:left;
+}
+#sportsArenaTab .sa-live-periods span strong{
+  flex:0 0 auto;
+  color:#f5fbff;
+  font-size:.88rem;
+  font-weight:800;
+  white-space:nowrap;
+}
+#sportsArenaTab #saLiveClock{
+  font-size:clamp(.68rem,1vw,.82rem);
+  line-height:1.4;
+  white-space:normal;
+}
+@media(max-width:760px){
+  #sportsArenaTab .sa-live-scoreboard{padding:14px 12px}
+  #sportsArenaTab .sa-live-score-main{
+    grid-template-columns:minmax(0,1fr) minmax(116px,auto) minmax(0,1fr);
+    gap:5px;
+    padding:16px 0;
+  }
+  #sportsArenaTab .sa-live-scoreline{
+    flex-wrap:nowrap;
+    white-space:nowrap;
+    gap:7px;
+  }
+  #sportsArenaTab .sa-live-scoreline strong{
+    font-size:clamp(2rem,8.5vw,2.55rem);
+    line-height:1;
+    min-width:1.35ch;
+    white-space:nowrap;
+  }
+  #sportsArenaTab .sa-live-scoreline span{font-size:1.05rem;flex:0 0 auto}
+  #sportsArenaTab #saLiveClock{
+    font-size:clamp(.64rem,2.6vw,.76rem);
+    line-height:1.4;
+    overflow-wrap:normal;
+  }
+  #sportsArenaTab .sa-live-periods{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+  }
+  #sportsArenaTab .sa-live-periods span{
+    padding:8px 9px;
+    gap:7px;
+    font-size:.7rem;
+  }
+  #sportsArenaTab .sa-live-periods span b{font-size:.66rem}
+  #sportsArenaTab .sa-live-periods span strong{font-size:.8rem}
+}
+@media(max-width:380px){
+  #sportsArenaTab .sa-live-score-main{
+    grid-template-columns:minmax(0,1fr) minmax(108px,auto) minmax(0,1fr);
+    gap:3px;
+  }
+  #sportsArenaTab .sa-live-scoreline{gap:5px}
+  #sportsArenaTab .sa-live-scoreline strong{font-size:clamp(1.85rem,8vw,2.15rem)}
+  #sportsArenaTab .sa-live-team strong{font-size:.62rem}
+  #sportsArenaTab .sa-live-periods span{padding:7px 7px;gap:5px}
+  #sportsArenaTab .sa-live-periods span b{font-size:.61rem}
+  #sportsArenaTab .sa-live-periods span strong{font-size:.76rem}
+}
 </style>
