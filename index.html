@@ -9381,7 +9381,14 @@ const MODES=[
 ["diagnose","🛠️","What's Wrong With This PC?","Read a troubleshooting prompt and identify the right answer."],
 ["wheel","🎡","Random Category Wheel","Spin into a category, then answer a random question."]
 ];
-let progress=JSON.parse(localStorage.getItem("aPlusArcadeProgress")||'{"correct":0,"attempts":0,"missed":[],"seen":[]}');
+let progress;
+try{
+ progress=JSON.parse(localStorage.getItem("aPlusArcadeProgress")||'{"correct":0,"attempts":0,"missed":[],"seen":[]}');
+ if(!progress||typeof progress!=="object"||Array.isArray(progress))throw new Error("Invalid saved Arcade progress");
+}catch(_){
+ progress={"correct":0,"attempts":0,"missed":[],"seen":[]};
+ try{localStorage.removeItem("aPlusArcadeProgress");}catch(__){}
+}
 progress.modeStats=progress.modeStats||{};
 let mode="",queue=[],idx=0,score=0,misses=0,timer=null,timeLeft=90,round=[],selected=null,flipped=false,matchCards=[],firstPick=null,matched=0;
 const $=id=>document.getElementById(id);const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -9455,8 +9462,8 @@ function musicEmbedFromLink(raw){
  // iHeartRadio/Pandora. Only the extracted src is parsed below; pasted HTML
  // is never injected into the page.
  let candidate=String(raw||"").trim();
- if(/<iframe\\b/i.test(candidate)){
-  const srcMatch=candidate.match(/\\bsrc\\s*=\\s*([\\"'])(.*?)\\1/i);
+ if(/<iframe\b/i.test(candidate)){
+  const srcMatch=candidate.match(/\bsrc\s*=\s*([\"'])(.*?)\1/i);
   if(!srcMatch)return null;
   candidate=srcMatch[2]
    .replace(/&amp;/gi,"&")
@@ -10458,6 +10465,15 @@ function switchMainTab(tab){
 })();
 $("certOverlay").addEventListener("click",e=>{if(e.target.id==="certOverlay")closeCertificate()});
 renderBadges();
+
+// Explicitly expose Soundscape controls for the visible inline button handlers.
+Object.assign(window,{
+ openMusicWebsite,
+ chooseMusicLink,
+ loadMusicLink,
+ clearMusicPlayer,
+ musicEmbedFromLink
+});
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 
 /* CALVIN & CO. WEATHER — browser geolocation or manual city search; Open-Meteo requires no API key. */
