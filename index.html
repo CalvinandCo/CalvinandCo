@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>\n<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>\n<meta http-equiv="Pragma" content="no-cache"/>\n<meta http-equiv="Expires" content="0"/>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
 <style id="cc-ai-prepaint-guard">
 /* Never paint the legacy AI launcher before its final dock is ready. */
 .cc-ai-float.cc-ai-pending{
@@ -9151,9 +9154,74 @@ const urls={linkedin:'https://www.linkedin.com/',life360app:appUrl,patreon:'http
  function stopTracks(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}preview.pause();preview.srcObject=null;}
  function release(){if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch(e){}}stopTracks();recording=false;capture.classList.remove('cc-recording');}
  function closeModal(){modal.classList.remove('cc-open');release();}
- function waitForVideo(){return new Promise((resolve,reject)=>{if(preview.readyState>=2&&preview.videoWidth>0){resolve();return;}const timer=setTimeout(()=>{cleanup();reject(new Error('Camera connected but no live picture arrived. Try switching cameras.'));},12000);function done(){if(preview.videoWidth>0){cleanup();resolve();}}function cleanup(){clearTimeout(timer);preview.removeEventListener('loadeddata',done);preview.removeEventListener('canplay',done);preview.removeEventListener('playing',done);}preview.addEventListener('loadeddata',done);preview.addEventListener('canplay',done);preview.addEventListener('playing',done);});}
- async function listCameras(){try{const devices=await navigator.mediaDevices.enumerateDevices(),cameras=devices.filter(d=>d.kind==='videoinput'),selected=deviceSelect.value;deviceSelect.innerHTML='<option value="">Default webcam</option>';cameras.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Camera '+(i+1));deviceSelect.appendChild(o);});if(selected&&cameras.some(d=>d.deviceId===selected))deviceSelect.value=selected;}catch(e){}}
- async function startCamera(deviceId){stopTracks();setStatus('Connecting to camera…');try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Camera access requires HTTPS and a supported browser.');let video=deviceId?{deviceId:{exact:deviceId},width:{ideal:1280},height:{ideal:720}}:{facingMode:{ideal:lastFacing},width:{ideal:1280},height:{ideal:720}};try{stream=await navigator.mediaDevices.getUserMedia({video,audio:true});}catch(audioErr){stream=await navigator.mediaDevices.getUserMedia({video,audio:false});}const track=stream.getVideoTracks()[0];if(!track)throw new Error('No camera video feed was found.');preview.srcObject=stream;await preview.play();await waitForVideo();setStatus('');await listCameras();const settings=track.getSettings?track.getSettings():{};if(settings.deviceId)deviceSelect.value=settings.deviceId;}catch(err){stopTracks();setStatus(err&&err.name==='NotAllowedError'?'Allow camera access for this website in your browser settings.':err&&err.name==='NotFoundError'?'No camera was detected.':err&&err.name==='NotReadableError'?'The camera may be in use by another app. Close that app and retry.':err&&err.message?err.message:'The camera could not start. Check HTTPS and browser permissions.');}}
+ function waitForVideo(){
+  return new Promise((resolve,reject)=>{
+   if(preview.readyState>=2&&preview.videoWidth>0){resolve();return;}
+   let settled=false;
+   const cleanup=()=>{clearTimeout(timer);['loadedmetadata','loadeddata','canplay','playing'].forEach(name=>preview.removeEventListener(name,done));};
+   const done=()=>{if(preview.videoWidth>0&&!settled){settled=true;cleanup();resolve();}};
+   const timer=setTimeout(()=>{if(!settled){settled=true;cleanup();reject(new Error('The webcam opened but did not provide a picture. Check the webcam privacy switch or choose another camera.'));}},15000);
+   ['loadedmetadata','loadeddata','canplay','playing'].forEach(name=>preview.addEventListener(name,done));
+   done();
+  });
+ }
+ async function listCameras(){
+  try{
+   const devices=await navigator.mediaDevices.enumerateDevices();
+   const cameras=devices.filter(d=>d.kind==='videoinput');
+   const selected=deviceSelect.value;
+   deviceSelect.innerHTML='';
+   const fallback=document.createElement('option');
+   fallback.value='';fallback.textContent=cameras.length?'Default webcam':'No camera devices found';
+   deviceSelect.appendChild(fallback);
+   cameras.forEach((d,i)=>{
+    const o=document.createElement('option');
+    o.value=d.deviceId;o.textContent=d.label||('Camera '+(i+1));
+    deviceSelect.appendChild(o);
+   });
+   if(selected&&cameras.some(d=>d.deviceId===selected))deviceSelect.value=selected;
+   return cameras;
+  }catch(error){setStatus('Could not list cameras. Check browser camera permissions.');return [];}
+ }
+ async function startCamera(deviceId){
+  stopTracks();setStatus('Requesting webcam access…');
+  try{
+   if(!window.isSecureContext)throw new Error('Camera access requires this page to be opened over HTTPS.');
+   if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function')throw new Error('This browser does not provide camera access. Use an updated Chrome, Edge, or Safari browser over HTTPS.');
+   const base={width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30}};
+   const requests=[];
+   if(deviceId)requests.push({...base,deviceId:{exact:deviceId}});
+   if(!deviceId){
+    if(desktop())requests.push({...base});
+    else requests.push({...base,facingMode:{ideal:lastFacing}});
+    requests.push({video:true});
+   }
+   let lastError=null;
+   for(const video of requests){
+    try{stream=await navigator.mediaDevices.getUserMedia({video,audio:false});break;}
+    catch(error){lastError=error;}
+   }
+   if(!stream&&lastError)throw lastError;
+   const track=stream?.getVideoTracks?.()[0];
+   if(!track)throw new Error('The browser did not return a webcam video track.');
+   preview.muted=true;preview.autoplay=true;preview.playsInline=true;
+   preview.srcObject=stream;await preview.play();await waitForVideo();
+   const settings=track.getSettings?track.getSettings():{};
+   await listCameras();
+   if(settings.deviceId)deviceSelect.value=settings.deviceId;
+   setStatus('');
+   track.onended=()=>setStatus('The webcam disconnected. Reconnect it or choose another camera.');
+  }catch(err){
+   stopTracks();
+   const name=err?.name||'';
+   let message=err?.message||'The camera could not start. Check the webcam and browser settings.';
+   if(name==='NotAllowedError'||name==='SecurityError')message='Camera permission is blocked. In your browser address-bar site settings, allow Camera for calvinandco.github.io, then reload and try again.';
+   else if(name==='NotFoundError'||name==='DevicesNotFoundError')message='No webcam was found. Connect a webcam or enable the computer’s built-in camera, then try again.';
+   else if(name==='NotReadableError'||name==='TrackStartError')message='The webcam is busy or blocked by another app. Close Zoom, Teams, or other camera apps and try again.';
+   else if(name==='OverconstrainedError')message='That camera does not support the selected video settings. Choose Default webcam and try again.';
+   setStatus(message);
+  }
+ }
  async function openCamera(){modal.classList.add('cc-open');await startCamera('');}
  function saveBlob(blob,name){if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(blob);download.href=lastUrl;download.download=name;download.textContent='SAVE LATEST '+(mode==='photo'?'PHOTO':'VIDEO')+' TO DEVICE';download.style.display='block';}
  function setThumbnail(url){if(lastCaptureUrl)URL.revokeObjectURL(lastCaptureUrl);lastCaptureUrl=url;thumbnail.src=url;thumbnail.style.visibility='visible';}
@@ -9161,6 +9229,7 @@ const urls={linkedin:'https://www.linkedin.com/',life360app:appUrl,patreon:'http
  function startRecording(){if(!stream){setStatus('Camera is not connected.');return;}try{if(typeof MediaRecorder==='undefined')throw new Error('Video recording is not supported by this browser.');const mime=['video/mp4;codecs=h264,aac','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));chunks=[];recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'video/mp4'});const poster=document.createElement('canvas');poster.width=preview.videoWidth||320;poster.height=preview.videoHeight||240;try{poster.getContext('2d').drawImage(preview,0,0,poster.width,poster.height);setThumbnail(poster.toDataURL('image/jpeg',.8));}catch(e){}saveBlob(blob,'calvin-and-co-video-'+Date.now()+(blob.type.includes('mp4')?'.mp4':'.webm'));recording=false;capture.classList.remove('cc-recording');capture.setAttribute('aria-label','Start recording');capture.textContent='●';setStatus('Video captured. Camera is still ready.');};recorder.start();recording=true;capture.classList.add('cc-recording');capture.setAttribute('aria-label','Stop recording');setStatus('Recording video…');}catch(e){setStatus('Video recording is not supported by this browser.');}}
  trigger.addEventListener('click',openCamera);
  deviceSelect.addEventListener('change',()=>startCamera(deviceSelect.value));
+ if(navigator.mediaDevices?.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>{if(modal.classList.contains('cc-open'))void listCameras();});
  modeButtons.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
  capture.addEventListener('click',()=>{if(mode==='photo')takePhoto();else if(recording){recorder.stop();}else startRecording();});
  switchBtn.addEventListener('click',async()=>{lastFacing=lastFacing==='environment'?'user':'environment';const current=deviceSelect.value;await startCamera('');});
@@ -9409,7 +9478,10 @@ const urls={linkedin:'https://www.linkedin.com/',life360app:appUrl,patreon:'http
   <section class="sa-party-team-chooser" id="saPartyTeamChooser" hidden aria-label="Choose your party team">
     <div class="sa-party-team-heading"><div><small>BEFORE YOU ENTER</small><h6>Choose your side.</h6><p>Pick one of the teams playing in this game. Your selection becomes your party profile picture so everyone can see who you're backing.</p></div><span>YOUR TEAM · YOUR AVATAR</span></div>
     <div class="sa-party-team-options" id="saPartyTeamOptions"></div>
-    <div class="sa-party-team-footer"><span id="saPartyTeamHint" aria-live="polite">Select a team to continue.</span></div>
+    <div class="sa-party-team-footer">
+      <span id="saPartyTeamHint" aria-live="polite">Select a team to continue.</span>
+      <button id="saEnterParty" class="sa-enter-party-button" type="button" disabled>Enter the party</button>
+    </div>
   </section>
   <div class="sa-live-game" id="saLiveGamePanel" hidden>
     <div class="sa-live-scoreboard">
@@ -11501,7 +11573,15 @@ Object.assign(window,{
  };
 
  const redirectMemberHome=()=>{
-  // Route authenticated members to the Central landing page without a full reload.
+  // A background auth/session event must not interrupt an active Watch Party.
+  // Explicit sign-in actions still call this function directly from their handlers.
+  const partyLounge=document.getElementById('saLiveLounge');
+  const partyChooser=document.getElementById('saPartyTeamChooser');
+  const partyGame=document.getElementById('saLiveGamePanel');
+  const partyActive=!!(partyLounge&&!partyLounge.hidden&&
+    ((partyChooser&&!partyChooser.hidden)||(partyGame&&!partyGame.hidden)||
+     document.activeElement?.closest?.('#saLiveLounge')));
+  if(partyActive)return;
   if(typeof window.switchMainTab==='function')window.switchMainTab('landing');
   else { try { window.location.hash=''; } catch(_) {} }
   window.scrollTo({top:0,left:0,behavior:'instant'});
@@ -11591,7 +11671,7 @@ Object.assign(window,{
   }
   if(signed)status('✓ LOGGED IN — '+(member.email||'Google account')+'. Your exclusive member access is active.');
  }
- async function init(){if(!window.supabase){status('Supabase library did not load. Refresh and check your connection.');return;}db=window.supabase.createClient(URL,KEY,{auth:{storageKey:'calvin-co-member-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});const {data,error}=await db.auth.getSession();if(error){status(error.message);return;}member=data.session?.user||null;show();if(isVerifiedMember()){status('✓ LOGGED IN — '+(member.email||'Google account')+'. Verifying your saved progress…');await loadCloud();}else status('Sign in with Google or create and confirm an account to activate member access.');db.auth.onAuthStateChange((event,session)=>{member=session?.user||null;show();if(isVerifiedMember()){status('✓ LOGGED IN — '+(member.email||'Google account')+'. Your member session is verified.');if(event==='SIGNED_IN')redirectMemberHome();setTimeout(async()=>{await loadCloud();},0);}else if(event==='SIGNED_OUT'){status('You are signed out. Your progress remains saved in this browser.');}});}
+ async function init(){if(!window.supabase){status('Supabase library did not load. Refresh and check your connection.');return;}db=window.supabase.createClient(URL,KEY,{auth:{storageKey:'calvin-co-member-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});const {data,error}=await db.auth.getSession();if(error){status(error.message);return;}member=data.session?.user||null;show();if(isVerifiedMember()){status('✓ LOGGED IN — '+(member.email||'Google account')+'. Verifying your saved progress…');await loadCloud();}else status('Sign in with Google or create and confirm an account to activate member access.');db.auth.onAuthStateChange((event,session)=>{member=session?.user||null;show();if(isVerifiedMember()){status('✓ LOGGED IN — '+(member.email||'Google account')+'. Your member session is verified.');setTimeout(async()=>{await loadCloud();},0);}else if(event==='SIGNED_OUT'){status('You are signed out. Your progress remains saved in this browser.');}});}
  $('memberSignIn').onclick=async()=>{const email=$('memberEmail').value.trim(),password=$('memberPassword').value;if(!email||!password){status('Enter your email and password.');return;}const {data,error}=await db.auth.signInWithPassword({email,password});if(error){status('Sign-in unsuccessful: '+error.message);return;}member=data.user||data.session?.user||null;show();if(isVerifiedMember()){redirectMemberHome();status('✓ LOGGED IN — '+(member.email||email)+'. Your account session is verified and active.');await loadCloud();}else status('Sign-in returned no verified member session. Please confirm your email and try again.');};
  $('memberSignUp').onclick=async()=>{const email=$('memberEmail').value.trim(),password=$('memberPassword').value;if(!email||password.length<8){status('Enter a valid email and a password of at least 8 characters.');return;}const {data:{session}}=await db.auth.getSession();const result=session?.user?.is_anonymous?await db.auth.updateUser({email,password}):await db.auth.signUp({email,password,options:{emailRedirectTo:APP_URL}});const {data,error}=result;if(error){status('Account creation unsuccessful: '+error.message);return;}member=data?.user||data?.session?.user||null;if(data?.session&&!member?.is_anonymous){show();redirectMemberHome();status('✓ LOGGED IN — '+(member.email||email)+'. Your new account is active.');await loadCloud();}else{show();status('Account request submitted. Check '+email+' for the confirmation link. LOGGED IN will illuminate after email confirmation and a successful sign-in.');}};
  $('memberGoogle').onclick=async()=>{if(busy)return;busy=true;const btn=$('memberGoogle');if(btn)btn.disabled=true;try{const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;if(session?.user?.is_anonymous){/* If an older anonymous member session is present, do not link Google to it: manual identity linking may be disabled. Sign out that temporary identity, preserving all local learning progress, then start a normal OAuth sign-in. The AI guest assistant uses a separate isolated anonymous session. */const {error:signOutError}=await db.auth.signOut({scope:'local'});if(signOutError)throw signOutError;}const {data,error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:APP_URL,skipBrowserRedirect:false}});if(error)throw error;if(data?.url){status('Opening secure Google sign-in… LOGGED IN will illuminate only after Google returns a valid member session.');}else{status('Google sign-in could not be started. Please try again.');}}catch(e){console.error('Google sign-in error:',e);status('Google sign-in could not start: '+(e.message||'Please check your connection and Supabase Google provider settings.'));}finally{busy=false;if(btn)btn.disabled=false;}};
@@ -12503,6 +12583,15 @@ Object.assign(window,{
   };
   const closeInvite=()=>{builder.hidden=true;document.body.style.overflow='';$('saInviteFriends')?.focus();};
   $('saOpenParty')?.addEventListener('click',hostParty);
+  $('saEnterParty')?.addEventListener('click',event=>{
+   event.preventDefault();
+   event.stopPropagation();
+   if(!selectedTeam){
+    setText('saPartyTeamHint','Choose one of the teams before entering.');
+    return;
+   }
+   void enterSelectedParty();
+  });
   $('saInviteFriends')?.addEventListener('click',openInvite);
   $('saCloseParty')?.addEventListener('click',closeInvite);
   $('saPartyInviteBackdrop')?.addEventListener('click',closeInvite);
@@ -13351,6 +13440,46 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
 
  let ccNewsLiveTimer=null,ccNewsLastQuery='',ccNewsLastRefresh=0,ccNewsRefreshInFlight=false;
  let ccNewsResultCache=new Map();
+ const CC_NEWS_HISTORY_KEY='ccSportsNewsHistoryV1';
+ function readSportsNewsHistory(query){
+  try{
+   const stored=JSON.parse(localStorage.getItem(CC_NEWS_HISTORY_KEY)||'{}');
+   const raw=Array.isArray(stored.articles)?stored.articles:Object.values(stored).flatMap(value=>Array.isArray(value)?value:[]);
+   const unique=new Map();
+   raw.forEach(item=>{
+    const date=item.date?new Date(item.date):null;
+    if(!item.title||!item.url||!date||!Number.isFinite(date.getTime())||Date.now()-date.getTime()>30*24*60*60*1000)return;
+    const key=String(item.url).split('#')[0].replace(/[?].*$/,'').replace(/\/$/,'').toLowerCase()||normalizeName(item.title);
+    const prior=unique.get(key);
+    unique.set(key,{...prior,...item,date,searchQueries:[...new Set([...(prior?.searchQueries||[]),...(item.searchQueries||[])])]});
+   });
+   const all=[...unique.values()].sort((a,b)=>b.date-a.date);
+   if(!query)return all;
+   const q=normalizeName(query);
+   const terms=q.split(/[^a-z0-9]+/).filter(term=>term.length>1);
+   return all.filter(item=>{
+    const tags=(item.searchQueries||[]).map(normalizeName);
+    const haystack=normalizeName([item.title,item.summary,item.source].join(' '));
+    return tags.includes(q)||haystack.includes(q)||terms.some(term=>haystack.includes(term));
+   });
+  }catch(_){return [];}
+ }
+ function saveSportsNewsHistory(query,items){
+  try{
+   const existing=readSportsNewsHistory();
+   const q=normalizeName(query);
+   const merged=[...items.map(item=>({...item,searchQueries:[...new Set([...(item.searchQueries||[]),q])]})),...existing];
+   const unique=new Map();
+   merged.forEach(item=>{
+    const key=String(item.url||'').split('#')[0].replace(/[?].*$/,'').replace(/\/$/,'').toLowerCase()||normalizeName(item.title);
+    if(!key)return;
+    const prior=unique.get(key);
+    unique.set(key,{...prior,...item,date:item.date instanceof Date?item.date.toISOString():item.date,searchQueries:[...new Set([...(prior?.searchQueries||[]),...(item.searchQueries||[])])]});
+   });
+   const archive=[...unique.values()].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,1000);
+   localStorage.setItem(CC_NEWS_HISTORY_KEY,JSON.stringify({articles:archive}));
+  }catch(_){}
+ }
  function stopSportsNewsLiveRefresh(){if(ccNewsLiveTimer){clearInterval(ccNewsLiveTimer);ccNewsLiveTimer=null;}}
  function startSportsNewsLiveRefresh(){
   stopSportsNewsLiveRefresh();
@@ -13366,8 +13495,14 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
    const query=newsInput.value.trim();
    const WORKER_URL='https://calvin-sports-newsroom.tcfeemail.workers.dev/search';
    if(!query){
-    newsStatus.textContent='Enter any sport, league, event, team, athlete or sports topic to search connected publishers.';
-    newsResults.innerHTML='';
+    const archive=readSportsNewsHistory();
+    if(archive.length){
+     renderSportsNews(archive);
+     newsStatus.textContent=`PUBLISHER NEWSROOM · ${archive.length} saved stories across all searches · Last 30 days`;
+    }else{
+     newsStatus.textContent='Enter any sport, league, event, team, athlete or sports topic to search connected publishers.';
+     newsResults.innerHTML='';
+    }
     return;
    }
    const normalizedQuery=normalizeName(query);
@@ -13376,6 +13511,11 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
     renderSportsNews(cachedResult.items);
     newsStatus.textContent=`PUBLISHER NEWSROOM · ${cachedResult.items.length} cached articles · Updated moments ago`;
     return;
+   }
+   const savedHistory=readSportsNewsHistory(query);
+   if(savedHistory.length){
+    renderSportsNews(savedHistory);
+    newsStatus.textContent=`PUBLISHER NEWSROOM · Showing ${savedHistory.length} saved articles while the latest publisher search refreshes · 30-day history`;
    }
    if(ccNewsRefreshInFlight){
     if(silent)return;
@@ -13406,7 +13546,7 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
     };
     const normalized=normalizeName(query);
     const related=aliasMap[normalized]||[query+' sports',query+' latest sports news'];
-    const variants=[...new Set([query,...related])].slice(0,3);
+    const variants=[...new Set([query,...related])].slice(0,5);
     const requests=await Promise.allSettled(variants.map(async term=>{
      const endpoint=WORKER_URL+'?q='+encodeURIComponent(term)+'&limit=100';
      const response=await fetch(endpoint,{method:'GET',signal,cache:'no-store',headers:{Accept:'application/json'}});
@@ -13437,19 +13577,21 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
     }).filter(article=>{
      if(!article.title||!article.url||!article.date)return false;
      const age=Date.now()-article.date.getTime();
-     if(age < -5*60*1000 || age > 7*24*60*60*1000)return false;
+     if(age < -5*60*1000 || age > 30*24*60*60*1000)return false;
      return true;
     });
     const seen=new Set();
-    const results=articles.filter(article=>{
+    const combined=[...articles,...savedHistory];
+    const results=combined.filter(article=>{
      let key=article.url.split('#')[0].replace(/[?].*$/,'').replace(/\/$/,'').toLowerCase();
      if(!key)key=normalizeName(article.title);
      if(seen.has(key))return false;
      seen.add(key);
      return true;
-    }).sort((a,b)=>b.date-a.date);
+    }).sort((a,b)=>b.date-a.date).slice(0,120);
     if(signal.aborted)return;
     renderSportsNews(results);
+    saveSportsNewsHistory(query,results);
     ccNewsResultCache.set(normalizeName(query),{time:Date.now(),items:results});
     ccNewsLastRefresh=Date.now();
     const refreshed=new Date(ccNewsLastRefresh).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
@@ -13459,21 +13601,33 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
     const coverage=[Number.isFinite(publisherCount)&&publisherCount>0?`${publisherCount} source brands`:null,Number.isFinite(feedCount)&&feedCount>0?`${feedCount} feeds`:null].filter(Boolean).join(' · ');
     const coverageText=coverage?` · ${coverage} checked`:'';
     if(results.length){
-     newsStatus.textContent=`PUBLISHER NEWSROOM · ${results.length} articles · ${returnedPublishers} sources returned results${coverageText} · Last 7 days · Updated ${refreshed} · Auto-refresh 60 sec`;
+     newsStatus.textContent=`PUBLISHER NEWSROOM · ${results.length} articles · ${returnedPublishers} sources returned results${coverageText} · 30-day history · Updated ${refreshed} · Auto-refresh 60 sec`;
     }else{
-     newsStatus.textContent=`PUBLISHER NEWSROOM · No matching articles for “${query}” in the last 7 days${coverageText} · Updated ${refreshed}`;
+     const retained=readSportsNewsHistory(query);
+     if(retained.length){
+      renderSportsNews(retained);
+      newsStatus.textContent=`PUBLISHER NEWSROOM · No new matching articles returned · Showing ${retained.length} saved articles from the last 30 days${coverageText}`;
+     }else{
+      newsStatus.textContent=`PUBLISHER NEWSROOM · No matching articles returned for “${query}” · Try a broader topic or another spelling${coverageText} · Updated ${refreshed}`;
+     }
     }
    }catch(error){
     if(error.name==='AbortError')return;
-    newsStatus.textContent='SPORTS NEWSROOM UNAVAILABLE · '+(error.message||'Please try again shortly.');
-    newsResults.innerHTML='<div class="cc-ls-news-empty">The connected publisher newsroom could not complete this search. No unrelated ESPN or GDELT headlines have been substituted.</div>';
+    const retained=readSportsNewsHistory(query);
+    if(retained.length){
+     renderSportsNews(retained);
+     newsStatus.textContent=`PUBLISHER NEWSROOM · Live refresh unavailable · Showing ${retained.length} saved articles from the last 30 days`;
+    }else{
+     newsStatus.textContent='SPORTS NEWSROOM UNAVAILABLE · '+(error.message||'Please try again shortly.');
+     newsResults.innerHTML='<div class="cc-ls-news-empty">The connected publisher newsroom could not complete this search. Try again shortly; previously saved stories will remain available after a successful search.</div>';
+    }
    }finally{
     ccNewsRefreshInFlight=false;
    }
   }
   const alertDialog=$('ccLsAlertDialog');
  $('ccLsAlertsOpen').addEventListener('click',()=>{renderFavoriteList();renderAlertOptions();renderNotificationHistory();updateAlertPermission();alertDialog.hidden=false;document.body.style.overflow='hidden';});
- $('ccLsNewsOpen').addEventListener('click',()=>{newsDialog.hidden=false;document.body.style.overflow='hidden';newsInput.focus();if(newsInput.value.trim())searchSportsNews();startSportsNewsLiveRefresh();});
+ $('ccLsNewsOpen').addEventListener('click',()=>{newsDialog.hidden=false;document.body.style.overflow='hidden';if(newsInput.value.trim())searchSportsNews();else searchSportsNews();newsInput.focus();startSportsNewsLiveRefresh();});
  $('ccLsNewsSearchButton').addEventListener('click',searchSportsNews);
  newsInput.addEventListener('input',()=>{window.ccSelectedNewsEntity=null;scheduleNewsSuggestions();});
  newsInput.addEventListener('focus',()=>{if(newsInput.value.trim())scheduleNewsSuggestions();});
@@ -22234,18 +22388,18 @@ table { max-width: 100%; }
    const info=document.createElement('span'),name=document.createElement('strong'),side=document.createElement('small');
    name.textContent=team.name;side.textContent=`${team.side} · USE AS PARTY PROFILE`;info.append(name,side);button.appendChild(info);
    button.addEventListener('click',event=>{
-    // Team selection is the join action. Stop any outer navigation/click handler
-    // from treating this selection as a homepage or tab-navigation click.
+    // Choosing a team is a local selection only. Joining requires the explicit
+    // Enter the party button, so this click cannot trigger the join sequence.
     event.preventDefault();
     event.stopPropagation();
     if(joinedGameId===eventId(selected))return;
     selectedTeam=team;
     options.querySelectorAll('.sa-party-team-option').forEach(b=>{
      b.setAttribute('aria-pressed',String(b===button));
-     b.disabled=true;
     });
-    setText('saPartyTeamHint',`Joining with ${team.name}…`);
-    void enterSelectedParty();
+    const enterButton=$('saEnterParty');
+    if(enterButton)enterButton.disabled=false;
+    setText('saPartyTeamHint',`${team.name} selected. Enter when you’re ready.`);
    });
    options.appendChild(button);
   });
@@ -22258,15 +22412,19 @@ table { max-width: 100%; }
   if(chatChannel&&chatClient){await chatClient.removeChannel(chatChannel);chatChannel=null;}
   if(partyTimerInterval)clearInterval(partyTimerInterval);
   selected=game;selectedTeam=null;joinedGameId=null;$('saInviteFriends').disabled=true;
+  $('saEnterParty').disabled=true;
   $('saPartyTeamChooser').hidden=false;
   $('saLiveGamePanel').hidden=true;
   renderTeamChoices(game);
  }
  async function enterSelectedParty(){
-  // Selecting a team immediately joins this event inside the current Sports Center tab.
+  // The explicit Enter the party action joins this event inside the current Sports Center tab.
   if(!selected||!selectedTeam||joinedGameId===eventId(selected))return;
   joinedGameId=eventId(selected);
   $('saInviteFriends').disabled=false;
+  $('saEnterParty').disabled=true;
+  $('saPartyTeamOptions').querySelectorAll('.sa-party-team-option').forEach(b=>{b.disabled=true;});
+  setText('saPartyTeamHint',`You entered with ${selectedTeam.name}.`);
   $('saPartyTeamChooser').hidden=true;
   const livePanel=$('saLiveGamePanel');
   livePanel.hidden=false;
@@ -22395,7 +22553,12 @@ table { max-width: 100%; }
   chatRoom=eventId(game);$('saLiveChatLog').innerHTML='<div class="sa-live-empty">Connecting to this game’s room…</div>';setChatEnabled(false);setText('saLiveChatPresence','CHECKING MEMBER SESSION');
   try{
    if(!window.supabase?.createClient)throw new Error('Supabase client library unavailable');
-   if(!chatClient)chatClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{storageKey:'calvin-co-member-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+   if(!chatClient){
+    const sharedMemberClient=window.CalvinMemberAPI?.getClient?.();
+    chatClient=sharedMemberClient||window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+     auth:{storageKey:'calvin-co-member-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
+    });
+   }
    const {data:{session},error}=await chatClient.auth.getSession();if(error)throw error;
    chatUser=session?.user||null;
    if(!chatUser||chatUser.is_anonymous||chatUser.app_metadata?.provider!=='google'){
@@ -23075,6 +23238,22 @@ html body #musicDock button.music-load:focus-visible{
 #sportsArenaTab .sa-party-team-option{display:flex;align-items:center;gap:11px;min-width:0;min-height:72px;padding:10px 12px;border:1px solid rgba(118,185,211,.24);border-radius:11px;background:rgba(255,255,255,.035);color:#eaf8ff;text-align:left;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s,transform .18s}
 #sportsArenaTab .sa-party-team-option:hover{border-color:rgba(102,229,255,.7);background:rgba(34,149,183,.13);box-shadow:0 0 18px rgba(62,205,244,.13)}
 #sportsArenaTab .sa-party-team-option[aria-pressed="true"]{border-color:#72eaff;background:linear-gradient(120deg,rgba(17,130,163,.24),rgba(31,75,132,.2));box-shadow:0 0 0 1px rgba(114,234,255,.22),0 0 22px rgba(57,203,245,.17)}
+#sportsArenaTab .sa-enter-party-button{
+  min-height:42px;padding:0 18px;border:1px solid rgba(105,232,255,.62);
+  border-radius:9px;background:linear-gradient(135deg,#087d9d,#145ca5);
+  color:#f3fdff;font-size:.68rem;font-weight:900;letter-spacing:.045em;
+  cursor:pointer;box-shadow:0 0 12px rgba(39,190,231,.12);
+  transition:filter .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+#sportsArenaTab .sa-enter-party-button:hover:not(:disabled),
+#sportsArenaTab .sa-enter-party-button:focus-visible{
+  filter:brightness(1.16);box-shadow:0 0 18px rgba(65,220,255,.35);
+  transform:translateY(-1px);outline:none;
+}
+#sportsArenaTab .sa-enter-party-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+@media(max-width:760px){
+  #sportsArenaTab .sa-enter-party-button{width:100%;min-height:46px}
+}
 #sportsArenaTab .sa-party-team-option img,#sportsArenaTab .sa-party-team-option .sa-team-fallback{width:43px;height:43px;flex:0 0 43px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.07);padding:4px;box-sizing:border-box}
 #sportsArenaTab .sa-party-team-option .sa-team-fallback{display:grid;place-items:center;color:#8ceaff;font-weight:900;font-size:.75rem}
 #sportsArenaTab .sa-party-team-option strong{display:block;min-width:0;overflow-wrap:anywhere;font-size:.77rem}
