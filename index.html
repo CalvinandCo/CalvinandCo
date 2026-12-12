@@ -11952,7 +11952,33 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  #sportsArenaTab #ccLocalTvGuide .cc-tv-locate{font-size:.78rem;padding:8px 10px}
  #sportsArenaTab #ccLocalTvGuide .cc-tv-game{padding:12px}
 }
-</style><style id="cc-sports-notification-route-style">#ccLsDetailActions #ccLsGoSportsCenter{display:inline-flex;align-items:center;justify-content:center;margin:4px 8px 4px 0;padding:10px 13px;border:1px solid #8be5df;border-radius:8px;background:#153e4b;color:#eaffff;font:800 .78rem system-ui;cursor:pointer}#ccLsDetailActions a{display:inline-flex;margin:4px 8px 4px 0}</style><script id="cc-tv-guide-minimize-script">(()=>{const guide=document.getElementById('ccLocalTvGuide');const button=document.getElementById('ccTvMinimize');const body=document.getElementById('ccTvGuideBody');if(!guide||!button||!body||button.dataset.bound==='1')return;button.dataset.bound='1';button.addEventListener('click',()=>{const collapsed=guide.classList.toggle('is-collapsed');button.textContent=collapsed?'+':'−';button.setAttribute('aria-expanded',String(!collapsed));button.setAttribute('aria-label',collapsed?'Expand Local TV Guide':'Minimize Local TV Guide');button.title=collapsed?'Expand Local TV Guide':'Minimize Local TV Guide';});})();</script><script id="cc-live-scoreboard-script">
+</style><style id="cc-sports-notification-route-style">#ccLsDetailActions #ccLsGoSportsCenter{display:inline-flex;align-items:center;justify-content:center;margin:4px 8px 4px 0;padding:10px 13px;border:1px solid #8be5df;border-radius:8px;background:#153e4b;color:#eaffff;font:800 .78rem system-ui;cursor:pointer}#ccLsDetailActions a{display:inline-flex;margin:4px 8px 4px 0}</style><script id="cc-tv-guide-minimize-script">(()=>{const guide=document.getElementById('ccLocalTvGuide');const button=document.getElementById('ccTvMinimize');const body=document.getElementById('ccTvGuideBody');if(!guide||!button||!body||button.dataset.bound==='1')return;button.dataset.bound='1';button.addEventListener('click',()=>{const collapsed=guide.classList.toggle('is-collapsed');button.textContent=collapsed?'+':'−';button.setAttribute('aria-expanded',String(!collapsed));button.setAttribute('aria-label',collapsed?'Expand Local TV Guide':'Minimize Local TV Guide');button.title=collapsed?'Expand Local TV Guide':'Minimize Local TV Guide';});})();</script>
+<style id="cc-sports-final-result-markers">
+.cc-ls-team{position:relative;display:flex;align-items:center;gap:9px;min-width:0;padding-top:13px;overflow:visible}
+.cc-ls-result-marker{
+ position:absolute!important;left:36px;top:-1px;z-index:3;
+ display:block!important;width:auto!important;height:auto!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ font-family:Arial,Helvetica,sans-serif!important;font-size:13px!important;
+ font-weight:900!important;line-height:12px!important;letter-spacing:.02em!important;
+ box-shadow:none!important;pointer-events:none;
+}
+.cc-ls-result-win{
+ color:#9bffe4!important;
+ text-shadow:0 0 3px #baffef,0 0 6px #42ffd0,0 0 12px #16e6b1,0 0 19px #16e6b1!important;
+}
+.cc-ls-result-loss{
+ color:#ff6878!important;
+ text-shadow:0 0 3px #ffd0d5,0 0 6px #ff5268,0 0 12px #f02042,0 0 19px #f02042!important;
+}
+.cc-ls-team img,.cc-ls-team-name,.cc-ls-fav{position:relative;z-index:1}
+@media(max-width:760px){
+ .cc-ls-team{padding-top:14px;min-height:42px}
+ .cc-ls-result-marker{left:36px;top:0;font-size:13px!important}
+}
+</style>
+<script id="cc-live-scoreboard-script">
 (()=>{
  const root=document.getElementById('ccLiveScoreboard');if(!root)return;
  const $=id=>document.getElementById(id);
@@ -12122,9 +12148,16 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
   const c=g.competitions?.[0]||{},teams=c.competitors||[],away=teams.find(t=>t.homeAway==='away')||teams[0]||{},home=teams.find(t=>t.homeAway==='home')||teams[1]||{},state=statusOf(g),type=g.status?.type||{},live=state==='in',final=state==='post';
   const status=live?(type.shortDetail||type.description||'LIVE'):final?(g._isYesterday?'FINAL · YESTERDAY':(type.shortDetail||type.description||'FINAL')):(type.shortDetail||type.description||type.detail||'UPCOMING');
   const broadcast=(c.broadcasts||[]).flatMap(b=>b.names||[]).slice(0,2).join(' · '),venue=c.venue?.fullName||'',link=(g.links||[]).find(x=>x.rel?.includes('summary')||x.rel?.includes('event'))?.href||'https://www.espn.com/';
-  const competitor=t=>{const entity=t.team||t.athlete||t.roster||t;const photo=entity.logo||entity.headshot?.href||entity.image||'';const name=entity.shortDisplayName||entity.displayName||entity.fullName||entity.name||'Competitor';const fav=isFavorite(name);return `<div class="cc-ls-team">${photo?`<img src="${safe(photo)}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}<span class="cc-ls-team-name">${safe(name)}</span><button type="button" class="cc-ls-fav ${fav?'is-favorite':''}" data-favorite="${safe(name)}" data-favorite-type="${t.athlete||entity.headshot?'Player':'Team'}" aria-label="${fav?'Remove':'Add'} ${safe(name)} ${fav?'from':'to'} favorites" title="${fav?'Following':'Follow'} ${safe(name)}">${fav?'★':'☆'}</button></div>`;};
+  const awayScore=parseFloat(String(away.score??'').replace(/,/g,'')),homeScore=parseFloat(String(home.score??'').replace(/,/g,''));
+  const scoresAvailable=away.score!==undefined&&away.score!==null&&away.score!==''&&home.score!==undefined&&home.score!==null&&home.score!=='';
+  const numericScores=scoresAvailable&&String(away.score).trim()!==''&&String(home.score).trim()!==''&&Number.isFinite(awayScore)&&Number.isFinite(homeScore);
+  const awayWon=final&&numericScores&&awayScore>homeScore;
+  const homeWon=final&&numericScores&&homeScore>awayScore;
+  const awayLost=final&&numericScores&&awayScore<homeScore;
+  const homeLost=final&&numericScores&&homeScore<awayScore;
+  const competitor=(t,result='')=>{const entity=t.team||t.athlete||t.roster||t;const photo=entity.logo||entity.headshot?.href||entity.image||'';const name=entity.shortDisplayName||entity.displayName||entity.fullName||entity.name||'Competitor';const fav=isFavorite(name);const marker=result==='win'?'<span class="cc-ls-result-marker cc-ls-result-win" aria-label="Winner">W</span>':result==='loss'?'<span class="cc-ls-result-marker cc-ls-result-loss" aria-label="Loser">L</span>':'';return `<div class="cc-ls-team">${marker}${photo?`<img src="${safe(photo)}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}<span class="cc-ls-team-name">${safe(name)}</span><button type="button" class="cc-ls-fav ${fav?'is-favorite':''}" data-favorite="${safe(name)}" data-favorite-type="${t.athlete||entity.headshot?'Player':'Team'}" aria-label="${fav?'Remove':'Add'} ${safe(name)} ${fav?'from':'to'} favorites" title="${fav?'Following':'Follow'} ${safe(name)}">${fav?'★':'☆'}</button></div>`;};
   const when= g.date?new Date(g.date).toLocaleTimeString('en-US',{timeZone:'America/Phoenix',hour:'numeric',minute:'2-digit'}):'';
-  return `<article class="cc-ls-game"><div class="cc-ls-game-top"><span class="cc-ls-state ${live?'live':final?'final':'upcoming'}">${live?'● LIVE':safe(status)}</span><span class="cc-ls-competition">${safe(g.name||g.shortName||'Game')}</span></div><div class="cc-ls-teamrow">${competitor(away)}<strong class="cc-ls-score">${safe(away.score??'—')}</strong></div><div class="cc-ls-teamrow">${competitor(home)}<strong class="cc-ls-score">${safe(home.score??'—')}</strong></div><div class="cc-ls-game-bottom"><span>${safe(broadcast||venue||when)}</span><a href="${safe(link)}" class="cc-ls-game-details" onclick="return window.ccOpenPopupLink(event,this.href)">Match details ↗</a></div></article>`;
+  return `<article class="cc-ls-game"><div class="cc-ls-game-top"><span class="cc-ls-state ${live?'live':final?'final':'upcoming'}">${live?'● LIVE':safe(status)}</span><span class="cc-ls-competition">${safe(g.name||g.shortName||'Game')}</span></div><div class="cc-ls-teamrow">${competitor(away,awayWon?'win':awayLost?'loss':'')}<strong class="cc-ls-score">${safe(away.score??'—')}</strong></div><div class="cc-ls-teamrow">${competitor(home,homeWon?'win':homeLost?'loss':'')}<strong class="cc-ls-score">${safe(home.score??'—')}</strong></div><div class="cc-ls-game-bottom"><span>${safe(broadcast||venue||when)}</span><a href="${safe(link)}" class="cc-ls-game-details" onclick="return window.ccOpenPopupLink(event,this.href)">Match details ↗</a></div></article>`;
  }
  const statMeta={live:{title:'Live Now',description:'Games scheduled for today that are currently marked as in progress.',filter:'live'},upcoming:{title:'Upcoming',description:'Games scheduled for today that have not started yet.',filter:'upcoming'},final:{title:'Final',description:'Completed games from today and yesterday, including final scores where supplied by the league feed.',filter:'final'},total:{title:'Games Today',description:'Only games scheduled for today, using the Phoenix calendar date. Yesterday’s results appear only under Final.',filter:'all'}};
  const statDialog=$('ccLsStatDialog');let statViewFilter='all';
@@ -13187,6 +13220,7 @@ nav.main-tabs > button::after {
     if(window.ResizeObserver)new ResizeObserver(resize).observe(visual);
     window.addEventListener('resize',resize,{passive:true});
     document.addEventListener('visibilitychange',function(){if(!document.hidden&&enabled)startLoop();});
+    document.addEventListener('cc-soundscape-layout-ready',resize);
     resize();draw();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
@@ -20172,8 +20206,6 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
   50%{transform:scale(1.28);box-shadow:0 0 0 7px rgba(140,232,210,0),0 0 17px 5px rgba(140,232,210,1)}
 }
 </style>
-<style id="cc-ai-launcher-startup-guard">.cc-ai-float.cc-ai-pending{visibility:hidden!important}</style>
-
 <script id="cc-enter-to-search-controller">
 (function(){
   if(window.__ccEnterToSearchReady)return;
@@ -20447,6 +20479,157 @@ const icon=document.createElement('b');icon.className='cc-sound-tech-icon';icon.
 }
 #sportsArenaTab .cc-tv-minimize:hover{transform:none!important}
 </style>
+
+<style id="cc-startup-repair-style">
+#cc-pull-refresh-indicator.cc-pr-visible{opacity:1;transform:translate(-50%,0)}
+#cc-pull-refresh-indicator.cc-pr-loading{opacity:1;transform:translate(-50%,0)}
+#cc-pull-refresh-indicator .cc-pr-copy{white-space:nowrap}
+</style>
+<script id="cc-startup-repair-controller">
+(function(){
+ 'use strict';
+ if(window.__ccStartupRepairInstalled)return;
+ window.__ccStartupRepairInstalled=true;
+
+ // Restore the single floating assistant immediately; no six-second observer
+ // or second launcher is needed.
+ function setupAssistant(){
+   var ai=document.querySelector('.cc-ai-float');
+   if(!ai)return false;
+   var dock=document.getElementById('cc-unified-floating-tools');
+   if(!dock){
+     dock=document.createElement('div');
+     dock.id='cc-unified-floating-tools';
+     dock.setAttribute('role','group');
+     dock.setAttribute('aria-label','Calvin & Co. quick access');
+     document.body.appendChild(dock);
+   }
+   if(ai.parentNode!==dock)dock.appendChild(ai);
+   var minimize=document.getElementById('cc-floating-tools-hide');
+   if(!minimize){
+     minimize=document.createElement('button');
+     minimize.id='cc-floating-tools-hide';
+     minimize.type='button';
+     dock.appendChild(minimize);
+   }
+   minimize.textContent='−';
+   minimize.title='Minimize Calvin & Co. AI button';
+   minimize.setAttribute('aria-label',minimize.title);
+   if(!minimize.dataset.ccStartupBound){
+     minimize.dataset.ccStartupBound='1';
+     minimize.addEventListener('click',function(){
+       var minimized=!dock.classList.contains('cc-tools-minimized');
+       dock.classList.toggle('cc-tools-minimized',minimized);
+       ai.hidden=minimized;
+       minimize.textContent=minimized?'+':'−';
+       minimize.title=minimized?'Restore Calvin & Co. AI button':'Minimize Calvin & Co. AI button';
+       minimize.setAttribute('aria-label',minimize.title);
+       minimize.setAttribute('aria-expanded',String(!minimized));
+       try{localStorage.setItem('calvinCoFloatingToolsMinimized',minimized?'1':'0')}catch(e){}
+     });
+   }
+   var minimized=false;
+   try{minimized=localStorage.getItem('calvinCoFloatingToolsMinimized')==='1'}catch(e){}
+   dock.classList.toggle('cc-tools-minimized',minimized);
+   ai.hidden=minimized;
+   minimize.textContent=minimized?'+':'−';
+   minimize.title=minimized?'Restore Calvin & Co. AI button':'Minimize Calvin & Co. AI button';
+   minimize.setAttribute('aria-label',minimize.title);
+   minimize.setAttribute('aria-expanded',String(!minimized));
+   ai.classList.remove('cc-ai-pending');
+   ai.style.visibility='visible';
+   return true;
+ }
+ function boot(){
+   setupAssistant();
+   // Retry only if the original launcher has not yet been appended by its
+   // owning script. Mutation observation is bounded and disconnects promptly.
+   if(!document.querySelector('.cc-ai-float')){
+     var observer=new MutationObserver(function(){
+       if(setupAssistant())observer.disconnect();
+     });
+     observer.observe(document.body,{childList:true,subtree:true});
+     setTimeout(function(){observer.disconnect();setupAssistant()},1500);
+   }
+
+   // Add the indicator lazily so existing page markup/design remains untouched.
+   if(!document.getElementById('cc-pull-refresh-indicator')){
+     var indicator=document.createElement('div');
+     indicator.id='cc-pull-refresh-indicator';
+     indicator.setAttribute('role','status');
+     indicator.setAttribute('aria-live','polite');
+     indicator.innerHTML='<span class="cc-pr-spinner" aria-hidden="true"></span><span class="cc-pr-copy">Pull to refresh</span>';
+     document.body.appendChild(indicator);
+   }
+   var indicator=document.getElementById('cc-pull-refresh-indicator');
+   var copy=indicator.querySelector('.cc-pr-copy');
+   var startY=0,lastY=0,tracking=false,ready=false,refreshing=false;
+   var threshold=76;
+   var ignore=function(target){
+     return !!target.closest('input,textarea,select,button,a,[contenteditable="true"],.modal,.overlay,[role="dialog"]');
+   };
+   document.addEventListener('touchstart',function(e){
+     if(refreshing||e.touches.length!==1||window.scrollY>2||ignore(e.target))return;
+     startY=lastY=e.touches[0].clientY;tracking=true;ready=false;
+   },{passive:true});
+   document.addEventListener('touchmove',function(e){
+     if(!tracking||refreshing||!e.touches.length)return;
+     lastY=e.touches[0].clientY;
+     var distance=lastY-startY;
+     if(distance<=0){indicator.classList.remove('cc-pr-visible','cc-pr-ready');return;}
+     if(window.scrollY>2){tracking=false;indicator.classList.remove('cc-pr-visible','cc-pr-ready');return;}
+     if(distance>12){
+       indicator.classList.add('cc-pr-visible');
+       ready=distance>=threshold;
+       indicator.classList.toggle('cc-pr-ready',ready);
+       copy.textContent=ready?'Release to refresh':'Pull down to refresh';
+     }
+     if(distance>8&&e.cancelable)e.preventDefault();
+   },{passive:false});
+   function finish(){
+     if(!tracking)return;
+     tracking=false;
+     if(ready&&!refreshing){
+       refreshing=true;
+       indicator.classList.remove('cc-pr-ready');
+       indicator.classList.add('cc-pr-loading');
+       copy.textContent='Refreshing your experience';
+       setTimeout(function(){window.location.reload()},350);
+     }else{
+       indicator.classList.remove('cc-pr-visible','cc-pr-ready');
+       copy.textContent='Pull to refresh';
+     }
+     ready=false;
+   }
+   document.addEventListener('touchend',finish,{passive:true});
+   document.addEventListener('touchcancel',finish,{passive:true});
+
+   // Re-measure the Soundscape canvas after its tab becomes visible. This
+   // avoids a zero-size first measurement when the page loads on another tab.
+   function refreshVisualizer(){
+     var visual=document.getElementById('ccSoundVisualizer');
+     var canvas=document.getElementById('ccSoundCanvas');
+     if(!visual||!canvas)return;
+     requestAnimationFrame(function(){
+       var r=visual.getBoundingClientRect();
+       if(r.width<2||r.height<2)return;
+       window.dispatchEvent(new Event('resize'));
+       document.dispatchEvent(new CustomEvent('cc-soundscape-layout-ready'));
+     });
+   }
+   document.addEventListener('click',function(e){
+     if(e.target.closest('#tabSoundscape,[data-tab="soundscape"],[data-tab-target="soundscape"]'))
+       setTimeout(refreshVisualizer,80);
+   },true);
+   window.addEventListener('pageshow',refreshVisualizer);
+   window.addEventListener('orientationchange',function(){setTimeout(refreshVisualizer,180)});
+   if(document.visibilityState==='visible')setTimeout(refreshVisualizer,120);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
+ else boot();
+})();
+</script>
+
 </body></html>
 
 <style id="ccmt-footer-exact-mobile-composition">
