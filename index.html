@@ -9284,6 +9284,7 @@ const CALVIN_ACTIVE_TAB_KEY="calvinCoActiveMainTab";
 const CALVIN_VALID_TABS=new Set(["landing","arcade","motivation","audio","break","soundscape","clock","calculator","journal","campus","badges","community","searchEngine","weather","maps","news","newsCoverage","freetime","eatery","transportation","estates","homeSearch","social","shopping","sportsArena","bettingTable","markets","executive","account","banking","healthWellness","movieTheater","ai"]);
 function calvinRememberTab(tab){
  if(!CALVIN_VALID_TABS.has(tab))return;
+ window.__calvinCurrentMainTab=tab;
  try{localStorage.setItem(CALVIN_ACTIVE_TAB_KEY,tab)}catch(_){}
  try{sessionStorage.setItem(CALVIN_ACTIVE_TAB_KEY,tab)}catch(_){}
  // URL hash is a durable fallback for static hosting and restrictive storage contexts.
@@ -9435,6 +9436,7 @@ function openCalvinTmzPopup(){
 
 function switchMainTab(tab){
  if(!CALVIN_VALID_TABS.has(tab))tab="landing";
+ window.__calvinCurrentMainTab=tab;
  const arcade=tab==="arcade",ai=tab==="ai",landing=tab==="landing";
  calvinRememberTab(tab);
  $("searchEngineTab").classList.toggle("hidden",tab!=="searchEngine");
@@ -9797,10 +9799,23 @@ function switchMainTab(tab){
   requestAnimationFrame(()=>requestAnimationFrame(restoreScroll));
  }
  function saveRefreshPosition(){
-  try{sessionStorage.setItem(SCROLL_KEY,String(window.scrollY||window.pageYOffset||0));}catch(_){}
+  try{
+   const active=window.__calvinCurrentMainTab||(typeof calvinGetRememberedTab==="function"?calvinGetRememberedTab():"landing");
+   if(typeof calvinRememberTab==="function")calvinRememberTab(active);
+   sessionStorage.setItem(SCROLL_KEY,String(window.scrollY||window.pageYOffset||0));
+  }catch(_){}
  }
  window.addEventListener("beforeunload",saveRefreshPosition);
  window.addEventListener("pagehide",saveRefreshPosition);
+ // If the browser restores the document after it was backgrounded, retain the
+ // last selected Central section instead of falling back to the landing page.
+ document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState!=="visible")return;
+  try{
+   const remembered=typeof calvinGetRememberedTab==="function"?calvinGetRememberedTab():"landing";
+   if(remembered&&remembered!==window.__calvinCurrentMainTab&&typeof switchMainTab==="function")switchMainTab(remembered);
+  }catch(_){}
+ });
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restoreCentralPage,{once:true});
  else restoreCentralPage();
  // A bfcache return already contains the exact DOM, active section and scroll position.
@@ -11672,6 +11687,7 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  }
 
  let ccNewsSuggestTimer=null,ccNewsSuggestController=null,ccNewsSuggestions=[],ccNewsActiveSuggestion=-1;
+ const ccNewsSuggestionCache=new Map();
  function closeNewsSuggestions(){const box=$('ccLsNewsSuggestions');if(box){box.hidden=true;box.innerHTML='';}newsInput?.setAttribute('aria-expanded','false');ccNewsActiveSuggestion=-1;}
  function renderNewsSuggestions(items,query){
   const box=$('ccLsNewsSuggestions');if(!box)return;ccNewsSuggestions=items;ccNewsActiveSuggestion=-1;
@@ -11681,10 +11697,16 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  }
  async function fetchNewsSuggestions(){
   const query=newsInput.value.trim();if(!query){closeNewsSuggestions();return;}
+  const cacheKey=normalizeName(query);
+  const cached=ccNewsSuggestionCache.get(cacheKey);
+  if(cached&&Date.now()-cached.time<120000){
+   renderNewsSuggestions(cached.items,query);
+   return;
+  }
   if(ccNewsSuggestController)ccNewsSuggestController.abort();ccNewsSuggestController=new AbortController();
   const box=$('ccLsNewsSuggestions');box.innerHTML='<div class="cc-ls-news-suggestion-empty">Searching teams and athletes…</div>';box.hidden=false;newsInput.setAttribute('aria-expanded','true');
   try{
-   const url=ccSearchEndpoint+'?query='+encodeURIComponent(query)+'&limit=100';
+   const url=ccSearchEndpoint+'?query='+encodeURIComponent(query)+'&limit=50';
    const response=await fetch(url,{signal:ccNewsSuggestController.signal,headers:{Accept:'application/json'}});
    if(!response.ok)throw new Error('Directory lookup failed');
    const payload=await response.json(),all=ccSearchGroups(payload);
@@ -11692,10 +11714,11 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
    const starts=all.filter(x=>x.name.toLocaleLowerCase().startsWith(q));
    const contains=all.filter(x=>!x.name.toLocaleLowerCase().startsWith(q)&&x.name.toLocaleLowerCase().includes(q));
    const results=[...starts,...contains].slice(0,24);
+   ccNewsSuggestionCache.set(cacheKey,{time:Date.now(),items:results});
    renderNewsSuggestions(results,query);
   }catch(error){if(error.name==='AbortError')return;box.innerHTML='<div class="cc-ls-news-suggestion-empty">Live suggestions are temporarily unavailable. You can still press Search News to try the full query.</div>';box.hidden=false;newsInput.setAttribute('aria-expanded','true');}
  }
- function scheduleNewsSuggestions(){clearTimeout(ccNewsSuggestTimer);const query=newsInput.value.trim();if(!query){closeNewsSuggestions();return;}ccNewsSuggestTimer=setTimeout(fetchNewsSuggestions,180);}
+ function scheduleNewsSuggestions(){clearTimeout(ccNewsSuggestTimer);const query=newsInput.value.trim();if(!query){closeNewsSuggestions();return;}ccNewsSuggestTimer=setTimeout(fetchNewsSuggestions,350);}
  function chooseNewsSuggestion(index){
   const item=ccNewsSuggestions[index];if(!item)return;window.ccSelectedNewsEntity=item;newsInput.value=item.name;closeNewsSuggestions();searchSportsNews();
  }
@@ -11714,7 +11737,8 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
    searchSportsNews({silent:true});
   },60000);
  }
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!newsDialog.hidden&&newsInput.value.trim())searchSportsNews({silent:true});});
+ // Do not force a fresh network search whenever the user returns to this browser tab.
+ // The newsroom's 60-second timer handles refreshes while the dialog is open.
  async function searchSportsNews(options={}){
    const silent=!!options.silent;
    const query=newsInput.value.trim();
@@ -11724,7 +11748,17 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
     newsResults.innerHTML='';
     return;
    }
-   if(ccNewsRefreshInFlight&&!silent)return;
+   const normalizedQuery=normalizeName(query);
+   const cachedResult=ccNewsResultCache.get(normalizedQuery);
+   if(cachedResult&&Date.now()-cachedResult.time<20000){
+    renderSportsNews(cachedResult.items);
+    newsStatus.textContent=`PUBLISHER NEWSROOM · ${cachedResult.items.length} cached articles · Updated moments ago`;
+    return;
+   }
+   if(ccNewsRefreshInFlight){
+    if(silent)return;
+    if(window.ccSportsNewsController)window.ccSportsNewsController.abort();
+   }
    if(window.ccSportsNewsController)window.ccSportsNewsController.abort();
    window.ccSportsNewsController=new AbortController();
    const signal=window.ccSportsNewsController.signal;
@@ -11810,7 +11844,6 @@ ${e.body}`],{type:'text/plain'});const a=document.createElement('a');a.href=URL.
  $('ccLsNewsSuggestions').addEventListener('click',e=>{const option=e.target.closest('[data-news-suggest]');if(option)chooseNewsSuggestion(Number(option.dataset.newsSuggest));});
  document.addEventListener('click',e=>{if(!e.target.closest('.cc-ls-news-search-wrap'))closeNewsSuggestions();});
 
- newsInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchSportsNews();}});
  newsDialog.querySelectorAll('[data-news-close]').forEach(el=>el.addEventListener('click',()=>{closeNewsSuggestions();stopSportsNewsLiveRefresh();newsDialog.hidden=true;document.body.style.overflow='';}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!newsDialog.hidden){stopSportsNewsLiveRefresh();newsDialog.hidden=true;document.body.style.overflow='';}});
 
